@@ -28,21 +28,45 @@ const SESSION_TTL_MS = SESSION_TTL_DAYS * 86_400_000;
  *
  * In development the frontend is :3000 and the API is :5000. Those are
  * different *origins* but the same *site* — SameSite compares registrable
- * domains and ignores the port — so Lax sends the cookie normally. `None`
- * would be the alternative and is strictly worse: it requires `Secure`, which
- * rules it out over plain http, and it opts the cookie into cross-site
- * requests that this API never needs.
+ * domains and ignores the port — so Lax sends the cookie normally.
  *
- * Deploying the two on genuinely different sites would require `None; Secure`
- * plus a CSRF token, which is why the production topology puts both behind one
- * domain.
+ * In production, the frontend (creator.grovyn.in) and the API
+ * (api-creator.grovyn.in) are on different subdomains of the same registrable
+ * domain. Without an explicit `domain` attribute the browser scopes the cookie
+ * to the API subdomain only, and the Next.js middleware running on the frontend
+ * subdomain never sees it — login appears to succeed but the redirect to
+ * /dashboard immediately bounces back to /login.
+ *
+ * Setting `domain` to the registrable domain (extracted from FRONTEND_URL)
+ * makes the cookie available to all subdomains, which is exactly the production
+ * topology: api-creator.grovyn.in sets it, creator.grovyn.in reads it.
+ * In development (localhost) the domain attribute is omitted — browsers ignore
+ * it on localhost and some reject it outright.
  */
+function cookieDomain(): string | undefined {
+  if (!isProduction) return undefined;
+  try {
+    const hostname = new URL(env.FRONTEND_URL).hostname;
+    // Strip the leading subdomain to get the registrable domain, e.g.:
+    //   creator.grovyn.in  →  .grovyn.in
+    //   grovyn.in          →  .grovyn.in   (already apex)
+    const parts = hostname.split(".");
+    // Keep only the last two labels (apex + TLD). The leading dot tells the
+    // browser to include every subdomain.
+    const apex = parts.length > 2 ? parts.slice(-2).join(".") : hostname;
+    return `.${apex}`;
+  } catch {
+    return undefined;
+  }
+}
+
 function baseCookie(): CookieOptions {
   return {
     httpOnly: true,
     sameSite: "lax",
     secure: isProduction,
     path: "/",
+    domain: cookieDomain(),
   };
 }
 
