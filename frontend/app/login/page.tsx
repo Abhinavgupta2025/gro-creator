@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Eye, EyeOff, Loader2, AlertCircle, ArrowRight } from "lucide-react";
+import { Eye, EyeOff, Loader2, AlertCircle, ArrowRight, ShieldCheck, UserCheck, Briefcase } from "lucide-react";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -13,16 +13,42 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function LoginForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const redirectTo = searchParams.get("redirect") ?? "/account/application";
+  const redirectParam = searchParams.get("redirect");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
 
-  // Pre-fill email from sign-in modal
+  // 1. If already signed in, automatically redirect based on role
+  useEffect(() => {
+    fetch(`${API_BASE}/api/v1/auth/session`, { credentials: "include" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (json?.data?.authenticated && json?.data?.user) {
+          const user = json.data.user;
+          if (user.role === "ADMIN") {
+            router.replace(redirectParam?.startsWith("/admin") ? redirectParam : "/admin");
+          } else if (user.role === "BRAND") {
+            router.replace(redirectParam && !redirectParam.startsWith("/admin") ? redirectParam : "/dashboard");
+          } else {
+            // Creator
+            const fallback = json.data.redirectUrl || "/account/application";
+            router.replace(redirectParam && !redirectParam.startsWith("/admin") ? redirectParam : fallback);
+          }
+        } else {
+          setCheckingSession(false);
+        }
+      })
+      .catch(() => {
+        setCheckingSession(false);
+      });
+  }, [router, redirectParam]);
+
+  // 2. Pre-fill email from landing modal if present
   useEffect(() => {
     if (typeof window !== "undefined") {
       const prefill = sessionStorage.getItem("grovyn_prefill_email");
@@ -73,17 +99,54 @@ function LoginForm() {
         return;
       }
 
-      // Success — follow server redirect hint
+      // 3. Role-Based Routing Destination
+      const user = json?.data?.user;
       const serverRedirect = json?.data?.redirectUrl;
-      router.push(serverRedirect ?? redirectTo);
+
+      let destination = serverRedirect;
+
+      if (user?.role === "ADMIN") {
+        // Admin always routes to admin console (or requested admin sub-route)
+        destination = redirectParam?.startsWith("/admin") ? redirectParam : "/admin";
+      } else if (user?.role === "BRAND") {
+        // Brand routes to dashboard / opportunities
+        destination = redirectParam && !redirectParam.startsWith("/admin") ? redirectParam : (serverRedirect || "/dashboard");
+      } else {
+        // Creator routes to tracker or creator dashboard
+        if (redirectParam && !redirectParam.startsWith("/admin")) {
+          destination = redirectParam;
+        } else {
+          destination = serverRedirect || "/account/application";
+        }
+      }
+
+      router.push(destination);
     } catch {
       setError("Could not reach the server. Please check your connection and try again.");
       setSubmitting(false);
     }
   }
 
+  if (checkingSession) {
+    return (
+      <div className="flex flex-col items-center justify-center py-12 gap-3">
+        <Loader2 className="w-6 h-6 animate-spin text-[#FF4B1F]" />
+        <p className="text-xs text-[#767167]">Checking authentication status…</p>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      {/* Role Notice */}
+      <div className="p-3 bg-[#FAF6EE] border border-[#141413]/20 rounded-xl text-[11px] text-[#767167] flex items-center justify-between">
+        <div className="flex items-center gap-1.5 font-semibold text-[#141413]">
+          <ShieldCheck className="size-3.5 text-[#2538F5]" />
+          <span>Unified Access</span>
+        </div>
+        <span>Creator • Brand • Administrator</span>
+      </div>
+
       {error && (
         <div className="p-4 bg-[#FEF2F2] border-2 border-[#B91C1C] rounded-xl flex items-start gap-3 text-sm">
           <AlertCircle className="w-4 h-4 text-[#B91C1C] mt-0.5 shrink-0" />
@@ -100,7 +163,7 @@ function LoginForm() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@example.com"
+          placeholder="name@grovyn.in or you@example.com"
           autoComplete="email"
           className="w-full px-4 py-3 text-sm text-[#141413] bg-[#FAF6EE] border-2 border-[#141413] rounded-xl focus:outline-none focus:border-[#2538F5]"
         />
@@ -140,28 +203,22 @@ function LoginForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full py-3 text-sm font-semibold text-[#FAF6EE] bg-[#141413] rounded-full hover:bg-[#2538F5] transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
+        className="w-full py-3 text-sm font-semibold text-[#FAF6EE] bg-[#141413] rounded-full hover:bg-[#2538F5] transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer"
       >
         {submitting ? (
           <><Loader2 className="w-4 h-4 animate-spin" /> Signing in…</>
         ) : (
-          <>Sign In <ArrowRight className="w-4 h-4" /></>
+          <>Sign In to Your Account <ArrowRight className="w-4 h-4" /></>
         )}
       </button>
 
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex items-center justify-between text-xs pt-1">
         <Link href="/" className="text-[#767167] hover:text-[#2538F5] underline underline-offset-4">
           ← Back to homepage
         </Link>
-        <button
-          type="button"
-          onClick={() => {
-            if (typeof window !== "undefined") window.location.href = "/";
-          }}
-          className="text-[#767167] hover:text-[#141413] underline underline-offset-4"
-        >
+        <Link href="/" className="text-[#767167] hover:text-[#141413] underline underline-offset-4">
           Apply as a creator
-        </button>
+        </Link>
       </div>
     </form>
   );
@@ -169,25 +226,26 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-[#F2ECE1] text-[#141413] flex flex-col">
+    <div className="min-h-screen bg-[#F2ECE1] text-[#141413] flex flex-col justify-between">
       <header className="border-b-2 border-[#141413] bg-[#F2ECE1]">
-        <div className="max-w-lg mx-auto px-4 h-16 flex items-center">
+        <div className="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="font-display text-xl font-extrabold tracking-[-0.03em]">
-            GROVYN
+            GROVYN<span className="text-[#FF4B1F]">.</span>
           </Link>
+          <span className="text-xs font-bold text-[#767167]">Network Portal</span>
         </div>
       </header>
 
       <main className="flex-1 max-w-lg mx-auto w-full px-4 py-12 space-y-6">
         <div>
           <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#FF4B1F]">
-            Member Sign In
+            Grovyn Creator Network
           </p>
           <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] leading-tight mt-1">
-            Welcome back
+            Sign In
           </h1>
           <p className="text-sm text-[#767167] mt-2">
-            Sign in to track your application or access your creator dashboard.
+            Access your creator status, brand workspace, or moderation console.
           </p>
         </div>
 
@@ -204,6 +262,10 @@ export default function LoginPage() {
           </Link>
         </p>
       </main>
+
+      <footer className="border-t border-[#141413]/20 py-4 text-center text-xs text-[#767167]">
+        Grovyn Creator Network • Secure Role-Based Access
+      </footer>
     </div>
   );
 }

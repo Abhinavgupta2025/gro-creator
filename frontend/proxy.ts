@@ -1,31 +1,54 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/**
- * Route protection at the edge.
- *
- * (Next 16 renamed this file convention from `middleware` to `proxy`; the
- * behaviour and the runtime are unchanged.)
- *
- * This checks only for the *presence* of the session cookie, not its validity —
- * it cannot verify a server-side session without a database round trip on every
- * navigation, which would put the database in front of every static asset
- * request.
- *
- * That is deliberate and safe, because this is not the security boundary. The
- * API validates the session on every request it serves; a forged cookie gets a
- * user past this redirect and then a 401 from every endpoint, which the client
- * turns into a redirect back to login. What this buys is that a signed-out
- * visitor sees the login page immediately rather than a dashboard shell that
- * empties itself a moment later.
- */
-
 const SESSION_COOKIE = "sp_session";
 
-/** Reachable without a session. */
+// In Docker, Next.js server reaches the backend via docker network service name `backend-api`
+const INTERNAL_API_URL =
+  process.env.INTERNAL_API_URL ||
+  (process.env.NODE_ENV === "production" ? "http://backend-api:5000" : "http://localhost:5000");
+
+interface SessionData {
+  authenticated: boolean;
+  user: {
+    id: string;
+    email: string;
+    name: string;
+    role: "ADMIN" | "CREATOR" | "BRAND";
+  } | null;
+  redirectUrl?: string;
+}
+
+async function fetchSession(sessionToken: string): Promise<SessionData | null> {
+  const candidateUrls = [
+    INTERNAL_API_URL,
+    "http://backend-api:5000",
+    "http://127.0.0.1:5000",
+    "http://localhost:5000",
+  ];
+
+  for (const base of candidateUrls) {
+    try {
+      const res = await fetch(`${base}/api/v1/auth/session`, {
+        headers: { Cookie: `${SESSION_COOKIE}=${sessionToken}` },
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const json = await res.json();
+        return json?.data ?? null;
+      }
+    } catch {
+      // Continue to next candidate
+    }
+  }
+  return null;
+}
+
+/** Reachable without a session */
 const PUBLIC_PREFIXES = [
   "/login",
   "/signup",
   "/creators",
+  "/account/claim",
   "/waiting-room",
   "/about",
   "/for-brands",
@@ -34,26 +57,72 @@ const PUBLIC_PREFIXES = [
   "/terms",
 ];
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const hasSession = request.cookies.has(SESSION_COOKIE);
+  const sessionToken = request.cookies.get(SESSION_COOKIE)?.value;
+  const hasSession = !!sessionToken;
 
   const isExactRoot = pathname === "/";
-  const isPublic = isExactRoot || PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  const isPublic = isExactRoot || PUBLIC_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/"));
 
+  // 1. Unauthenticated trying to access a protected route
   if (!hasSession && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    if (pathname !== "/") url.searchParams.set("next", pathname);
+    if (pathname !== "/") url.searchParams.set("redirect", pathname);
     return NextResponse.redirect(url);
   }
 
-  // Only redirect away from login/signup if already authenticated
+  // 2. Already Authenticated visiting /login or /signup -> redirect to role portal
   if (hasSession && (pathname === "/login" || pathname === "/signup")) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    url.search = "";
-    return NextResponse.redirect(url);
+    const session = await fetchSession(sessionToken);
+    if (session?.authenticated && session.user) {
+      const dest =
+        session.user.role === "ADMIN"
+          ? "/admin"
+          : session.user.role === "BRAND"
+          ? "/dashboard"
+          : session.redirectUrl || "/account/application";
+      return NextResponse.redirect(new URL(dest, request.url));
+    }
+    return NextResponse.next();
+  }
+
+  // 3. Admin Route Protection (/admin, /admin/*)
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  if (isAdminRoute) {
+    if (!hasSession) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.searchParams.set("redirect", "/admin");
+      return NextResponse.redirect(url);
+    }
+
+    const session = await fetchSession(sessionToken);
+    if (!session?.authenticated || !session.user) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.searchParams.set("redirect", "/admin");
+      return NextResponse.redirect(url);
+    }
+
+    // If signed-in user is NOT an admin, redirect them away to their role dashboard
+    if (session.user.role !== "ADMIN") {
+      const fallback =
+        session.user.role === "BRAND"
+          ? "/dashboard"
+          : session.redirectUrl || "/account/application";
+      return NextResponse.redirect(new URL(fallback, request.url));
+    }
+  }
+
+  // 4. Creator Route Protection
+  // If an Admin visits /account/application, route them to /admin
+  if (pathname.startsWith("/account/application") && hasSession) {
+    const session = await fetchSession(sessionToken);
+    if (session?.authenticated && session.user?.role === "ADMIN") {
+      return NextResponse.redirect(new URL("/admin", request.url));
+    }
   }
 
   return NextResponse.next();
@@ -62,9 +131,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Everything except Next's internals, the favicon, and static files.
-     * Running this on asset requests would add a redirect check to every image
-     * and font the page loads.
+     * Everything except Next's internals, favicon, and static media files
      */
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],

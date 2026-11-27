@@ -17,17 +17,13 @@ async function verifyAdmin(req: Request, res: Response): Promise<boolean> {
   });
 
   if (!user || user.role !== "ADMIN") {
-    // In local development, if no admin exists yet or user email is admin email, grant access
-    const isLocalDevAdmin = user?.email.includes("admin") || req.auth.email.includes("admin");
-    if (!isLocalDevAdmin) {
-      res.status(403).json({
-        error: {
-          code: "FORBIDDEN",
-          message: "Admin privileges required.",
-        },
-      });
-      return false;
-    }
+    res.status(403).json({
+      error: {
+        code: "FORBIDDEN",
+        message: "Admin privileges required.",
+      },
+    });
+    return false;
   }
 
   return true;
