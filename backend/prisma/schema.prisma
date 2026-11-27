@@ -153,6 +153,9 @@ model User {
   brandProfile           BrandProfile?
   waitingQueueEntry      WaitingQueueEntry?
   notifications          Notification[]
+  creatorApplications    CreatorApplication[]
+  authTokens             AuthToken[]
+  internalNotes          InternalNote[]
 
   @@map("users")
 }
@@ -820,17 +823,32 @@ model WaitingRoomConfig {
 }
 
 model BrandEnquiry {
-  id           String   @id @default(cuid())
-  businessName String
-  contactPerson String
-  email        String
-  phone        String?
-  industry     String
-  budgetRange  String?
-  message      String
-  status       String   @default("NEW")
-  createdAt    DateTime @default(now())
+  id                String    @id @default(cuid())
+  reference         String?   @unique
+  submissionId      String?   @unique
+  businessName      String
+  contactPerson     String
+  email             String
+  phone             String?
+  industry          String
+  budgetRange       String?
+  businessType      String    @default("BRAND")
+  websiteUrl        String?
+  locationLabel     String?
+  collaborationType String?
+  message           String
+  status            String    @default("NEW")
+  assignedTo        String?
+  nextFollowUpAt    DateTime?
+  lastContactedAt   DateTime?
+  closedReason      String?
+  source            String?   @default("creator.grovyn.in")
+  version           Int       @default(1)
+  notes             InternalNote[]
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt @default(now())
 
+  @@index([status, createdAt])
   @@map("brand_enquiries")
 }
 
@@ -847,4 +865,153 @@ model Notification {
   @@index([userId, isRead])
   @@map("notifications")
 }
+
+model CreatorApplication {
+  id                      String   @id @default(cuid())
+  reference               String   @unique
+  submissionId            String   @unique
+  userId                  String?
+  user                    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status                  String   @default("SUBMITTED")
+  fullName                String
+  emailSnapshot           String
+  primaryCategory         String
+  locationLabel           String
+  locationId              Int?
+  instagramHandle         String?
+  otherLink               String?
+  intro                   String?
+  ageConfirmed            Boolean  @default(true)
+  consentVersion          String   @default("2026-11-v1")
+  consentGivenAt          DateTime @default(now())
+  source                  String   @default("creator.grovyn.in")
+  ipHmac                  String?
+  userAgent               String?
+  reviewerId              String?
+  reviewStartedAt         DateTime?
+  decidedAt               DateTime?
+  decidedBy               String?
+  rejectionReasonCode     String?
+  rejectionReasonNote     String?
+  resubmissionAllowedAfter DateTime?
+  version                 Int      @default(1)
+  submittedAt             DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  history                 ApplicationStatusHistory[]
+  infoRequests            ApplicationInfoRequest[]
+  internalNotes           InternalNote[]
+
+  @@index([status, submittedAt])
+  @@index([primaryCategory])
+  @@map("creator_applications")
+}
+
+model ApplicationStatusHistory {
+  id            String             @id @default(cuid())
+  applicationId String
+  application   CreatorApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  fromStatus    String?
+  toStatus      String
+  actorType     String             @default("PUBLIC")
+  actorId       String?
+  note          String?
+  createdAt     DateTime           @default(now())
+
+  @@index([applicationId, createdAt])
+  @@map("application_status_history")
+}
+
+model ApplicationInfoRequest {
+  id            String             @id @default(cuid())
+  applicationId String
+  application   CreatorApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  requestedBy   String?
+  message       String
+  responseText  String?
+  responseLinks Json?
+  status        String             @default("OPEN")
+  requestedAt   DateTime           @default(now())
+  respondedAt   DateTime?
+
+  @@index([applicationId, status])
+  @@map("application_info_requests")
+}
+
+model AuthToken {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose    String    // CLAIM, PASSWORD_RESET, STAFF_INVITE, EMAIL_CHANGE
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId, purpose])
+  @@map("auth_tokens")
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  label     String   @unique
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+
+  @@map("categories")
+}
+
+model Location {
+  id        Int        @id @default(autoincrement())
+  kind      String     // COUNTRY, STATE, DISTRICT, CITY
+  name      String
+  slug      String
+  parentId  Int?
+  parent    Location?  @relation("LocationHierarchy", fields: [parentId], references: [id])
+  children  Location[] @relation("LocationHierarchy")
+  isActive  Boolean    @default(true)
+
+  @@unique([name, kind])
+  @@map("locations")
+}
+
+model InternalNote {
+  id            String              @id @default(cuid())
+  applicationId String?
+  application   CreatorApplication? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  enquiryId     String?
+  enquiry       BrandEnquiry?       @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  authorId      String?
+  author        User?               @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  body          String
+  createdAt     DateTime            @default(now())
+
+  @@map("internal_notes")
+}
+
+model OutboxEvent {
+  id            String    @id @default(cuid())
+  eventType     String    // APPLICATION_RECEIVED, APPLICATION_APPROVED, BRAND_ENQUIRY_RECEIVED
+  payload       Json
+  status        String    @default("PENDING") // PENDING, PROCESSING, DONE, FAILED
+  attempts      Int       @default(0)
+  nextAttemptAt DateTime  @default(now())
+  lastError     String?
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+
+  @@index([status, nextAttemptAt])
+  @@map("outbox_events")
+}
+
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+
+  @@map("platform_settings")
+}
+
 

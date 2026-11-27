@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grovyn Creator Network | Discover Creators in Chhattisgarh</title>
+<meta name="description" content="Showcase your work, get discovered by brands and connect with creators on Grovyn. A creator discovery network starting in Chhattisgarh, India.">
+<link rel="canonical" href="https://creator.grovyn.in/">
+<meta name="theme-color" content="#F4EEE1">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grovyn Creator Network">
+<meta property="og:title" content="Grovyn Creator Network | Discover Creators in Chhattisgarh">
+<meta property="og:description" content="Showcase your work, get discovered by brands and connect with creators on Grovyn. A creator discovery network starting in Chhattisgarh, India.">
+<meta property="og:url" content="https://creator.grovyn.in/">
+<meta property="og:image" content="https://creator.grovyn.in/og-image.jpg">
+<meta property="og:image:alt" content="Grovyn Creator Network. CG ke creators. Ab sab ek jagah.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grovyn Creator Network | Discover Creators in Chhattisgarh">
+<meta name="twitter:description" content="Showcase your work, get discovered by brands and connect with creators on Grovyn. A creator discovery network starting in Chhattisgarh, India.">
+<meta name="twitter:image" content="https://creator.grovyn.in/og-image.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF4A1C'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%2316130E'%3EG%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@500;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://creator.grovyn.in/#org",
+      "name": "Grovyn",
+      "url": "https://creator.grovyn.in/",
+      "description": "Grovyn Creator Network is a creator discovery network and creator workspace, starting in Chhattisgarh, India."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://creator.grovyn.in/#website",
+      "url": "https://creator.grovyn.in/",
+      "name": "Grovyn Creator Network",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://creator.grovyn.in/#org" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://creator.grovyn.in/#webpage",
+      "url": "https://creator.grovyn.in/",
+      "name": "Grovyn Creator Network | Discover Creators in Chhattisgarh",
+      "description": "Showcase your work, get discovered by brands and connect with creators on Grovyn. A creator discovery network starting in Chhattisgarh, India.",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://creator.grovyn.in/#website" },
+      "about": { "@id": "https://creator.grovyn.in/#org" }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --paper:#F4EEE1; --paper2:#ECE4D2; --card:#FFFBF3;
+  --ink:#16130E; --ink2:#3F3A31; --muted:#6B6457;
+  --verm:#FF4A1C; --cobalt:#2A3BF5; --lime:#D6FF3F;
+  --line:rgba(22,19,14,.16);
+  --fd:"Bricolage Grotesque", system-ui, sans-serif;
+  --fb:"Plus Jakarta Sans", system-ui, sans-serif;
+  --fm:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fdev:"Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html:has(dialog[open]), html.menu-open{overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:lang(hi){font-family:var(--fdev);line-height:1.5}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.on-blue :focus-visible{outline-color:var(--lime)}
+.wrap{width:min(100% - 40px, var(--max));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+
+.label{font:600 .74rem/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.h2{font-family:var(--fd);font-weight:800;font-stretch:82%;letter-spacing:-.03em;line-height:.95;font-size:clamp(2.2rem,5.2vw,4.2rem)}
+.lede{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink2);max-width:58ch}
+.sec{padding:clamp(4rem,9vw,7.5rem) 0}
+.sec-head{display:grid;gap:1rem;margin-bottom:clamp(2.2rem,5vw,3.5rem)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;font:700 1rem/1.1 var(--fb);padding:.95rem 1.4rem;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease, box-shadow .15s ease;text-align:center}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn--ink{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--verm)}
+.btn--ink:hover{box-shadow:5px 5px 0 var(--verm)}
+.btn--ink:active{box-shadow:1px 1px 0 var(--verm)}
+.found .btn--ink{box-shadow:3px 3px 0 var(--card)}
+.found .btn--ink:hover{box-shadow:5px 5px 0 var(--card)}
+.btn--lime{background:var(--lime)}
+.btn--sm{min-height:42px;padding:.65rem 1rem;font-size:.92rem}
+.btn[disabled]{opacity:.65;cursor:wait;transform:none}
+.btn svg{width:18px;height:18px}
+.link-btn{background:none;border:0;font:700 .95rem var(--fb);color:var(--ink);cursor:pointer;padding:.6rem .5rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sticker{display:inline-block;padding:.4em .75em;border:2px solid var(--ink);border-radius:7px;background:var(--lime);font:600 .74rem/1.2 var(--fm);letter-spacing:.07em;text-transform:uppercase;transform:rotate(-2.5deg);box-shadow:2px 2px 0 var(--ink)}
+.burst{color:var(--verm)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;border:1.5px solid currentColor}
+.dot--live{background:var(--lime);border-color:var(--ink)}
+.dot--soon{background:var(--verm);border-color:var(--ink)}
+.dot--plan{background:transparent;border-style:dashed}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(244,238,225,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid transparent;transition:border-color .2s}
+.hdr.is-scrolled{border-bottom-color:var(--ink)}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+.logo{display:flex;align-items:center;gap:.35rem;text-decoration:none}
+.logo__mark{font:800 1.55rem/1 var(--fd);font-stretch:80%;letter-spacing:-.02em}
+.logo__star{width:15px;height:15px;color:var(--verm)}
+.logo__sub{font:600 .66rem/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:.25rem}
+.nav{display:none;gap:1.8rem}
+.nav a{font-weight:600;font-size:.95rem;text-decoration:none;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--verm);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr__act{display:flex;align-items:center;gap:.5rem}
+.hdr__act .link-btn{display:none}
+.menu-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:42px;border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:.55rem .85rem;font:700 .88rem var(--fb);color:var(--ink);cursor:pointer}
+.menu-btn span{display:block;width:16px;height:2px;background:var(--ink);box-shadow:0 5px 0 var(--ink),0 -5px 0 var(--ink)}
+.mnav{border-top:2px solid var(--ink);background:var(--paper);padding:1rem 0 1.5rem}
+.mnav a,.mnav button{display:block;width:100%;text-align:left;padding:.85rem 0;border:0;border-bottom:1px solid var(--line);background:none;font:800 1.5rem/1.1 var(--fd);font-stretch:85%;color:var(--ink);text-decoration:none;cursor:pointer}
+@media (max-width:599px){.logo__sub{display:none}}
+@media (max-width:399px){.hide-xs{display:none}}
+@media (min-width:960px){
+  .nav{display:flex}.hdr__act .link-btn{display:inline-block}.menu-btn{display:none}.mnav{display:none!important}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(2rem,5vw,4.5rem) 0 clamp(3.2rem,5vw,4.8rem)}
+.hero__grid{display:grid;gap:2.4rem;align-items:center}
+.hero__eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin-bottom:1.4rem}
+.greet{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:1.05rem;color:var(--ink2)}
+.greet svg{width:13px;height:13px;flex:none}
+.hero__title{font-family:var(--fd);font-weight:800;font-stretch:80%;letter-spacing:-.035em;line-height:.9;font-size:clamp(2.9rem,8.4vw,7.4rem)}
+.hero__title > span{display:block}
+.hero__title .l2{color:var(--cobalt)}
+.hl{display:block;width:fit-content;background:var(--verm);padding:.02em .14em .08em;margin-top:.08em;border-radius:.1em;transform:rotate(-1.8deg);box-shadow:5px 5px 0 var(--ink)}
+.hero__kicker{font:800 clamp(1.4rem,2.6vw,1.95rem)/1.15 var(--fd);font-stretch:88%;letter-spacing:-.015em;margin-top:1.7rem;max-width:22ch}
+.hero__kicker em{font-style:normal;background:linear-gradient(var(--lime),var(--lime)) 0 88%/100% .4em no-repeat}
+.hero__lede{margin-top:.8rem;font-size:clamp(1.02rem,1.5vw,1.15rem);color:var(--ink2);max-width:48ch}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+.hero__note{display:flex;align-items:flex-start;gap:.5rem;margin-top:1.1rem;font-size:.9rem;font-weight:600;color:var(--ink2);max-width:52ch}
+.hero__note svg{width:14px;height:14px;flex:none;margin-top:4px}
+@media (max-width:519px){.hero__ctas .btn{width:100%}}
+
+/* collage */
+.collage{position:relative;width:100%;height:250px}
+.piece{position:absolute;margin:0;translate:calc(var(--mx,0) * var(--depth,0) * 1px) calc(var(--my,0) * var(--depth,0) * 1px);transition:translate .7s var(--ease)}
+.piece--1{--rot:-4deg;--depth:7;left:0;top:14px;width:45%}
+.piece--2{--rot:5deg;--depth:-9;right:0;top:0;width:41%}
+.piece--3{--rot:-1.5deg;--depth:12;left:31%;bottom:0;width:43%;z-index:2}
+.piece:hover{z-index:6}
+.piece__tilt{position:relative;transform:rotate(var(--rot));transition:transform .45s var(--ease)}
+.piece:hover .piece__tilt{transform:rotate(calc(var(--rot) * .25)) scale(1.04)}
+.tape{position:absolute;top:-11px;left:50%;width:64px;height:22px;margin-left:-32px;background:rgba(214,255,63,.82);border:1px solid rgba(22,19,14,.25);transform:rotate(-6deg);z-index:3}
+.piece--2 .tape{transform:rotate(8deg);background:rgba(255,251,243,.85)}
+.frame{position:relative;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background-color:var(--c,var(--verm));box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center;transition:box-shadow .35s var(--ease);
+  background-image:radial-gradient(rgba(22,19,14,.2) 1.2px, transparent 1.5px);background-size:10px 10px}
+.piece:hover .frame{box-shadow:9px 9px 0 var(--ink)}
+.piece--1 .frame{aspect-ratio:4/5;--c:var(--verm)}
+.piece--2 .frame{aspect-ratio:1/1;--c:var(--lime)}
+.piece--3 .frame{aspect-ratio:5/4;--c:var(--cobalt)}
+.frame > svg{width:48%;height:auto;color:var(--ink);transition:transform .45s var(--ease)}
+.piece--3 .frame > svg{color:var(--paper)}
+.frame.has-photo > svg{display:none}
+.piece:hover .frame > svg{transform:scale(1.08) rotate(-5deg)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.piece:hover .frame img{transform:scale(1.04)}
+.frame__tag{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:.2rem .5rem;font:600 .66rem/1.2 var(--fm);letter-spacing:.08em;text-transform:uppercase;transition:transform .35s var(--ease), background-color .25s}
+.piece:hover .frame__tag{transform:rotate(-5deg) translateY(-3px);background:var(--lime)}
+.credit{position:absolute;right:8px;top:8px;z-index:2;max-width:calc(100% - 16px);background:rgba(255,251,243,.92);color:var(--ink);border-radius:5px;padding:.15rem .4rem;font:500 .6rem/1.3 var(--fm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit:empty{display:none}
+.badge{position:absolute;right:-6px;bottom:-14px;width:104px;height:104px;z-index:4;--depth:4;translate:calc(var(--mx,0) * var(--depth) * 1px) calc(var(--my,0) * var(--depth) * 1px);transition:translate .7s var(--ease)}
+.badge svg{width:100%;height:100%}
+.badge__ring{transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .badge__ring{animation:spin 26s linear infinite paused}
+  .collage:hover .badge__ring{animation-play-state:running}
+  .piece{animation:drop .8s var(--ease) backwards}
+  .piece--2{animation-delay:.12s}.piece--3{animation-delay:.24s}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(28px) rotate(-6deg)}}
+@media (min-width:960px){
+  .hero__grid{grid-template-columns:1.2fr .8fr}
+  .collage{height:auto;aspect-ratio:4/5;max-width:470px;margin-left:auto}
+  .piece--1{width:60%;top:5%}
+  .piece--2{width:50%;top:0}
+  .piece--3{width:58%;left:24%;bottom:2%}
+  .badge{width:150px;height:150px;right:-2%;bottom:30%}
+  .frame__tag{font-size:.72rem}
+}
+
+/* ticker */
+.ticker{display:flex;align-items:stretch;background:var(--ink);color:var(--paper);border-block:2px solid var(--ink)}
+.ticker__view{flex:1;min-width:0;overflow:hidden}
+.ticker__track{display:flex;width:max-content}
+.ticker__group{display:flex;align-items:center;flex:none;padding-block:.95rem;font:800 clamp(1.25rem,2.6vw,2rem)/1 var(--fd);font-stretch:85%}
+.t-d{white-space:nowrap}
+.t-d.is-link{cursor:pointer}
+.t-d.is-link:hover{color:var(--lime)}
+.t-sep{width:.55em;height:.55em;flex:none;margin-inline:1.1rem;color:var(--verm)}
+.t-egg{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-inline:calc(1.1rem - 10px);padding:0;border:0;border-radius:50%;background:none;color:var(--verm);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.t-egg svg{width:28px;height:28px;transition:transform .35s var(--ease)}
+.t-egg:hover svg,.t-egg.is-open svg{transform:rotate(45deg) scale(1.2)}
+.ticker__ctl{flex:none;width:56px;display:grid;place-items:center;border:0;border-left:2px solid rgba(244,238,225,.22);background:var(--ink);color:var(--paper);cursor:pointer}
+.ticker__ctl svg{width:18px;height:18px}
+.ticker__ctl .i-play{display:none}
+.ticker__ctl[aria-pressed="true"] .i-play{display:block}
+.ticker__ctl[aria-pressed="true"] .i-pause{display:none}
+.ticker__ctl:focus-visible{outline-color:var(--lime);outline-offset:-5px}
+@media (prefers-reduced-motion:no-preference){
+  .ticker.is-live .ticker__group{animation:tick var(--dur,45s) linear infinite}
+  .ticker:hover .ticker__group,.ticker.is-held .ticker__group,.ticker.is-paused .ticker__group{animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce){.ticker__ctl{display:none}}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* the little surprise */
+.egg{position:fixed;left:0;top:0;z-index:70;white-space:nowrap;background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:.45rem .85rem .5rem;font-weight:800;font-size:1.05rem;box-shadow:3px 3px 0 var(--ink);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,calc(-100% + 8px)) rotate(-3deg) scale(.92);transition:opacity .2s ease, transform .3s cubic-bezier(.3,1.5,.5,1), visibility 0s linear .3s}
+.egg::after{content:"";position:absolute;left:var(--ax,50%);top:100%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--lime);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.egg.is-open{opacity:1;visibility:visible;transform:translate(-50%,-100%) rotate(-3deg) scale(1);transition:opacity .2s ease, transform .3s cubic-bezier(.3,1.5,.5,1), visibility 0s}
+@media (prefers-reduced-motion:reduce){.egg,.egg.is-open{transition:none}}
+
+/* sentiments */
+.feel{padding:clamp(3.5rem,7vw,6rem) 0 0}
+.feel__grid{display:grid;gap:2rem}
+.note-wrap{position:relative}
+.note-wrap::before{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:18px;background:var(--paper2);transform:translate(7px,9px) rotate(var(--r2,1.2deg))}
+.note{position:relative;height:100%;display:grid;align-content:start;gap:.8rem;border:2px solid var(--ink);border-radius:18px;padding:clamp(1.5rem,3.4vw,2.4rem);transform:rotate(var(--r,0deg));transition:transform .4s var(--ease)}
+.note-wrap:hover .note{transform:rotate(0deg) translateY(-3px)}
+.note--orange{background:var(--verm);color:var(--ink);--r:-1deg}
+.note--blue{background:var(--cobalt);color:var(--paper);--r:.8deg}
+.note-wrap:nth-child(2){--r2:-1.4deg}
+.note h3{font:800 clamp(1.8rem,3.6vw,2.8rem)/1 var(--fd);font-stretch:82%;letter-spacing:-.025em}
+.note p{font-size:1.05rem;max-width:40ch}
+.note--blue .label{color:var(--lime)}
+@media (min-width:860px){.feel__grid{grid-template-columns:1fr 1fr;gap:2.4rem}}
+@media (prefers-reduced-motion:reduce){.note{transition:none}}
+
+/* trio */
+.trio{list-style:none;margin:0;padding:0;display:grid;border-top:2px solid var(--ink)}
+.trio li{padding:1.8rem 0;border-bottom:1px solid var(--line);display:grid;gap:.6rem}
+.trio__n{font:800 4.2rem/.9 var(--fd);font-stretch:80%;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.trio li:nth-child(1) .trio__n{-webkit-text-stroke-color:var(--verm)}
+.trio li:nth-child(2) .trio__n{-webkit-text-stroke-color:var(--cobalt)}
+.trio h3{font:800 1.7rem/1.05 var(--fd);font-stretch:85%;letter-spacing:-.02em}
+.trio p{color:var(--ink2);max-width:36ch}
+.candid{margin-top:2rem;display:flex;gap:.8rem;align-items:flex-start;max-width:70ch;font-size:.98rem;color:var(--ink2)}
+.candid .label{flex:none;background:var(--ink);color:var(--paper);padding:.3rem .55rem;border-radius:5px;margin-top:.15rem}
+@media (min-width:860px){
+  .trio{grid-template-columns:repeat(3,1fr)}
+  .trio li{padding:2.2rem 2rem 2.2rem 0;border-bottom:0}
+  .trio li + li{padding-left:2rem;border-left:1px solid var(--line)}
+}
+
+/* route */
+.journey{background:var(--paper2);border-block:2px solid var(--ink)}
+.route-wrap{position:relative}
+.route-wrap::before{content:"";position:absolute;left:24px;top:10px;bottom:10px;width:6px;margin-left:-3px;background:repeating-linear-gradient(180deg,var(--ink) 0 16px,transparent 16px 26px);opacity:.35}
+.route__fill{position:absolute;left:21px;top:24px;width:6px;height:0;border-radius:3px;background:var(--verm)}
+.route{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;gap:1.8rem}
+.stop{position:relative;display:grid;grid-template-columns:48px 1fr;gap:1.1rem;align-items:start}
+.stop__dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--c,var(--paper));display:grid;place-items:center;font:800 1.2rem/1 var(--fd);transition:transform .4s cubic-bezier(.3,1.4,.5,1), box-shadow .3s ease}
+.stop.is-reached .stop__dot{transform:scale(1.06);box-shadow:3px 3px 0 var(--ink)}
+.stop.is-active .stop__dot{transform:scale(1.14);box-shadow:3px 3px 0 var(--ink),0 0 0 6px var(--paper2),0 0 0 9px var(--verm)}
+.stop h3{font:800 1.45rem/1.1 var(--fd);font-stretch:85%;letter-spacing:-.01em;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.stop h3 .t{background:linear-gradient(var(--lime),var(--lime)) 0 88%/0% .38em no-repeat;transition:background-size .45s var(--ease)}
+.stop.is-active h3 .t{background-size:100% .38em}
+.stop p{color:var(--ink2);margin-top:.35rem;font-size:.98rem}
+.stop .sticker{font-size:.62rem;transform:rotate(-4deg)}
+@media (min-width:900px){
+  .route{grid-template-columns:repeat(5,1fr);gap:1.4rem}
+  .route-wrap::before{left:24px;right:24px;top:24px;bottom:auto;width:auto;height:6px;margin:-3px 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 16px,transparent 16px 26px)}
+  .route__fill{left:24px;top:21px;height:6px;width:0}
+  .stop{grid-template-columns:1fr;gap:1rem}
+}
+@media (prefers-reduced-motion:reduce){.stop__dot,.stop h3 .t{transition:none}}
+
+/* workspace preview */
+.ws-grid{display:grid;gap:2.5rem;align-items:start}
+.ws-copy{display:grid;gap:1.2rem}
+.tabs{position:relative;display:inline-flex;border:2px solid var(--ink);border-radius:999px;background:var(--card);padding:4px;gap:4px;width:fit-content}
+.tabs__pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .4s var(--ease), width .4s var(--ease);display:none}
+.tabs.has-pill .tabs__pill{display:block}
+.tab{position:relative;z-index:1;min-height:42px;border:0;background:none;border-radius:999px;padding:.6rem 1.05rem;font:700 .92rem var(--fb);color:var(--ink);cursor:pointer;transition:color .3s ease}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tabs.has-pill .tab[aria-selected="true"]{background:transparent}
+.ws-points{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.ws-points li{display:flex;gap:.7rem;align-items:flex-start}
+.ws-points svg{flex:none;width:22px;height:22px;margin-top:2px}
+.device{position:relative;border:2px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:8px 8px 0 var(--ink)}
+.device__bar{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;border-bottom:2px solid var(--ink)}
+.device__mode{flex:none;font:600 .66rem/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:.35rem .55rem;border:1.5px solid var(--ink);border-radius:5px;background:var(--lime);transition:background-color .3s}
+.device__mode.is-private{background:var(--cobalt);color:var(--paper)}
+.device__url{flex:1;min-width:0;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .8rem;font:500 .74rem/1.2 var(--fm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.device__flag{position:absolute;top:-16px;right:14px;z-index:2;background:var(--verm);transform:rotate(3deg)}
+.panels{display:grid}
+.panel{grid-area:1/1;padding:1.1rem;transition:opacity .35s ease, transform .45s var(--ease), visibility 0s linear 0s}
+.panel:not(.is-on){opacity:0;visibility:hidden;pointer-events:none;transform:translateX(var(--off,18px)) scale(.985);transition:opacity .25s ease, transform .35s var(--ease), visibility 0s linear .35s}
+.panels[data-dir="back"] .panel:not(.is-on){--off:-18px}
+@media (prefers-reduced-motion:reduce){.panel,.panel:not(.is-on){transition:none;transform:none}.tabs__pill,.tab{transition:none}}
+.sample{display:inline-block;font:600 .62rem/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .45rem;border:1.5px dashed var(--ink);border-radius:5px;color:var(--ink2)}
+
+.pf__cover{position:relative;height:86px;border:2px solid var(--ink);border-radius:12px;background-color:var(--lime);background-image:radial-gradient(rgba(22,19,14,.18) 1.2px, transparent 1.5px);background-size:10px 10px}
+.pf__cover .sample{position:absolute;top:8px;right:8px;background:var(--card)}
+.pf__head{display:flex;align-items:flex-end;gap:.9rem;margin-top:-34px;padding-left:.8rem}
+.pf__avatar{width:72px;height:72px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--cobalt);color:var(--paper);display:grid;place-items:center;font:800 1.4rem var(--fd)}
+.pf__name{font:800 1.35rem/1.1 var(--fd);font-stretch:85%}
+.pf__meta{font-size:.85rem;color:var(--muted)}
+.pf__bio{margin-top:.9rem;font-size:.95rem;color:var(--ink2)}
+.pf__tags,.pf__links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.pf__tags span{font:600 .68rem/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;padding:.4rem .55rem;border:1.5px solid var(--ink);border-radius:5px;background:var(--paper)}
+.pf__sub{margin-top:1.1rem;color:var(--muted)}
+.pf__work{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+.pf__work div{aspect-ratio:1;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;background-image:radial-gradient(rgba(22,19,14,.18) 1.2px, transparent 1.5px);background-size:9px 9px}
+.pf__work div:nth-child(1){background-color:var(--verm)}
+.pf__work div:nth-child(2){background-color:var(--paper2)}
+.pf__work div:nth-child(3){background-color:var(--cobalt);color:var(--paper)}
+.pf__work svg{width:50%;height:auto}
+.pf__links span{font-weight:700;font-size:.82rem;padding:.45rem .75rem;border:1.5px solid var(--ink);border-radius:999px}
+.pf__open{margin-top:.9rem;font-size:.85rem;color:var(--ink2)}
+.pf__open b{font-weight:700;color:var(--ink)}
+.pf__cta{display:block;margin-top:1rem;text-align:center;background:var(--ink);color:var(--paper);border-radius:999px;padding:.75rem;font-weight:700;font-size:.92rem}
+.pf__note{margin-top:.8rem;font-size:.8rem;color:var(--muted);display:flex;gap:.45rem;align-items:flex-start}
+.pf__note svg{flex:none;width:16px;height:16px;margin-top:3px}
+
+.ws{display:grid;gap:1rem}
+.ws__nav{list-style:none;margin:0;padding:0 0 .4rem;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:thin}
+.ws__nav li{flex:none;display:flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;padding:.45rem .7rem;border:1.5px solid var(--line);border-radius:999px;background:var(--paper)}
+.ws__nav li.is-on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.ws__nav li.is-on .dot--live{border-color:var(--paper)}
+.ws__top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.ws__hello{font:800 1.2rem/1.1 var(--fd);font-stretch:85%}
+.ws__box{border:2px solid var(--ink);border-radius:12px;padding:1rem;background:var(--paper)}
+.ws__row{display:grid;gap:.8rem;margin-top:.8rem}
+.ws__bar{height:10px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:hidden;margin-top:.6rem}
+.ws__bar span{display:block;height:100%;width:50%;background:var(--lime);border-right:2px solid var(--ink)}
+.ws__check{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.5rem}
+.ws__check li{display:flex;gap:.6rem;align-items:center;font-size:.9rem}
+.ws__check li::before{content:"";width:18px;height:18px;flex:none;border:2px solid var(--ink);border-radius:5px;background:var(--card)}
+.ws__check li.done-i{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.ws__check li.done-i::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23D6FF3F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.ws__empty-t{display:flex;align-items:center;gap:.5rem;font:800 1.05rem var(--fd);font-stretch:85%}
+.ws__box p{font-size:.88rem;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.9rem;font-size:.78rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:.4rem}
+@media (min-width:640px){
+  .ws{grid-template-columns:170px 1fr}
+  .ws__nav{flex-direction:column;overflow:visible;padding:0}
+  .ws__nav li{border-radius:8px}
+  .ws__row{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1000px){.ws-grid{grid-template-columns:.85fr 1.15fr;gap:4rem}.ws-copy{position:sticky;top:110px}}
+
+/* brands */
+.brands{background:var(--cobalt);color:var(--paper);border-block:2px solid var(--ink)}
+.brands .lede{color:rgba(244,238,225,.88)}
+.brands-grid{display:grid;gap:2.5rem;align-items:start}
+.brands .sticker{background:var(--paper);color:var(--ink)}
+.finder{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);padding:clamp(1.1rem,3vw,1.6rem)}
+.finder fieldset{border:0;margin:0 0 1rem;padding:0}
+.finder legend{padding:0;margin-bottom:.5rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{min-height:40px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:.5rem .85rem;font:600 .88rem var(--fb);cursor:pointer;transition:background-color .15s,color .15s}
+.chip:hover{background:var(--lime)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.finder__out{margin-top:.4rem;border-top:2px dashed var(--ink);padding-top:1.1rem;display:grid;gap:.7rem}
+.finder__q{font:800 clamp(1.4rem,3vw,1.9rem)/1.05 var(--fd);font-stretch:85%;letter-spacing:-.02em}
+.finder__q mark{background:var(--lime);color:var(--ink);padding:0 .1em}
+.finder__out p:not(.finder__q){font-size:.95rem;color:var(--ink2)}
+.finder__out .btn{justify-self:start}
+.uses{list-style:none;margin:clamp(3rem,6vw,4.5rem) 0 0;padding:0;display:grid;border-top:2px solid rgba(244,238,225,.5)}
+.uses li{display:grid;gap:.35rem;padding:1.15rem 0;border-bottom:1px solid rgba(244,238,225,.25)}
+.uses .label{color:var(--lime)}
+.uses p{font-size:1rem}
+@media (min-width:760px){.uses{grid-template-columns:1fr 1fr;column-gap:3rem}}
+@media (min-width:1000px){.brands-grid{grid-template-columns:.9fr 1.1fr;gap:4rem}.uses{grid-template-columns:repeat(3,1fr)}}
+
+/* categories */
+.cats{overflow:hidden}
+.wall{display:flex;flex-wrap:wrap;gap:.75rem .6rem;margin:0;padding:.3rem 0 0;list-style:none}
+.cat{display:inline-flex;align-items:center;gap:.45rem;min-height:46px;border:2px solid var(--ink);border-radius:10px;padding:.6rem 1rem;font:800 clamp(1.05rem,2.2vw,1.5rem)/1.05 var(--fd);font-stretch:85%;letter-spacing:-.01em;cursor:pointer;background:var(--bg,var(--card));color:var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(var(--r,0deg));transition:transform .25s var(--ease), box-shadow .25s var(--ease), background-color .2s ease}
+.cat:hover{transform:rotate(0deg) translateY(-3px);box-shadow:4px 6px 0 var(--ink);background:var(--lime)}
+.cat:active{transform:rotate(0deg) translateY(0);box-shadow:1px 1px 0 var(--ink)}
+.cat:focus-visible{transform:rotate(0deg)}
+.wall li:nth-child(5n+1) .cat{--r:-2deg}
+.wall li:nth-child(5n+2) .cat{--r:1.5deg;--bg:var(--lime)}
+.wall li:nth-child(5n+3) .cat{--r:-1deg}
+.wall li:nth-child(5n+4) .cat{--r:2deg;--bg:var(--paper2)}
+.wall li:nth-child(5n) .cat{--r:-1.5deg}
+.wall li:nth-child(5n+2) .cat:hover{background:var(--paper2)}
+.cat::before{content:"";width:0;height:1em;flex:none;transition:width .2s ease;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2316130E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.cat[aria-pressed="true"]{background:var(--verm);transform:rotate(0deg) translateY(-3px);box-shadow:4px 6px 0 var(--ink)}
+.cat[aria-pressed="true"]::before{width:.9em}
+.cat-cta{margin-top:2.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
+.cat-cta p{font-weight:600}
+@media (prefers-reduced-motion:reduce){.cat,.cat::before{transition:none}}
+
+/* community */
+.community{background:var(--paper2);border-block:2px solid var(--ink)}
+.districts{list-style:none;margin:2.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem .9rem;align-items:baseline}
+.districts li{font:800 clamp(2rem,6.2vw,5rem)/1 var(--fd);font-stretch:78%;letter-spacing:-.03em;transition:color .2s}
+.districts li:hover{color:var(--verm)}
+.districts li.is-link{cursor:pointer}
+.districts li:not(:last-child)::after{content:"✱";color:var(--verm);font-size:.45em;margin-left:.9rem;vertical-align:.5em}
+.districts__more{margin-top:1rem;font-weight:600;color:var(--ink2)}
+.comm-foot{margin-top:2.6rem;display:grid;gap:1.6rem;align-items:end}
+.mahatari{font:800 clamp(1.4rem,2.8vw,2rem)/1.15 var(--fd);font-stretch:85%}
+.mahatari span{color:var(--verm)}
+.fine{font-size:.85rem;color:var(--muted);max-width:60ch}
+@media (min-width:900px){.comm-foot{grid-template-columns:1fr 1fr}}
+
+/* founding + trust */
+.found{background:var(--verm);border-bottom:2px solid var(--ink)}
+.found__in{display:grid;gap:2.8rem}
+.found .h2{font-size:clamp(2.4rem,6.4vw,5.4rem);max-width:14ch}
+.found .lede{color:var(--ink)}
+.found__ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.found__promise{font-weight:700;font-size:1.02rem}
+.found__sub{margin-bottom:.9rem}
+@media (max-width:519px){.found__ctas .btn{width:100%}}
+.after{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.after li{display:grid;grid-template-columns:2.6rem 1fr;gap:.9rem;padding:1rem 0;border-bottom:1px solid rgba(22,19,14,.3)}
+.after__n{font:800 1.7rem/1 var(--fd);font-stretch:80%}
+.after h4{margin:0;font:800 1.25rem/1.15 var(--fd);font-stretch:85%}
+.after p{font-size:.95rem;margin-top:.2rem}
+.honest{grid-column:1/-1;display:grid;gap:1rem}
+.honest__h{grid-column:1/-1;margin-bottom:0}
+.honest__col{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:1.2rem 1.3rem;box-shadow:4px 4px 0 var(--ink)}
+.honest__t{display:flex;align-items:center;gap:.5rem;font:800 1.15rem/1.1 var(--fd);font-stretch:85%;margin-bottom:.6rem}
+.honest__col ul{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.95rem;color:var(--ink2)}
+@media (min-width:760px){.honest{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:960px){.found__in{grid-template-columns:1.1fr .9fr;align-items:start}}
+
+/* faq */
+.faq-grid{display:grid;gap:2rem}
+.faq details{border-top:2px solid var(--ink)}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.15rem 0;font:800 clamp(1.1rem,2vw,1.35rem)/1.2 var(--fd);font-stretch:88%}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:700 1.2rem/1 var(--fb);transition:transform .2s, background-color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--lime)}
+.faq details p{padding:0 0 1.3rem;color:var(--ink2);max-width:62ch}
+@media (min-width:960px){.faq-grid{grid-template-columns:.7fr 1.3fr;gap:4rem}.faq-head{position:sticky;top:110px;align-self:start}}
+
+/* footer */
+.ftr{background:var(--ink);color:var(--paper);padding:clamp(3.5rem,7vw,5.5rem) 0 2rem}
+.ftr :focus-visible{outline-color:var(--lime)}
+.ftr__lead{display:grid;gap:1rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(244,238,225,.2)}
+.ftr__title{font:800 clamp(2.2rem,5.4vw,4.4rem)/.98 var(--fd);font-stretch:82%;letter-spacing:-.03em}
+.ftr__title span{display:block;color:var(--lime)}
+.ftr__blurb{max-width:56ch;color:rgba(244,238,225,.78)}
+.ftr__reach{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-weight:600}
+.ftr__reach a{color:var(--paper)}
+.ftr__reach a:hover{color:var(--lime)}
+.ftr__cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem 1.5rem;padding:2.4rem 0;border-bottom:1px solid rgba(244,238,225,.2)}
+.ftr__cols h2{color:var(--paper);margin-bottom:.8rem}
+.ftr__cols ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.ftr__cols a,.ftr__cols button{color:rgba(244,238,225,.75);text-decoration:none;font:500 .95rem var(--fb);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.ftr__cols a:hover,.ftr__cols button:hover{color:var(--lime)}
+@media (min-width:860px){.ftr__cols{grid-template-columns:repeat(4,1fr)}}
+.ftr__brand{display:flex;align-items:flex-start;margin-top:2.6rem;font:800 clamp(4.2rem,19vw,16rem)/.8 var(--fd);font-stretch:75%;letter-spacing:-.04em}
+.ftr__mark{margin:0;white-space:nowrap}
+.ftr__star{flex:none;width:.3em;height:.3em;margin-left:.05em;padding:0;border:0;border-radius:50%;background:none;color:var(--verm);cursor:pointer;transition:transform .4s var(--ease);-webkit-tap-highlight-color:transparent}
+.ftr__star svg{width:100%;height:100%}
+.ftr__star:hover,.ftr__star.is-open{transform:rotate(45deg) scale(1.08)}
+.ftr__base{margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid rgba(244,238,225,.2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;font-size:.85rem;color:rgba(244,238,225,.7)}
+
+/* modals */
+.modal{border:0;padding:0;background:transparent;color:var(--ink);width:100%;max-width:min(560px, 100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:visible}
+.modal::backdrop{background:rgba(22,19,14,.6)}
+.modal__box{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);padding:clamp(1.25rem,4vw,2rem);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.modal__x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--card);font:700 1.3rem/1 var(--fb);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.modal h2{font:800 clamp(1.7rem,4vw,2.2rem)/1 var(--fd);font-stretch:82%;letter-spacing:-.02em;margin:.6rem 2.8rem .7rem 0}
+.modal__lede{color:var(--ink2);font-size:.98rem;margin-bottom:1.3rem}
+.modal .label{color:var(--muted)}
+.modal ul.plain{margin:0 0 1rem;padding-left:1.1rem;display:grid;gap:.5rem;font-size:.95rem;color:var(--ink2)}
+.steps{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4rem 1rem;margin:0 0 1.3rem}
+.steps__count{font:600 .85rem/1 var(--fm);letter-spacing:.06em}
+.steps__count b{font-size:1.15rem;color:var(--ink)}
+.steps__bar{height:10px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:hidden}
+.steps__bar span{display:block;height:100%;width:calc(var(--p,.5) * 100%);background:var(--verm);transition:width .45s var(--ease)}
+.steps__name{grid-column:1/-1;font-weight:700;font-size:.95rem}
+.step{border:0;margin:0;padding:0;min-width:0}
+.step.is-entering{animation:stepin .35s var(--ease)}
+@keyframes stepin{from{opacity:0;transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.step.is-entering{animation:none}.steps__bar span{transition:none}}
+.step__acts{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;margin-top:.4rem}
+.step__acts .btn--ink{margin-left:auto}
+@media (max-width:419px){.step__acts .btn{flex:1 1 100%}.step__acts .btn--ink{order:-1}}
+.field{display:grid;gap:.35rem;margin-bottom:1rem}
+.field > label{font-weight:700;font-size:.92rem}
+.field small{font-weight:500;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:.72rem .85rem;width:100%;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2316130E' stroke-width='2.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem}
+[aria-invalid="true"]{border-color:#B3240A;background-color:#FFF0EA}
+.field__err{color:#B3240A;font-size:.85rem;font-weight:600}
+.field__err:empty{display:none}
+.field__hint{font-size:.8rem;color:var(--muted)}
+.row2{display:grid;column-gap:1rem}
+@media (min-width:520px){.row2{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:.65rem;align-items:flex-start;font-size:.9rem;color:var(--ink2)}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;padding:0;accent-color:var(--ink)}
+.check button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.form__status{border:2px solid var(--ink);border-radius:10px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.92rem;font-weight:600}
+.form__status:empty{display:none}
+.form__status[data-tone="info"]{background:var(--lime)}
+.form__status[data-tone="error"]{background:#FFE1D6}
+.done{display:grid;gap:.8rem;padding-top:.4rem}
+.done:focus{outline:none}
+.done__burst{width:64px;height:64px;color:var(--verm)}
+.done h3{font:800 clamp(2rem,6vw,2.6rem)/1 var(--fd);font-stretch:82%;letter-spacing:-.02em}
+.done p{color:var(--ink2)}
+.done__sign{font:800 1.25rem/1.2 var(--fd);font-stretch:85%;color:var(--ink)!important}
+.done__sign span{background:var(--lime);padding:0 .15em}
+.modal__acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+@media (prefers-reduced-motion:no-preference){.done:not([hidden]) .done__burst{animation:popin .6s cubic-bezier(.3,1.5,.5,1)}}
+@keyframes popin{from{transform:scale(.3) rotate(-90deg);opacity:0}}
+
+/* reveal */
+.rv [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s var(--ease);transition-delay:var(--d,0s)}
+.rv [data-reveal].in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-burst" viewBox="0 0 24 24"><path fill="currentColor" d="M23 12L16.25 13.76L19.78 19.78L13.76 16.25L12 23L10.24 16.25L4.22 19.78L7.75 13.76L1 12L7.75 10.24L4.22 4.22L10.24 7.75L12 1L13.76 7.75L19.78 4.22L16.25 10.24Z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="76" rx="32" ry="12"/><path d="M18 76c0 14 14 24 32 24s32-10 32-24"/><path d="M82 72l28-8"/><path d="M38 52c-6-7 6-11 0-19M52 50c-6-7 6-11 0-19M66 52c-6-7 6-11 0-19"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="16" y="38" width="88" height="58" rx="9"/><path d="M40 38l7-12h26l7 12"/><circle cx="60" cy="67" r="17"/><circle cx="60" cy="67" r="7"/><circle cx="90" cy="50" r="2.5" fill="currentColor"/></g></symbol>
+  <symbol id="i-film" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="18" y="52" width="84" height="50" rx="5"/><path d="M18 52l-2-16 82-12 2 16"/><path d="M34 34l10 14M56 31l10 14M78 28l10 14"/><path d="M50 66l22 11-22 11z"/></g></symbol>
+  <symbol id="i-travel" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M12 98l34-50 20 28 14-18 28 40z"/><circle cx="88" cy="32" r="11"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#D6FF3F" stroke="#16130E"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#16130E"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hdr" id="top">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" aria-label="Grovyn Creator Network, back to top">
+      <span class="logo__mark">GROVYN</span><svg class="logo__star" aria-hidden="true"><use href="#i-burst"/></svg><span class="logo__sub">Creator Network</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#explore">Explore Creators</a>
+      <a href="#journey">For Creators</a>
+      <a href="#brands">For Brands</a>
+      <a href="#community">About</a>
+    </nav>
+    <div class="hdr__act">
+      <button class="link-btn" type="button" data-open="signin">Sign In</button>
+      <a class="btn btn--ink btn--sm" href="#apply" data-open="apply">Join<span class="hide-xs">&nbsp;the Network</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span aria-hidden="true"></span>Menu</button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <div class="wrap">
+      <a href="#explore">Explore Creators</a>
+      <a href="#journey">For Creators</a>
+      <a href="#brands">For Brands</a>
+      <a href="#community">About</a>
+      <button type="button" data-open="signin">Sign In</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__eyebrow">
+          <span class="sticker">Founding Creator Access</span>
+          <span class="greet"><svg class="burst" aria-hidden="true"><use href="#i-burst"/></svg><span lang="hi">जय छत्तीसगढ़ महतारी।</span></span>
+        </p>
+        <h1 class="hero__title" id="hero-h"><span>CG ke creators.</span> <span class="l2">Ab sab</span> <span class="hl">ek jagah.</span></h1>
+        <p class="hero__kicker">Your talent shouldn't depend on <em>who knows you.</em></p>
+        <p class="hero__lede">Give your work a place where brands and people can find it. Grovyn is where Chhattisgarh's creators showcase their work, get discovered, find opportunities and manage their creator journey.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--ink" href="#apply" data-open="apply">Apply for Founding Creator Access <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="#brands">I'm a Brand / Agency</a>
+        </div>
+        <p class="hero__note"><svg class="burst" aria-hidden="true"><use href="#i-burst"/></svg><span>Free to apply. Free to join at launch. Applications reviewed before profiles go public.</span></p>
+      </div>
+
+      <!-- Creator photos: use only real photos shared with permission.
+           Put the file at the src path and the creator's handle in data-credit. -->
+      <div class="collage" id="collage">
+        <figure class="piece piece--1" data-credit="">
+          <div class="piece__tilt">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="frame">
+              <svg aria-hidden="true"><use href="#i-food"/></svg>
+              <img src="assets/hero-food.jpg" alt="Food creator filming a dish in a home kitchen" width="480" height="600" fetchpriority="high" onerror="this.remove()">
+              <span class="frame__tag">Food</span>
+              <figcaption class="credit"></figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="piece piece--2" data-credit="">
+          <div class="piece__tilt">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="frame">
+              <svg aria-hidden="true"><use href="#i-camera"/></svg>
+              <img src="assets/hero-photo.jpg" alt="Photographer at work outdoors" width="480" height="480" onerror="this.remove()">
+              <span class="frame__tag">Photography</span>
+              <figcaption class="credit"></figcaption>
+            </div>
+          </div>
+        </figure>
+        <figure class="piece piece--3" data-credit="">
+          <div class="piece__tilt">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="frame">
+              <svg aria-hidden="true"><use href="#i-film"/></svg>
+              <img src="assets/hero-film.jpg" alt="Filmmaker setting up a shot on a small set" width="600" height="480" onerror="this.remove()">
+              <span class="frame__tag">Film</span>
+              <figcaption class="credit"></figcaption>
+            </div>
+          </div>
+        </figure>
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="78" fill="#FFFBF3" stroke="#16130E" stroke-width="3"/>
+            <g class="badge__ring">
+              <defs><path id="ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+              <text font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" letter-spacing="2.2" fill="#16130E"><textPath href="#ring">MADE IN CHHATTISGARH ✱ OPEN TO THE WORLD ✱</textPath></text>
+            </g>
+            <circle cx="80" cy="80" r="30" fill="#FF4A1C" stroke="#16130E" stroke-width="3"/>
+            <text x="80" y="89" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="26" fill="#16130E">CG</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" id="ticker">
+    <div class="ticker__view" aria-hidden="true">
+      <div class="ticker__track" id="ticker-track">
+        <div class="ticker__group">
+          <span class="t-d" data-district="Raipur">Raipur</span>
+          <button class="t-egg" type="button" tabindex="-1"><svg viewBox="0 0 24 24"><use href="#i-burst"/><circle cx="12" cy="12" r="2.8" fill="#D6FF3F"/></svg></button>
+          <span class="t-d" data-district="Bhilai">Bhilai</span><svg class="t-sep"><use href="#i-burst"/></svg>
+          <span class="t-d" data-district="Durg">Durg</span><svg class="t-sep"><use href="#i-burst"/></svg>
+          <span class="t-d" data-district="Bilaspur">Bilaspur</span><svg class="t-sep"><use href="#i-burst"/></svg>
+          <span class="t-d" data-district="Jagdalpur">Jagdalpur</span><svg class="t-sep"><use href="#i-burst"/></svg>
+          <span class="t-d" data-district="Bastar">Bastar</span><svg class="t-sep"><use href="#i-burst"/></svg>
+          <span class="t-d" data-district="Korba">Korba</span><svg class="t-sep"><use href="#i-burst"/></svg>
+          <span class="t-d" data-district="Raigarh">Raigarh</span><svg class="t-sep"><use href="#i-burst"/></svg>
+          <span class="t-d" data-district="Surguja">Surguja</span><svg class="t-sep"><use href="#i-burst"/></svg>
+        </div>
+      </div>
+    </div>
+    <button class="ticker__ctl" id="ticker-ctl" type="button" aria-pressed="false" aria-label="Pause the moving district list">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <!-- SENTIMENTS -->
+  <section class="feel" aria-label="Who Grovyn is for">
+    <div class="wrap feel__grid">
+      <div class="note-wrap" data-reveal>
+        <div class="note note--orange">
+          <p class="label">Any size. Any stage.</p>
+          <h3>10,000 followers? 1,000? Just getting started?</h3>
+          <p>Good work deserves to be seen. You don't need a massive following to belong here.</p>
+        </div>
+      </div>
+      <div class="note-wrap" data-reveal style="--d:.1s">
+        <div class="note note--blue">
+          <p class="label">The deal</p>
+          <h3>You make the content. We'll help people find it.</h3>
+          <p>One place to showcase your work and become easier to discover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT GROVYN DOES -->
+  <section class="sec" id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="label">What you get</p>
+        <h2 class="h2" id="what-h">Not just another link in your bio.</h2>
+        <p class="lede">Bring your work, portfolio, identity and opportunities together in one professional presence. One page that says who you are, what you make and how to work with you.</p>
+      </div>
+      <ol class="trio" data-reveal>
+        <li><span class="trio__n" aria-hidden="true">01</span><h3>Showcase your work</h3><p>A proper public profile with your best work, your categories, your city and every link that matters.</p></li>
+        <li><span class="trio__n" aria-hidden="true">02</span><h3>Get discovered by brands</h3><p>Brands and agencies browse creators by category and location, see what you make and send you an enquiry.</p></li>
+        <li><span class="trio__n" aria-hidden="true">03</span><h3>Manage your creator journey</h3><p>A private workspace for opportunities, applications and collaborations. Same account as your public profile.</p></li>
+      </ol>
+      <p class="candid" data-reveal><span class="label">Straight up</span><span>Profiles come first. Brand discovery opens with the founding cohort, and workspace tools roll out after that. We'll always say what's live and what's coming.</span></p>
+    </div>
+  </section>
+
+  <!-- CREATOR JOURNEY -->
+  <section class="sec journey" id="journey" aria-labelledby="journey-h">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="label">For creators</p>
+        <h2 class="h2" id="journey-h">Your route on Grovyn.</h2>
+        <p class="lede">Five stops from "nobody outside my followers knows my work" to "brands know where to find me".</p>
+      </div>
+      <div class="route-wrap" id="route-wrap">
+        <span class="route__fill" id="route-fill" aria-hidden="true"></span>
+        <ol class="route">
+          <li class="stop" data-reveal style="--d:0s"><span class="stop__dot" style="--c:var(--lime)">1</span><div><h3><span class="t">Join</span> <span class="sticker">You are here</span></h3><p>Apply for founding access. It's free and the form is short.</p></div></li>
+          <li class="stop" data-reveal style="--d:.08s"><span class="stop__dot" style="--c:var(--card)">2</span><div><h3><span class="t">Build your profile</span></h3><p>Pick your categories and city. Add Instagram, YouTube and portfolio links. Choose your best work.</p></div></li>
+          <li class="stop" data-reveal style="--d:.16s"><span class="stop__dot" style="--c:var(--verm)">3</span><div><h3><span class="t">Get discovered</span></h3><p>Once your application is reviewed and your profile is published, brands and agencies can find you.</p></div></li>
+          <li class="stop" data-reveal style="--d:.24s"><span class="stop__dot" style="--c:var(--card)">4</span><div><h3><span class="t">Connect with brands</span></h3><p>Receive enquiries and explore opportunities that fit what you make.</p></div></li>
+          <li class="stop" data-reveal style="--d:.32s"><span class="stop__dot" style="--c:var(--cobalt);color:var(--paper)">5</span><div><h3><span class="t">Manage your work</span></h3><p>Track applications and collaborations from your private workspace.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE + WORKSPACE -->
+  <section class="sec" id="workspace" aria-labelledby="ws-h">
+    <div class="wrap ws-grid">
+      <div class="ws-copy" data-reveal>
+        <p class="label">One account, two sides</p>
+        <h2 class="h2" id="ws-h">A public page for brands. A private desk for you.</h2>
+        <p class="lede">Your <strong>public profile</strong> is what brands and people discover. Your <strong>private workspace</strong> is where you keep your profile, opportunities, applications and collaborations organised.</p>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Product preview">
+          <span class="tabs__pill" aria-hidden="true"></span>
+          <button class="tab" role="tab" id="tab-pf" aria-selected="true" aria-controls="panel-pf" type="button">Public profile</button>
+          <button class="tab" role="tab" id="tab-ws" aria-selected="false" aria-controls="panel-ws" type="button" tabindex="-1">Your workspace</button>
+        </div>
+        <ul class="ws-points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Connecting Instagram is optional. Add your username and links and your profile still works.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Your phone number, private email and payment details stay private.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>No made-up numbers. If something is shown, you'll know where it came from.</span></li>
+        </ul>
+      </div>
+
+      <div class="device" data-reveal>
+        <span class="sticker device__flag">Illustrative preview</span>
+        <div class="device__bar">
+          <span class="device__mode" id="device-mode">Public</span>
+          <span class="device__url" id="device-url">creator.grovyn.in/creators/your-name</span>
+        </div>
+
+        <div class="panels" id="panels">
+          <div class="panel is-on" role="tabpanel" id="panel-pf" aria-labelledby="tab-pf" tabindex="0">
+            <div class="pf__cover" aria-hidden="true"><span class="sample">Sample profile</span></div>
+            <div class="pf__head"><div class="pf__avatar" aria-hidden="true">YN</div><div><p class="pf__name">Your Name</p><p class="pf__meta">Food and Culinary · Raipur, Chhattisgarh</p></div></div>
+            <p class="pf__bio">Home-style recipes, street food walks and kitchen stories from across CG.</p>
+            <div class="pf__tags"><span>Food and Culinary</span><span>Travel</span><span>Hindi · Chhattisgarhi · English</span></div>
+            <p class="label pf__sub">Featured work</p>
+            <div class="pf__work" aria-hidden="true">
+              <div><svg><use href="#i-food"/></svg></div>
+              <div><svg><use href="#i-travel"/></svg></div>
+              <div><svg><use href="#i-camera"/></svg></div>
+            </div>
+            <div class="pf__links" aria-label="Social and portfolio links (sample)"><span>Instagram</span><span>YouTube</span><span>Portfolio</span></div>
+            <p class="pf__open"><b>Open to:</b> paid collaborations, barter, events</p>
+            <span class="pf__cta" aria-hidden="true">Send an enquiry</span>
+            <p class="pf__note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Contact details are never shown publicly. Enquiries come to you through Grovyn.</p>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-ws" aria-labelledby="tab-ws" tabindex="0">
+            <div class="ws">
+              <ul class="ws__nav" aria-label="Workspace sections and their status">
+                <li class="is-on"><span class="dot dot--live"></span>Overview</li>
+                <li><span class="dot dot--live"></span>My profile</li>
+                <li><span class="dot dot--live"></span>Portfolio</li>
+                <li><span class="dot dot--soon"></span>Opportunities</li>
+                <li><span class="dot dot--soon"></span>Applications</li>
+                <li><span class="dot dot--plan"></span>Collaborations</li>
+                <li><span class="dot dot--plan"></span>Finance</li>
+                <li><span class="dot dot--plan"></span>Analytics</li>
+              </ul>
+              <div>
+                <div class="ws__top"><p class="ws__hello">Overview</p><span class="sample">Sample view</span></div>
+                <div class="ws__box">
+                  <p class="label">Profile setup · 2 of 4</p>
+                  <div class="ws__bar" aria-hidden="true"><span></span></div>
+                  <ul class="ws__check">
+                    <li class="done-i">Add a photo and a short intro</li>
+                    <li class="done-i">Choose your categories and city</li>
+                    <li>Add your social and portfolio links</li>
+                    <li>Pick your featured work</li>
+                  </ul>
+                </div>
+                <div class="ws__row">
+                  <div class="ws__box">
+                    <p class="ws__empty-t"><span class="dot dot--soon"></span>Opportunities</p>
+                    <p>Nothing here yet. Matching opportunities will show up here as brands post them.</p>
+                  </div>
+                  <div class="ws__box">
+                    <p class="ws__empty-t"><span class="dot dot--soon"></span>Applications</p>
+                    <p>No applications yet. You'll track status here once you apply to one.</p>
+                  </div>
+                </div>
+                <div class="legend">
+                  <span><span class="dot dot--live"></span>At launch</span>
+                  <span><span class="dot dot--soon"></span>Rolling out</span>
+                  <span><span class="dot dot--plan"></span>Planned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="sec brands on-blue" id="brands" aria-labelledby="brands-h">
+    <div class="wrap">
+      <div class="brands-grid">
+        <div class="sec-head" style="margin-bottom:0" data-reveal>
+          <p><span class="sticker">For brands and agencies</span></p>
+          <h2 class="h2" id="brands-h">Looking for creators? Start here.</h2>
+          <p class="lede">Discover regional creators, explore their work and connect with the right talent for your next campaign. Search by category, location and creative style, without scrolling Instagram for an afternoon.</p>
+          <p><a class="btn btn--lime" href="#brands" data-open="brand">I'm a Brand / Agency <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+
+        <div class="finder" id="explore" data-reveal>
+          <p class="label" style="margin-bottom:1rem">Explore creators · try the filters</p>
+          <fieldset>
+            <legend class="label">Category</legend>
+            <div class="chips">
+              <button type="button" class="chip" data-group="cat" data-value="Food and Culinary" aria-pressed="true">Food</button>
+              <button type="button" class="chip" data-group="cat" data-value="Travel and Tourism" aria-pressed="false">Travel</button>
+              <button type="button" class="chip" data-group="cat" data-value="Photography" aria-pressed="false">Photography</button>
+              <button type="button" class="chip" data-group="cat" data-value="Film and Production" aria-pressed="false">Film</button>
+              <button type="button" class="chip" data-group="cat" data-value="Fashion and Style" aria-pressed="false">Fashion</button>
+              <button type="button" class="chip" data-group="cat" data-value="Music" aria-pressed="false">Music</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="label">Location</legend>
+            <div class="chips">
+              <button type="button" class="chip" data-group="loc" data-value="Raipur" aria-pressed="true">Raipur</button>
+              <button type="button" class="chip" data-group="loc" data-value="Bhilai" aria-pressed="false">Bhilai</button>
+              <button type="button" class="chip" data-group="loc" data-value="Bilaspur" aria-pressed="false">Bilaspur</button>
+              <button type="button" class="chip" data-group="loc" data-value="Jagdalpur" aria-pressed="false">Jagdalpur</button>
+              <button type="button" class="chip" data-group="loc" data-value="Korba" aria-pressed="false">Korba</button>
+              <button type="button" class="chip" data-group="loc" data-value="Anywhere in Chhattisgarh" aria-pressed="false">Anywhere in CG</button>
+            </div>
+          </fieldset>
+          <div class="finder__out" aria-live="polite">
+            <p class="finder__q" id="finder-q"><mark>Food creators</mark> in Raipur</p>
+            <p>The public directory opens with our founding cohort. Send us this brief and we'll get in touch when matching profiles are live.</p>
+            <button type="button" class="btn btn--ink" data-open="brand" data-from="finder">Send this brief</button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="uses" data-reveal>
+        <li><span class="label">Restaurants and cafés</span><p>Food creators for a menu launch or a new outlet.</p></li>
+        <li><span class="label">Hotels and homestays</span><p>Travel creators to show what a stay actually feels like.</p></li>
+        <li><span class="label">Tourism brands</span><p>Storytellers who know the region from Raipur to Bastar.</p></li>
+        <li><span class="label">Agencies</span><p>Photographers, filmmakers and creators to source for clients, and come back to for the next brief.</p></li>
+        <li><span class="label">Consumer brands</span><p>Local creators for regional campaigns that need to sound local.</p></li>
+        <li><span class="label">Events</span><p>Creators for coverage, reels and on-ground content.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="sec cats" id="categories" aria-labelledby="cats-h">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="label">Creator categories</p>
+        <h2 class="h2" id="cats-h">If you make things, you belong here.</h2>
+        <p class="lede">No follower minimum. A photographer with 1,000 followers and sharp work belongs here as much as anyone. Pick what you make.</p>
+      </div>
+      <ul class="wall" id="wall" aria-label="Choose your primary category">
+        <li><button type="button" class="cat" data-category="Food and Culinary" aria-pressed="false">Food and Culinary</button></li>
+        <li><button type="button" class="cat" data-category="Travel and Tourism" aria-pressed="false">Travel and Tourism</button></li>
+        <li><button type="button" class="cat" data-category="Fashion and Style" aria-pressed="false">Fashion and Style</button></li>
+        <li><button type="button" class="cat" data-category="Lifestyle" aria-pressed="false">Lifestyle</button></li>
+        <li><button type="button" class="cat" data-category="Photography" aria-pressed="false">Photography</button></li>
+        <li><button type="button" class="cat" data-category="Videography" aria-pressed="false">Videography</button></li>
+        <li><button type="button" class="cat" data-category="Film and Production" aria-pressed="false">Film and Production</button></li>
+        <li><button type="button" class="cat" data-category="Music" aria-pressed="false">Music</button></li>
+        <li><button type="button" class="cat" data-category="Art and Illustration" aria-pressed="false">Art and Illustration</button></li>
+        <li><button type="button" class="cat" data-category="Comedy and Entertainment" aria-pressed="false">Comedy and Entertainment</button></li>
+        <li><button type="button" class="cat" data-category="Education" aria-pressed="false">Education</button></li>
+        <li><button type="button" class="cat" data-category="Technology" aria-pressed="false">Technology</button></li>
+        <li><button type="button" class="cat" data-category="Fitness and Wellness" aria-pressed="false">Fitness and Wellness</button></li>
+        <li><button type="button" class="cat" data-category="Gaming" aria-pressed="false">Gaming</button></li>
+        <li><button type="button" class="cat" data-category="Beauty" aria-pressed="false">Beauty</button></li>
+        <li><button type="button" class="cat" data-category="Business" aria-pressed="false">Business</button></li>
+        <li><button type="button" class="cat" data-category="Culture and Community" aria-pressed="false">Culture and Community</button></li>
+        <li><button type="button" class="cat" data-category="Other Creative Fields" aria-pressed="false">Other Creative Fields</button></li>
+      </ul>
+      <div class="cat-cta">
+        <p id="cat-picked" aria-live="polite">Tap a category and we'll fill it in on your application.</p>
+        <a class="btn btn--ink" href="#apply" data-open="apply" id="cat-btn">Apply for Founding Creator Access</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / CG -->
+  <section class="sec community" id="community" aria-labelledby="comm-h">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:0" data-reveal>
+        <p class="label">Made in Chhattisgarh. Open to the world.</p>
+        <h2 class="h2" id="comm-h">Chhattisgarh has the talent. Let's bring it together.</h2>
+        <p class="lede">From Raipur to Bastar, creative talent deserves a common place to be discovered. We're starting here because it's home, and because the gap between local creators and local brands is real.</p>
+      </div>
+      <ul class="districts" aria-label="Places in Chhattisgarh">
+        <li data-district="Raipur">Raipur</li><li data-district="Bhilai">Bhilai</li><li data-district="Durg">Durg</li><li data-district="Bilaspur">Bilaspur</li><li data-district="Jagdalpur">Jagdalpur</li><li data-district="Bastar">Bastar</li><li data-district="Korba">Korba</li><li data-district="Raigarh">Raigarh</li><li data-district="Surguja">Surguja</li>
+      </ul>
+      <p class="districts__more">And every district in between. You don't need to be in Raipur to join, and Grovyn is built to grow across India.</p>
+      <div class="comm-foot" data-reveal>
+        <p class="mahatari"><span lang="hi-Latn">Jai Mahatari.</span> Let's put our creators on the map.</p>
+        <p class="fine">Grovyn is an independent product. It is not affiliated with, endorsed by or operated by any government body, political party, awards organisation or other creator platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDING CTA + TRUST -->
+  <section class="sec found" id="apply" aria-labelledby="found-h">
+    <div class="wrap found__in">
+      <div class="sec-head" style="margin-bottom:0" data-reveal>
+        <p><span class="sticker">Founding Creator Access</span></p>
+        <h2 class="h2" id="found-h">Your next chapter starts with being discovered.</h2>
+        <p class="lede">Apply to join the Grovyn creator network. Free at launch.</p>
+        <div class="found__ctas">
+          <a class="btn btn--ink" href="#apply" data-open="apply">Apply for Founding Creator Access <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="#brands" data-open="brand">I'm a Brand / Agency</a>
+        </div>
+        <p class="found__promise">We won't promise brand deals. We'll make you easier to find.</p>
+      </div>
+
+      <div data-reveal style="--d:.08s">
+        <h3 class="label found__sub">What happens after you apply</h3>
+        <ol class="after">
+          <li><span class="after__n">1</span><div><h4>You apply</h4><p>Two short steps. Free, and no follower minimum.</p></div></li>
+          <li><span class="after__n">2</span><div><h4>We review it</h4><p>We look at your work, not your numbers. If we need anything else, we'll email you.</p></div></li>
+          <li><span class="after__n">3</span><div><h4>You set up your profile</h4><p>Once you're approved, add your categories, links and the work you're proudest of.</p></div></li>
+          <li><span class="after__n">4</span><div><h4>Your profile goes public</h4><p>Brands and agencies can find you as the directory opens. Approval publishes your profile. It doesn't verify your social accounts.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="honest" data-reveal>
+        <h3 class="label honest__h">Straight about what's ready</h3>
+        <div class="honest__col"><p class="honest__t"><span class="dot dot--live"></span>Free at launch</p><ul><li>Applying to join</li><li>Your public profile</li><li>Portfolio and social links</li></ul></div>
+        <div class="honest__col"><p class="honest__t"><span class="dot dot--soon"></span>Rolling out</p><ul><li>Creator directory for brands</li><li>Brand enquiries</li><li>Opportunities and applications</li></ul></div>
+        <div class="honest__col"><p class="honest__t"><span class="dot dot--plan"></span>Planned</p><ul><li>Collaboration tracking</li><li>Finance</li><li>Analytics</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div class="faq-head sec-head">
+        <p class="label">FAQ</p>
+        <h2 class="h2" id="faq-h">Straight answers.</h2>
+      </div>
+      <div>
+        <details><summary>What is Grovyn?</summary><p>Grovyn Creator Network is a creator discovery network and creator workspace. Creators get a public profile to showcase their work and a private workspace to manage their creator journey. Brands and agencies get one place to discover creators by category and location.</p></details>
+        <details><summary>Is it free?</summary><p>Yes. Applying and joining are free at launch. If paid features are ever introduced, we'll say so clearly and in advance.</p></details>
+        <details><summary>Do I need a big following?</summary><p>No. There's no follower minimum. Photographers, filmmakers, musicians, artists and educators are as welcome as influencers. We look at your work, not your count.</p></details>
+        <details><summary>Do I have to connect my Instagram?</summary><p>No. You can add your Instagram username and links without connecting anything. Optional account connection may come later where official platform permissions allow it. We will never ask for your social media password.</p></details>
+        <details><summary>Does joining guarantee brand deals?</summary><p>No. Grovyn makes you easier to find and gives you a professional place to present your work. Whether a brand reaches out depends on their needs and your work.</p></details>
+        <details><summary>What happens after I apply?</summary><p>We review every application. Once you're approved and your profile is ready, it gets published. Approval means your profile is live. It is not the same as verifying your social accounts.</p></details>
+        <details><summary>What's public and what stays private?</summary><p>Your display name, categories, city, bio, featured work and the social links you choose are public. Your phone number, private email and any payment details are not shown on your profile.</p></details>
+        <details><summary>I'm a brand or agency. How do I use Grovyn?</summary><p>The public creator directory opens with the founding cohort. Until then, send us a brief with the kind of creators you need and where, and we'll get in touch when matching profiles are live.</p></details>
+        <details><summary>Is Grovyn only for Chhattisgarh?</summary><p>Chhattisgarh is where we're starting, not a limit. Creators from every district are welcome, and Grovyn is built to grow across India.</p></details>
+        <details><summary>Is Grovyn a government or awards initiative?</summary><p>No. Grovyn is an independent product. It is not affiliated with, endorsed by or operated by any government body, political party, awards organisation or other creator platform.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__lead">
+      <p class="ftr__title">Your work deserves <span>to be discovered.</span></p>
+      <p class="ftr__blurb">A common place for Chhattisgarh's creators to showcase their work, connect with brands and find their next opportunity.</p>
+      <p class="ftr__reach" id="ftr-reach" hidden></p>
+    </div>
+    <div class="ftr__cols">
+      <nav aria-labelledby="fn1"><h2 class="label" id="fn1">Explore</h2><ul>
+        <li><a href="#explore">Discover Creators</a></li>
+        <li><a href="#categories">Creator Categories</a></li>
+        <li><a href="#community">Locations</a></li>
+      </ul></nav>
+      <nav aria-labelledby="fn2"><h2 class="label" id="fn2">For Creators</h2><ul>
+        <li><a href="#apply" data-open="apply">Join Grovyn</a></li>
+        <li><a href="#journey">How It Works</a></li>
+        <li><a href="#faq">Creator FAQs</a></li>
+      </ul></nav>
+      <nav aria-labelledby="fn3"><h2 class="label" id="fn3">For Brands</h2><ul>
+        <li><a href="#explore">Find Creators</a></li>
+        <li><a href="#brands" data-open="brand">Submit a Brief</a></li>
+      </ul></nav>
+      <nav aria-labelledby="fn4"><h2 class="label" id="fn4">Grovyn</h2><ul>
+        <li><a href="#community">Our Story</a></li>
+        <li><a href="#brands" data-open="contact">Contact</a></li>
+        <li><button type="button" data-open="privacy">Privacy</button></li>
+        <li><button type="button" data-open="terms">Terms</button></li>
+      </ul></nav>
+    </div>
+    <div class="ftr__brand">
+      <p class="ftr__mark" aria-hidden="true">GROVYN</p>
+      <button class="ftr__star" type="button" aria-expanded="false" aria-controls="egg" aria-label="Grovyn star, a little something from Chhattisgarh"><svg aria-hidden="true"><use href="#i-burst"/></svg></button>
+    </div>
+    <div class="ftr__base">
+      <span>Made in Chhattisgarh. Open to the world.</span>
+      <span>© <span id="yr">2026</span> Grovyn. An independent product.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="egg" id="egg" lang="hi" aria-live="polite"></div>
+
+<!-- APPLY MODAL -->
+<dialog class="modal" id="m-apply" aria-labelledby="m-apply-t">
+  <div class="modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <div data-hide-on-done>
+      <p class="label">Founding Creator Access · Free at launch</p>
+      <h2 id="m-apply-t">Apply to join Grovyn</h2>
+      <p class="modal__lede">Two short steps. We review every application before a profile goes public.</p>
+      <div class="steps">
+        <p class="steps__count" aria-hidden="true"><b id="a-stepnum">01</b> / 02</p>
+        <div class="steps__bar" aria-hidden="true"><span id="a-stepbar"></span></div>
+        <p class="steps__name" id="a-steplabel" aria-live="polite">Step 1 of 2: Your details</p>
+      </div>
+    </div>
+    <form id="f-apply" data-endpoint="apply" data-dupe="It looks like you've already applied with this email. We'll be in touch at that address." novalidate>
+      <fieldset class="step" data-step="1">
+        <legend class="sr-only">Your details</legend>
+        <div class="row2">
+          <div class="field"><label for="a-name">Full name</label><input id="a-name" name="name" required autocomplete="name" maxlength="80" data-msg="Please enter your name."><p class="field__err"></p></div>
+          <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120" data-msg="Please enter your email address."><p class="field__err"></p></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="a-cat">Primary category</label><select id="a-cat" name="category" required data-msg="Please choose the category that fits your work best." data-fill="cats"><option value="">Choose one</option></select><p class="field__err"></p></div>
+          <div class="field"><label for="a-loc">City or district</label><select id="a-loc" name="location" required data-msg="Please choose where you're based." data-fill="apply-locs"><option value="">Choose one</option></select><p class="field__err"></p></div>
+        </div>
+        <div class="step__acts"><button type="button" class="btn btn--ink" data-next>Continue <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2" hidden>
+        <legend class="sr-only">Your creator presence</legend>
+        <div class="row2">
+          <div class="field"><label for="a-ig">Instagram username <small>(optional)</small></label><input id="a-ig" name="instagram" data-kind="handle" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname" maxlength="31"><p class="field__err"></p></div>
+          <div class="field"><label for="a-link">Another link <small>(optional)</small></label><input id="a-link" name="link" data-kind="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="youtube.com/@you" maxlength="200"><p class="field__err"></p></div>
+        </div>
+        <div class="field"><label for="a-intro">What do you make? <small>(optional)</small></label><textarea id="a-intro" name="intro" maxlength="280" placeholder="A line or two about your work."></textarea><p class="field__hint" id="a-intro-count">0 / 280</p><p class="field__err"></p></div>
+        <div class="field">
+          <label class="check"><input type="checkbox" name="consent" required data-msg="Please tick this box so we can review your application."><span>Grovyn can review this application and contact me about it. I've read the <button type="button" data-open="privacy">privacy summary</button>.</span></label>
+          <p class="field__err"></p>
+        </div>
+        <div class="form__status" role="status"></div>
+        <div class="step__acts">
+          <button type="button" class="btn" data-back>Back</button>
+          <button class="btn btn--ink" type="submit">Submit application</button>
+        </div>
+      </fieldset>
+    </form>
+    <div class="done" hidden tabindex="-1" aria-labelledby="a-done-t">
+      <svg class="done__burst" aria-hidden="true"><use href="#i-burst"/></svg>
+      <h3 id="a-done-t">You're on the list!</h3>
+      <p>Thanks for applying to Grovyn.</p>
+      <p>Your application has been received. We'll review your details and contact you using the email address you provided.</p>
+      <p class="done__sign"><span>Your creator journey starts here.</span></p>
+      <div class="modal__acts"><button type="button" class="btn btn--ink" data-close>Close</button></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- BRAND MODAL -->
+<dialog class="modal" id="m-brand" aria-labelledby="m-brand-t">
+  <div class="modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <div data-hide-on-done>
+      <p class="label" id="m-brand-k">For brands and agencies</p>
+      <h2 id="m-brand-t">Tell us what you're looking for</h2>
+      <p class="modal__lede">Share a quick brief. We'll reply by email.</p>
+    </div>
+    <form id="f-brand" data-endpoint="brand" data-dupe="We already have a recent request from this email. We'll reply soon." novalidate>
+      <div class="row2">
+        <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" required autocomplete="name" maxlength="80" data-msg="Please enter your name."><p class="field__err"></p></div>
+        <div class="field"><label for="b-email">Work email</label><input id="b-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="120" data-msg="Please enter your email address."><p class="field__err"></p></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="b-co">Company <small>(optional)</small></label><input id="b-co" name="company" autocomplete="organization" maxlength="100"><p class="field__err"></p></div>
+        <div class="field"><label for="b-type">You are</label><select id="b-type" name="type" required data-msg="Please choose one."><option value="">Choose one</option><option>A brand</option><option>An agency</option><option>A local business</option><option>Something else</option></select><p class="field__err"></p></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="b-cat">Looking for</label><select id="b-cat" name="category" data-fill="cats"><option value="">Not sure yet</option></select><p class="field__err"></p></div>
+        <div class="field"><label for="b-loc">Where</label><select id="b-loc" name="location" data-fill="brand-locs"><option value="">Not sure yet</option></select><p class="field__err"></p></div>
+      </div>
+      <div class="field"><label for="b-msg">The brief <small>(optional)</small></label><textarea id="b-msg" name="message" maxlength="1000" placeholder="What are you working on, and when?"></textarea><p class="field__err"></p></div>
+      <div class="field">
+        <label class="check"><input type="checkbox" name="consent" required data-msg="Please tick this box so we can reply."><span>Grovyn can contact me about this request. I've read the <button type="button" data-open="privacy">privacy summary</button>.</span></label>
+        <p class="field__err"></p>
+      </div>
+      <div class="form__status" role="status"></div>
+      <button class="btn btn--ink" type="submit">Send brief</button>
+    </form>
+    <div class="done" hidden tabindex="-1" aria-labelledby="b-done-t">
+      <svg class="done__burst" aria-hidden="true"><use href="#i-burst"/></svg>
+      <h3 id="b-done-t">Brief received.</h3>
+      <p>Thanks. We'll reply to the email address you gave us.</p>
+      <div class="modal__acts"><button type="button" class="btn btn--ink" data-close>Close</button></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- SIGN IN MODAL -->
+<dialog class="modal" id="m-signin" aria-labelledby="m-signin-t">
+  <div class="modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <p class="label">Sign in</p>
+    <h2 id="m-signin-t">Accounts open with the founding cohort</h2>
+    <p class="modal__lede">Creator sign-in isn't open yet. If you've applied, we'll email you when your account is ready. If you haven't, start with an application.</p>
+    <div class="modal__acts">
+      <button type="button" class="btn btn--ink" data-open="apply">Apply for Founding Creator Access</button>
+      <button type="button" class="btn" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- PRIVACY MODAL -->
+<dialog class="modal" id="m-privacy" aria-labelledby="m-privacy-t">
+  <div class="modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <p class="label">Plain-language summary</p>
+    <h2 id="m-privacy-t">Privacy</h2>
+    <ul class="plain">
+      <li>We use what you share in an application to review it and to contact you about it.</li>
+      <li>Your public profile shows only what you choose to publish: display name, categories, city, bio, featured work and selected links.</li>
+      <li>Your phone number, private email and payment details are never shown on your public profile.</li>
+      <li>We never ask for your social media passwords and we don't scrape social platforms.</li>
+      <li>You can ask us to update or delete your information.</li>
+    </ul>
+    <p class="modal__lede">This is a summary, not the full policy. The full privacy policy will be published before creator accounts go live.</p>
+    <div class="modal__acts"><button type="button" class="btn" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<!-- TERMS MODAL -->
+<dialog class="modal" id="m-terms" aria-labelledby="m-terms-t">
+  <div class="modal__box">
+    <button class="modal__x" type="button" data-close aria-label="Close">×</button>
+    <p class="label">Plain-language summary</p>
+    <h2 id="m-terms-t">Terms</h2>
+    <ul class="plain">
+      <li>Applying is free at launch. Applications are reviewed and may be approved or declined.</li>
+      <li>Joining Grovyn does not guarantee any brand deal, enquiry or payment.</li>
+      <li>Approval publishes your profile. It does not verify your social accounts.</li>
+      <li>Only share work you own or have the right to show.</li>
+      <li>Grovyn is an independent product, not a government, political or awards initiative.</li>
+    </ul>
+    <p class="modal__lede">This is a summary, not the full terms. The full terms will be published before creator accounts go live.</p>
+    <div class="modal__acts"><button type="button" class="btn" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ------------------------------------------------------------
+     CONFIG. Fill in only with real, working values.
+     Empty values keep the page honest: nothing is faked.
+     ------------------------------------------------------------ */
+  const CONFIG = {
+    applyUrl: "",      // e.g. "/apply"
+    brandUrl: "",      // e.g. "/brands/enquire"
+    signInUrl: "",     // e.g. "/sign-in"
+    directoryUrl: "",  // e.g. "/creators"  (districts link to ?location=Name)
+    contactEmail: "",  // e.g. a real, monitored inbox
+    socials: [],       // e.g. [{ label: "Instagram", url: "https://instagram.com/..." }]
+    endpoints: { apply: "", brand: "" } // POST JSON endpoints
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const store = {
+    get(k){ try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } },
+    set(k, v){ try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} }
+  };
+  const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+  const fontsReady = fn => { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn); };
+
+  const CG = ["Raipur","Bhilai","Durg","Bilaspur","Jagdalpur","Bastar","Korba","Raigarh","Surguja"];
+  const CATS = $$(".cat").map(b => b.dataset.category);
+
+  /* selects */
+  const fill = (sel, list) => list.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+  $$("select[data-fill]").forEach(sel => {
+    const k = sel.dataset.fill;
+    if (k === "cats") fill(sel, CATS);
+    if (k === "apply-locs") fill(sel, CG.concat(["Another district in Chhattisgarh","Outside Chhattisgarh"]));
+    if (k === "brand-locs") fill(sel, CG.concat(["Anywhere in Chhattisgarh","Outside Chhattisgarh"]));
+  });
+
+  $("#yr").textContent = new Date().getFullYear();
+
+  /* footer contact + socials, only if real values exist */
+  const reach = $("#ftr-reach");
+  if (CONFIG.contactEmail || CONFIG.socials.length) {
+    const add = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } reach.appendChild(a); };
+    if (CONFIG.contactEmail) add("mailto:" + CONFIG.contactEmail, CONFIG.contactEmail);
+    CONFIG.socials.forEach(s => add(s.url, s.label));
+    reach.hidden = false;
+  }
+
+  /* hero photo credits */
+  $$(".frame img").forEach(img => {
+    const mark = () => {
+      const frame = img.closest(".frame"), fig = img.closest("figure");
+      frame.classList.add("has-photo");
+      if (fig.dataset.credit) $(".credit", frame).textContent = "Photo: " + fig.dataset.credit;
+    };
+    if (img.complete && img.naturalWidth) mark(); else img.addEventListener("load", mark);
+  });
+
+  /* header */
+  const hdr = $(".hdr");
+  const onScrollHdr = () => hdr.classList.toggle("is-scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScrollHdr, { passive: true }); onScrollHdr();
+
+  /* mobile menu */
+  const mbtn = $(".menu-btn"), mnav = $("#mnav");
+  const setMenu = open => {
+    mbtn.setAttribute("aria-expanded", String(open));
+    mnav.hidden = !open;
+    document.documentElement.classList.toggle("menu-open", open);
+  };
+  mbtn.addEventListener("click", () => setMenu(mbtn.getAttribute("aria-expanded") !== "true"));
+  mnav.addEventListener("click", e => { if (e.target.closest("a,button")) setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth >= 960 && !mnav.hidden) setMenu(false); });
+
+  /* directory links only when a real directory exists */
+  if (CONFIG.directoryUrl) {
+    $$('a[href="#explore"]').forEach(a => { a.href = CONFIG.directoryUrl; });
+    $$("[data-district]").forEach(el => el.classList.add("is-link"));
+    document.addEventListener("click", e => {
+      const d = e.target.closest("[data-district]");
+      if (!d) return;
+      const sep = CONFIG.directoryUrl.includes("?") ? "&" : "?";
+      window.location.href = CONFIG.directoryUrl + sep + "location=" + encodeURIComponent(d.dataset.district);
+    });
+  }
+
+  /* ---------------- HERO PARALLAX (subtle, desktop only) ---------------- */
+  const hero = $("#hero"), collage = $("#collage");
+  if (!reduce && window.matchMedia("(pointer: fine)").matches) {
+    let raf = 0;
+    hero.addEventListener("pointermove", e => {
+      if (window.innerWidth < 960) return;
+      const r = collage.getBoundingClientRect();
+      const x = clamp((e.clientX - (r.left + r.width / 2)) / r.width, -1, 1);
+      const y = clamp((e.clientY - (r.top + r.height / 2)) / r.height, -1, 1);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        collage.style.setProperty("--mx", x.toFixed(3));
+        collage.style.setProperty("--my", y.toFixed(3));
+      });
+    });
+    hero.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(raf);
+      collage.style.setProperty("--mx", "0");
+      collage.style.setProperty("--my", "0");
+    });
+  }
+
+  /* ---------------- TICKER ---------------- */
+  const ticker = $("#ticker"), track = $("#ticker-track"), ctl = $("#ticker-ctl");
+  const firstGroup = $(".ticker__group", track);
+  if (!reduce) {
+    for (let i = 0; i < 2; i++) track.appendChild(firstGroup.cloneNode(true));
+    const setSpeed = () => {
+      const w = firstGroup.getBoundingClientRect().width;
+      if (w) track.style.setProperty("--dur", (w / 40).toFixed(2) + "s");
+    };
+    setSpeed(); fontsReady(setSpeed);
+    window.addEventListener("resize", setSpeed);
+    ticker.classList.add("is-live");
+  }
+  ctl.addEventListener("click", () => {
+    const paused = ctl.getAttribute("aria-pressed") !== "true";
+    ctl.setAttribute("aria-pressed", String(paused));
+    ctl.setAttribute("aria-label", paused ? "Play the moving district list" : "Pause the moving district list");
+    ticker.classList.toggle("is-paused", paused);
+  });
+
+  /* ---------------- THE GROVYN STAR SURPRISE ---------------- */
+  const EGG_TEXT = "छत्तीसगढ़िया सबले बढ़िया!";
+  const egg = $("#egg");
+  let eggFrom = null, lastPointer = "mouse";
+  const TRIGGERS = ".t-egg, .ftr__star";
+  const openEgg = btn => {
+    eggFrom = btn;
+    if (btn.closest("#ticker")) ticker.classList.add("is-held");
+    $$(TRIGGERS).forEach(b => b.classList.toggle("is-open", b === btn));
+    if (btn.hasAttribute("aria-expanded")) btn.setAttribute("aria-expanded", "true");
+    if (egg.textContent !== EGG_TEXT) egg.textContent = EGG_TEXT;
+    const r = btn.getBoundingClientRect(), w = egg.offsetWidth, cx = r.left + r.width / 2;
+    const x = clamp(cx, w / 2 + 8, window.innerWidth - w / 2 - 8);
+    egg.style.left = x + "px";
+    egg.style.top = (r.top - 10) + "px";
+    egg.style.setProperty("--ax", clamp(cx - (x - w / 2), 16, w - 16) + "px");
+    egg.classList.add("is-open");
+  };
+  const closeEgg = () => {
+    if (!eggFrom) return;
+    if (eggFrom.hasAttribute("aria-expanded")) eggFrom.setAttribute("aria-expanded", "false");
+    eggFrom = null;
+    egg.classList.remove("is-open");
+    ticker.classList.remove("is-held");
+    $$(TRIGGERS).forEach(b => b.classList.remove("is-open"));
+  };
+  document.addEventListener("pointerdown", e => { lastPointer = e.pointerType || "mouse"; });
+  document.addEventListener("pointerover", e => {
+    const b = e.target.closest(TRIGGERS);
+    if (b && e.pointerType === "mouse") openEgg(b);
+  });
+  document.addEventListener("pointerout", e => {
+    const b = e.target.closest(TRIGGERS);
+    if (b && e.pointerType === "mouse" && !b.contains(e.relatedTarget)) closeEgg();
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest(TRIGGERS);
+    if (!b) { if (eggFrom) closeEgg(); return; }
+    e.stopPropagation();
+    const keyboard = e.detail === 0;
+    if (!keyboard && lastPointer === "mouse") { openEgg(b); return; }
+    eggFrom === b ? closeEgg() : openEgg(b);
+  }, true);
+  $(".ftr__star").addEventListener("blur", closeEgg);
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (eggFrom) closeEgg();
+    if (!mnav.hidden) { setMenu(false); mbtn.focus(); }
+  });
+  window.addEventListener("scroll", closeEgg, { passive: true });
+  window.addEventListener("resize", closeEgg);
+
+  /* ---------------- JOURNEY ---------------- */
+  const routeWrap = $("#route-wrap"), fillBar = $("#route-fill");
+  const stops = $$(".stop", routeWrap), dots = stops.map(s => $(".stop__dot", s));
+  const mqH = window.matchMedia("(min-width: 900px)");
+  let routeRaf = 0;
+  const updateRoute = () => {
+    routeRaf = 0;
+    const wr = routeWrap.getBoundingClientRect(), vh = window.innerHeight, horiz = mqH.matches;
+    const centers = dots.map(d => {
+      const r = d.getBoundingClientRect();
+      return horiz ? r.left + r.width / 2 - wr.left : r.top + r.height / 2 - wr.top;
+    });
+    const first = centers[0], total = centers[centers.length - 1] - first;
+    let len;
+    if (reduce) len = total;
+    else if (horiz) len = clamp((vh * 0.85 - wr.top) / (vh * 0.45), 0, 1) * total;
+    else len = clamp(vh * 0.6 - wr.top - first, 0, total);
+    if (horiz) {
+      fillBar.style.left = first + "px"; fillBar.style.width = len + "px";
+      fillBar.style.top = ""; fillBar.style.height = "";
+    } else {
+      fillBar.style.top = first + "px"; fillBar.style.height = len + "px";
+      fillBar.style.left = ""; fillBar.style.width = "";
+    }
+    let active = 0;
+    centers.forEach((c, i) => {
+      const reached = c - first <= len + 1;
+      stops[i].classList.toggle("is-reached", reached);
+      if (reached) active = i;
+    });
+    stops.forEach((s, i) => s.classList.toggle("is-active", i === active));
+  };
+  const queueRoute = () => { if (!routeRaf) routeRaf = requestAnimationFrame(updateRoute); };
+  window.addEventListener("scroll", queueRoute, { passive: true });
+  window.addEventListener("resize", queueRoute);
+  fontsReady(queueRoute);
+  updateRoute();
+
+  /* ---------------- PREVIEW TABS ---------------- */
+  const tabsEl = $("#tabs"), pill = $(".tabs__pill", tabsEl), tabs = $$('[role="tab"]', tabsEl);
+  const panels = $("#panels"), mode = $("#device-mode"), url = $("#device-url");
+  const placePill = () => {
+    const t = tabs.find(x => x.getAttribute("aria-selected") === "true");
+    pill.style.width = t.offsetWidth + "px";
+    pill.style.transform = "translateX(" + t.offsetLeft + "px)";
+  };
+  tabsEl.classList.add("has-pill");
+  placePill(); fontsReady(placePill);
+  window.addEventListener("resize", placePill);
+  const selectTab = t => {
+    const toWs = t.id === "tab-ws";
+    panels.dataset.dir = toWs ? "fwd" : "back";
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on));
+      x.tabIndex = on ? 0 : -1;
+      $("#" + x.getAttribute("aria-controls")).classList.toggle("is-on", on);
+    });
+    mode.textContent = toWs ? "Private" : "Public";
+    mode.classList.toggle("is-private", toWs);
+    url.textContent = toWs ? "Only you can see this" : "creator.grovyn.in/creators/your-name";
+    placePill();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t));
+    t.addEventListener("keydown", e => {
+      let n = null;
+      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") n = tabs[0];
+      if (e.key === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n); n.focus(); }
+    });
+  });
+
+  /* ---------------- BRAND FINDER ---------------- */
+  const finder = { cat: "Food and Culinary", loc: "Raipur" };
+  const NOUN = { "Food and Culinary":"Food creators", "Travel and Tourism":"Travel creators", "Photography":"Photographers", "Film and Production":"Filmmakers", "Fashion and Style":"Fashion creators", "Music":"Musicians" };
+  const fq = $("#finder-q");
+  const renderFinder = () => {
+    fq.textContent = "";
+    const m = document.createElement("mark"); m.textContent = NOUN[finder.cat] || "Creators";
+    fq.appendChild(m);
+    fq.appendChild(document.createTextNode(finder.loc === "Anywhere in Chhattisgarh" ? " across Chhattisgarh" : " in " + finder.loc));
+  };
+  $$(".chip[data-group]").forEach(c => c.addEventListener("click", () => {
+    const g = c.dataset.group;
+    $$('.chip[data-group="' + g + '"]').forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    finder[g] = c.dataset.value; renderFinder();
+  }));
+
+  /* ---------------- VALIDATION ---------------- */
+  function isUrl(v){
+    try { const u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v); return /\.[a-z]{2,}$/i.test(u.hostname); }
+    catch (err) { return false; }
+  }
+  function validate(el){
+    const v = (el.value || "").trim();
+    let msg = "";
+    if (el.type === "checkbox") { if (el.required && !el.checked) msg = el.dataset.msg || "Please tick this box."; }
+    else if (el.required && !v) msg = el.dataset.msg || "This field is required.";
+    else if (v && el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Enter a valid email address, like name@example.com.";
+    else if (v && el.dataset.kind === "url" && !isUrl(v)) msg = "Enter a full link, like youtube.com/@you or yoursite.com.";
+    else if (v && el.dataset.kind === "handle" && !/^@?[A-Za-z0-9._]{1,30}$/.test(v)) msg = "Use letters, numbers, dots or underscores, without spaces.";
+    const err = $(".field__err", el.closest(".field"));
+    if (!err.id) err.id = (el.id || el.name) + "-err";
+    el.setAttribute("aria-describedby", err.id + (el.id === "a-intro" ? " a-intro-count" : ""));
+    err.textContent = msg;
+    if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  const fieldsOf = root => $$("input,select,textarea", root).filter(f => f.name);
+  const validateAll = fields => { let first = null; fields.forEach(f => { if (!validate(f) && !first) first = f; }); return first; };
+  const setStatus = (form, text, tone) => {
+    const s = $(".form__status", form); if (!s) return;
+    s.textContent = text; s.dataset.tone = tone || "";
+  };
+  $$("form[data-endpoint]").forEach(form => {
+    fieldsOf(form).forEach(f => {
+      f.addEventListener("blur", () => { if (f.dataset.touched) validate(f); });
+      f.addEventListener("input", () => { f.dataset.touched = "1"; if (f.getAttribute("aria-invalid")) validate(f); });
+      f.addEventListener("change", () => { f.dataset.touched = "1"; if (f.getAttribute("aria-invalid")) validate(f); });
+    });
+  });
+  const intro = $("#a-intro"), introCount = $("#a-intro-count");
+  intro.addEventListener("input", () => { introCount.textContent = intro.value.length + " / 280"; });
+
+  /* ---------------- CATEGORY SELECTION (synced with the form) ---------------- */
+  const aCat = $("#a-cat"), pickedText = $("#cat-picked"), catBtn = $("#cat-btn");
+  let picked = CATS.includes(store.get("grovyn.category")) ? store.get("grovyn.category") : "";
+  const renderPicked = () => {
+    $$(".cat").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.category === picked)));
+    pickedText.textContent = picked ? "You picked " + picked + ". It'll be filled in on your application." : "Tap a category and we'll fill it in on your application.";
+    catBtn.textContent = picked ? "Apply as " + picked : "Apply for Founding Creator Access";
+  };
+  const setPicked = (v, fromForm) => {
+    const prev = picked;
+    picked = v;
+    store.set("grovyn.category", v);
+    if (!fromForm) {
+      if (v) aCat.value = v;
+      else if (aCat.value === prev) aCat.value = "";
+      if (aCat.getAttribute("aria-invalid")) validate(aCat);
+    }
+    renderPicked();
+  };
+  $$(".cat").forEach(b => b.addEventListener("click", () => {
+    setPicked(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.category, false);
+  }));
+  aCat.addEventListener("change", () => setPicked(aCat.value, true));
+  if (picked) aCat.value = picked;
+  renderPicked();
+
+  /* ---------------- DIALOGS ---------------- */
+  const openDialog = (id, src) => {
+    const d = document.getElementById(id); if (!d) return;
+    d._return = document.activeElement;
+    if (id === "m-apply" && picked && !aCat.value) aCat.value = picked;
+    if (id === "m-brand") {
+      const isContact = src === "contact";
+      $("#m-brand-k").textContent = isContact ? "Contact" : "For brands and agencies";
+      $("#m-brand-t").textContent = isContact ? "Get in touch" : "Tell us what you're looking for";
+      if (src === "finder") { $("#b-cat").value = finder.cat; $("#b-loc").value = finder.loc; }
+    }
+    if (typeof d.showModal === "function") { if (!d.open) d.showModal(); }
+    else d.setAttribute("open", "");
+  };
+  const closeDialog = d => { if (d.close) d.close(); else d.removeAttribute("open"); };
+  $$("dialog.modal").forEach(d => {
+    let downOnBackdrop = false;
+    d.addEventListener("pointerdown", e => { downOnBackdrop = e.target === d; });
+    d.addEventListener("click", e => { if (e.target === d && downOnBackdrop) closeDialog(d); });
+    d.addEventListener("close", () => { if (d._return && document.contains(d._return)) d._return.focus(); });
+  });
+  document.addEventListener("click", e => {
+    const c = e.target.closest("[data-close]");
+    if (c) { const dl = c.closest("dialog"); if (dl) closeDialog(dl); return; }
+    const t = e.target.closest("[data-open]"); if (!t) return;
+    const kind = t.dataset.open, src = t.dataset.from || kind;
+    if (kind === "contact" && CONFIG.contactEmail) { e.preventDefault(); window.location.href = "mailto:" + CONFIG.contactEmail; return; }
+    const ext = { apply: CONFIG.applyUrl, brand: CONFIG.brandUrl, signin: CONFIG.signInUrl }[kind];
+    e.preventDefault();
+    if (ext) { window.location.href = ext; return; }
+    const parent = t.closest("dialog");
+    if (parent && parent.id === "m-signin" && kind === "apply") closeDialog(parent);
+    setMenu(false);
+    openDialog("m-" + (kind === "contact" ? "brand" : kind), src);
+  });
+
+  /* ---------------- SUBMISSION (success only when the server confirms) ---------------- */
+  async function send(form){
+    if (form.dataset.busy === "1") return;
+    const endpoint = CONFIG.endpoints[form.dataset.endpoint];
+    if (!endpoint) {
+      setStatus(form, "Not sent. This page is a preview and isn't connected to Grovyn's system yet, so nothing left your browser.", "info");
+      return;
+    }
+    const btn = $('[type="submit"]', form);
+    const label = btn.dataset.label || btn.textContent.trim();
+    btn.dataset.label = label;
+    form.dataset.busy = "1";
+    form.setAttribute("aria-busy", "true");
+    btn.disabled = true; btn.textContent = "Sending…";
+    setStatus(form, "", "");
+
+    if (!form._sid) form._sid = uid();
+    const data = { submissionId: form._sid, source: "creator.grovyn.in" };
+    fieldsOf(form).forEach(f => { data[f.name] = f.type === "checkbox" ? f.checked : f.value.trim(); });
+    if (data.instagram) data.instagram = data.instagram.replace(/^@/, "");
+
+    const ctrl = "AbortController" in window ? new AbortController() : null;
+    const timer = setTimeout(() => ctrl && ctrl.abort(), 15000);
+    let ok = false;
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (res.ok) ok = true;
+      else if (res.status === 409) setStatus(form, form.dataset.dupe, "info");
+      else if (res.status === 400 || res.status === 422) setStatus(form, "Some details weren't accepted. Please check the form and try again.", "error");
+      else if (res.status === 429) setStatus(form, "Too many attempts. Please wait a minute and try again. Your details are still here.", "error");
+      else setStatus(form, "Our server had a problem (error " + res.status + "). Your details are still here, so you can try again.", "error");
+    } catch (err) {
+      setStatus(form, err && err.name === "AbortError"
+        ? "This is taking too long. Your details are still here. Please try again."
+        : "Couldn't reach Grovyn. Check your connection and try again. Your details are still here.", "error");
+    } finally {
+      clearTimeout(timer);
+      delete form.dataset.busy;
+      form.removeAttribute("aria-busy");
+      btn.disabled = false;
+      btn.textContent = ok ? label : "Try again";
+    }
+    if (ok) {
+      const box = form.closest(".modal__box");
+      form.hidden = true;
+      $$("[data-hide-on-done]", box).forEach(el => { el.hidden = true; });
+      const done = $(".done", box);
+      done.hidden = false;
+      done.focus();
+    }
+  }
+
+  /* apply: two steps */
+  const applyForm = $("#f-apply");
+  const steps = $$(".step", applyForm);
+  const stepNum = $("#a-stepnum"), stepBar = $("#a-stepbar"), stepLabel = $("#a-steplabel");
+  let step = 1;
+  const showStep = (n, focus) => {
+    step = n;
+    steps.forEach(fs => {
+      const on = Number(fs.dataset.step) === n;
+      fs.hidden = !on;
+      fs.classList.toggle("is-entering", on);
+    });
+    stepNum.textContent = "0" + n;
+    stepBar.style.setProperty("--p", String(n / 2));
+    stepLabel.textContent = n === 1 ? "Step 1 of 2: Your details" : "Step 2 of 2: Your creator presence";
+    if (focus) { const f = fieldsOf(steps[n - 1])[0]; if (f) f.focus(); }
+  };
+  const goNext = () => {
+    const first = validateAll(fieldsOf(steps[0]));
+    if (first) { first.focus(); return; }
+    showStep(2, true);
+  };
+  $("[data-next]", applyForm).addEventListener("click", goNext);
+  $("[data-back]", applyForm).addEventListener("click", () => showStep(1, true));
+  fieldsOf(steps[0]).forEach(f => f.addEventListener("keydown", e => {
+    if (e.key === "Enter" && f.tagName === "INPUT") { e.preventDefault(); goNext(); }
+  }));
+  applyForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (step === 1) { goNext(); return; }
+    const bad1 = validateAll(fieldsOf(steps[0]));
+    if (bad1) { showStep(1, false); bad1.focus(); return; }
+    const bad2 = validateAll(fieldsOf(steps[1]));
+    if (bad2) { setStatus(applyForm, "Please fix the highlighted fields.", "error"); bad2.focus(); return; }
+    send(applyForm);
+  });
+  showStep(1, false);
+
+  /* brand form */
+  const brandForm = $("#f-brand");
+  brandForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const bad = validateAll(fieldsOf(brandForm));
+    if (bad) { setStatus(brandForm, "Please fix the highlighted fields.", "error"); bad.focus(); return; }
+    send(brandForm);
+  });
+
+  /* ---------------- REVEAL ---------------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("rv");
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    $$("[data-reveal]").forEach(el => io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

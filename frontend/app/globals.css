@@ -213,3 +213,117 @@
     border-width: 0;
   }
 }
+
+/* ── Grovyn Creator Network Theme Extensions ───────────────────────── */
+@theme {
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+
+  --color-cream: #f2ece1;
+  --color-cream-light: #faf6ee;
+  --color-ink: #141413;
+  --color-ink-soft: #4a4741;
+  --color-ink-muted: #767167;
+  --color-line: #ded7c9;
+  --color-orange: #ff4b1f;
+  --color-orange-hover: #e03a12;
+  --color-blue: #2538f5;
+  --color-lime: #d6f836;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 82;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-ink {
+  box-shadow: 4px 4px 0 #141413;
+}
+
+.shadow-ink-sm {
+  box-shadow: 2.5px 2.5px 0 #141413;
+}
+
+.shadow-ink-lg {
+  box-shadow: 6px 6px 0 #141413;
+}
+
+.shadow-orange {
+  box-shadow: 3.5px 3.5px 0 #ff4b1f;
+}
+
+.bg-halftone {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.14) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.bg-halftone-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.num-outline-orange {
+  color: transparent;
+  -webkit-text-stroke: 1.8px #ff4b1f;
+}
+
+.num-outline-blue {
+  color: transparent;
+  -webkit-text-stroke: 1.8px #2538f5;
+}
+
+.num-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.8px #141413;
+}
+
+@keyframes grovyn-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(-2deg); }
+}
+
+@keyframes grovyn-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(5deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(6.5deg); }
+}
+
+@keyframes grovyn-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(-3.2deg); }
+}
+
+@keyframes grovyn-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes grovyn-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-float-a { animation: grovyn-float-a 6.2s ease-in-out infinite; }
+.animate-float-b { animation: grovyn-float-b 7.1s ease-in-out infinite; }
+.animate-float-c { animation: grovyn-float-c 5.8s ease-in-out infinite; }
+.animate-spin-slow { animation: grovyn-spin-slow 24s linear infinite; }
+.animate-grovyn-marquee {
+  display: flex;
+  width: max-content;
+  animation: grovyn-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.ticker-container:hover .animate-grovyn-marquee,
+.ticker-container:focus-within .animate-grovyn-marquee,
+.ticker-container[data-paused="true"] .animate-grovyn-marquee {
+  animation-play-state: paused;
+}
+

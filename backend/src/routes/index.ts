@@ -12,6 +12,7 @@ import { creatorsRouter } from "../modules/creators/creators.routes.js";
 import { brandsRouter } from "../modules/brands/brands.routes.js";
 import { campaignsRouter } from "../modules/campaigns/campaigns.routes.js";
 import { adminRouter } from "../modules/admin/admin.routes.js";
+import { v1Router } from "../modules/v1/v1.routes.js";
 
 /**
  * The API surface, assembled in one place so the routing table is readable
@@ -47,6 +48,7 @@ apiRouter.use("/creators", creatorsRouter);
 apiRouter.use("/brands", brandsRouter);
 apiRouter.use("/campaigns", campaignsRouter);
 apiRouter.use("/admin", adminRouter);
+apiRouter.use("/v1", v1Router);
 
 // Public — Privacy Policy and Data Deletion HTML pages for Meta App requirement
 apiRouter.get("/privacy", (_req, res) => {

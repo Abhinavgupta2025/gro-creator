@@ -1,0 +1,998 @@
+# GROVYN CREATOR NETWORK
+## MASTER CREATIVE, DESIGN AND DEVELOPMENT BRIEF
+### Build a world-class, single-page landing website for creator.grovyn.in
+
+You are not being asked to generate another generic startup landing page.
+
+You are acting as a world-class digital creative director, senior product designer, brand strategist, conversion-focused UX writer, motion designer, SEO/AEO/GEO specialist and senior frontend engineer.
+
+Your task is to design and build the public-facing landing page for **Grovyn Creator Network**, an emerging creator discovery platform starting in Chhattisgarh, India, with the ambition to serve creators, brands and agencies across India and eventually other markets.
+
+The finished website must feel like it was commissioned from an exceptional independent digital design studio.
+
+It must feel considered, original, confident, editorial, visually memorable and commercially intelligent.
+
+Do not make it look like an AI-generated website, a generic SaaS template, a government portal, an influencer marketing agency website or a copied marketplace template.
+
+The goal is to make visitors understand the product almost immediately and make them want to register.
+
+---
+
+# 1. UNDERSTAND THE PRODUCT BEFORE DESIGNING
+
+## What is Grovyn Creator Network?
+
+Grovyn is a centralised creator discovery and networking platform.
+
+Today, creators are distributed across Instagram, YouTube, Facebook and other platforms. Brands and agencies often have to search manually, ask for recommendations, scroll through social media and depend on personal connections to find the right creators.
+
+There is no simple, organised place where a brand can browse a diverse collection of regional creators, understand their work and discover suitable talent.
+
+Grovyn wants to change that.
+
+Creators can register themselves, select their categories, showcase their portfolios, add social media profiles and become discoverable.
+
+Brands, businesses and agencies can explore creators by category, location, niche and content style.
+
+The platform also aims to nurture a connected creator community and progressively introduce collaboration opportunities and creator business tools.
+
+**The central product idea: One place to discover the creators you didn't know existed.**
+
+## What Grovyn is not
+
+- Not an influencer marketing agency.
+- Not just an Instagram analytics dashboard.
+- Not just a social media directory.
+- Not a follower-count competition.
+- Not a promise of guaranteed brand deals.
+- Not a government-backed initiative or an official award platform.
+
+It is an independent creator discovery network.
+
+## Primary positioning
+
+**A home for creators. A discovery network for brands.**
+
+Supporting positioning:
+
+A place where creators showcase their work, get discovered and connect with brands, while businesses find creative talent beyond their existing networks.
+
+The launch begins with Chhattisgarh, but the brand and website should not look geographically restricted or incapable of expansion.
+
+---
+
+# 2. THE CREATIVE DIRECTION
+
+I want a distinctive visual identity, not the standard SaaS design language.
+
+Think of the design quality and attention to detail found in excellent independent digital studios, contemporary editorial magazines, premium creative portfolios and modern culture platforms.
+
+The site should feel like a meeting point between:
+
+- A curated creative directory.
+- An independent culture publication.
+- A premium creator portfolio platform.
+- A modern technology product.
+
+## Art direction
+
+Develop a distinctive visual system using:
+
+- Strong editorial typography.
+- Excellent whitespace and composition.
+- Intentional asymmetry.
+- Rich photographic storytelling.
+- Carefully designed creator profile previews.
+- Interesting typography-led sections.
+- Sophisticated transitions and subtle motion.
+- Strong visual contrast.
+- A restrained but recognisable colour palette.
+
+Avoid the predictable purple-blue gradient, glowing blobs, floating glass cards, generic AI illustrations and repetitive rounded-card layouts.
+
+### Suggested visual palette
+
+Use this as a starting point, not a rigid limitation.
+
+- Warm ivory or soft off-white as the primary background.
+- Deep ink or charcoal for typography and contrast.
+- One memorable electric accent such as acid lime, vivid orange or a carefully selected cobalt.
+- Neutral grey for secondary information.
+- A few carefully chosen photographic colour moments.
+
+The final palette must look intentional and sophisticated.
+
+Do not use every accent colour at once.
+
+### Typography
+
+Use a premium typography pairing.
+
+Consider:
+- A distinctive editorial display typeface for large headlines.
+- A highly readable contemporary sans-serif for body copy and interface text.
+
+Typography should carry much of the visual personality.
+
+Use expressive scale, precise line breaks, thoughtful letter spacing and restrained uppercase labels.
+
+Never make text unnecessarily tiny just to achieve an aesthetic.
+
+### Visual personality
+
+The website should communicate:
+
+- Creative energy.
+- Belonging.
+- Discovery.
+- Professional credibility.
+- Regional identity without regional limitations.
+- Opportunity without making unrealistic promises.
+
+Chhattisgarh should be present in the story, not reduced to clichés.
+
+Do not use generic tribal motifs, random Indian cultural patterns, stock photos of people pretending to be creators or stereotypical regional imagery.
+
+Use authentic creator-oriented visual storytelling.
+
+If actual creator photography and portfolios are unavailable, use clearly illustrative, non-identifiable creative placeholders. Do not invent real creator identities, testimonials, social handles or performance figures.
+
+---
+
+# 3. THE FIRST FIVE SECONDS
+
+The first screen is the most important part of the website.
+
+A visitor should understand three things immediately:
+
+1. What Grovyn is.
+2. Who it is for.
+3. What they should do next.
+
+The page must immediately communicate that creators can join and brands can discover them.
+
+## Header
+
+Create a premium, minimal navigation bar.
+
+Left:
+GROVYN
+
+Use a custom typographic treatment for the logo if the official logo asset is not available. Do not invent a complicated icon.
+
+Navigation:
+- Discover Creators
+- For Creators
+- For Brands
+- About
+
+Right:
+- Sign In
+- Join the Network
+
+The header should be sticky or intelligently transition into a compact sticky navigation after scrolling.
+
+On mobile, create a beautiful, accessible navigation menu.
+
+## Hero section
+
+Use this headline as the initial copy direction:
+
+Eyebrow:
+THE CREATOR NETWORK, STARTING IN CHHATTISGARH
+
+Headline:
+**Your talent deserves to be discovered.**
+
+Supporting copy:
+
+A place for creators to showcase their work, connect with brands and become easier to discover. Explore the people creating across Chhattisgarh and beyond.
+
+Primary CTA:
+**Join as a Creator**
+
+Secondary CTA:
+**I'm a Brand / Agency**
+
+Additional text link:
+Explore the network
+
+Small supporting line:
+Free to join. Open to creators across every category.
+
+Do not rewrite this into generic motivational language.
+
+The headline must remain the hero's visual anchor.
+
+### Hero visual treatment
+
+Do not simply place text on the left and three generic cards on the right.
+
+Create an art-directed composition that visually communicates a living creator network.
+
+Potential visual elements:
+- A carefully arranged editorial collage of creator portraits and content thumbnails.
+- Creator profile fragments.
+- Video frame previews.
+- Category labels.
+- Small location identifiers.
+- Social platform indicators.
+- A visual representation of different creator disciplines.
+
+The composition should feel curated, not randomly scattered.
+
+Use real supplied assets if available. Otherwise use high-quality illustrative placeholders that are clearly not presented as actual Grovyn members.
+
+The visual should be attractive enough to make visitors want to explore the rest of the page.
+
+---
+
+# 4. MAKE THE PRODUCT UNDERSTANDABLE
+
+Do not make visitors guess what happens after registration.
+
+Build a strong section immediately after the hero.
+
+Section eyebrow:
+ONE NETWORK. DIFFERENT POSSIBILITIES.
+
+Headline:
+**Good work should not stay hidden in a feed.**
+
+Supporting copy:
+
+There are creators making extraordinary content in every city, category and community. Grovyn gives that work a place to be seen and makes it easier for the right people to find each other.
+
+Introduce three distinct audience pathways.
+
+## Pathway 1: Creators
+
+Headline:
+**Make your work easier to find.**
+
+Copy:
+
+Create your own creator profile, choose your categories, showcase your best work and add your social platforms. Give brands and businesses a clearer picture of what you create and where to find you.
+
+CTA:
+Create your creator profile
+
+Visual:
+A beautifully designed sample public creator profile, with a photograph, category, location, short introduction, social links and featured content.
+
+## Pathway 2: Brands and businesses
+
+Headline:
+**Find the talent beyond your usual circle.**
+
+Copy:
+
+Discover creators by category, location, content style and platform. Explore their work, understand what they create and find people who fit your brand.
+
+CTA:
+Explore for brands
+
+Visual:
+A polished creator discovery interface with category filters and sample creator cards.
+
+## Pathway 3: Agencies and creative partners
+
+Headline:
+**A wider network for better creative work.**
+
+Copy:
+
+Explore regional talent, discover new creative voices and identify creators for campaigns, productions, events and brand collaborations.
+
+CTA:
+Connect with Grovyn
+
+Visual:
+An editorial composition of creator categories, campaign briefs and creative portfolio previews.
+
+Important:
+These are product pathways, not three different websites.
+
+Keep the experience unified under Grovyn.
+
+---
+
+# 5. CREATOR DISCOVERY SECTION
+
+This is a core differentiator and must receive excellent design attention.
+
+Section eyebrow:
+EXPLORE THE NETWORK
+
+Headline:
+**Different voices. Different worlds. One place to discover them.**
+
+Supporting copy:
+
+From food and travel to photography, fashion, music and filmmaking, explore creators by what they do and the stories they tell.
+
+Create a visually engaging category discovery experience.
+
+Categories should include:
+
+- Food and Culinary
+- Travel and Tourism
+- Fashion and Style
+- Lifestyle
+- Photography
+- Videography
+- Film and Production
+- Music
+- Art and Illustration
+- Comedy and Entertainment
+- Education
+- Technology
+- Fitness and Wellness
+- Gaming
+- Beauty
+- Business
+- Culture and Community
+- Other Creative Fields
+
+Design this section with a unique visual treatment.
+
+Do not make it a boring grid of identical cards.
+
+Possible approaches:
+- Editorial category tiles.
+- A horizontal interactive category rail.
+- A visual mosaic.
+- Carefully varied image proportions.
+- Hover states that reveal a short description.
+
+Each category should feel like an invitation to explore.
+
+If actual creator records exist in the backend, use them.
+
+If they do not, do not fabricate profiles or imply that fictional people are registered Grovyn creators.
+
+Provide a clear route to browse creators once the discovery directory is live.
+
+---
+
+# 6. SHOW WHAT A CREATOR PROFILE ACTUALLY LOOKS LIKE
+
+The biggest product insight from creator feedback is that a brand should be able to understand a creator quickly.
+
+They should be able to see:
+
+- Who the creator is.
+- What they create.
+- Where they are based.
+- Which platforms they use.
+- What their best content looks like.
+- How to contact or enquire about working with them.
+
+Create a dedicated visual showcase of an example Grovyn profile.
+
+The profile preview should include:
+
+- Creator portrait.
+- Display name.
+- Category.
+- City and state.
+- Short biography.
+- Instagram and YouTube links.
+- Featured video or content thumbnails.
+- Portfolio highlights.
+- Collaboration preferences.
+- A contact or enquiry action.
+
+The design should communicate that the creator's work is the centrepiece.
+
+Show a visually compelling selection of content.
+
+Where supported, show a preview of an embedded social post.
+
+Do not make the landing page dependent on Instagram API access.
+
+Do not display fabricated follower counts, views, engagement rates or account verification.
+
+If the example is illustrative, label it as a product preview.
+
+Section headline:
+**More than a handle. A proper place to showcase your work.**
+
+Supporting copy:
+
+Your Instagram may show what you post. Your Grovyn profile brings your creative identity, portfolio and collaboration interests together in one place.
+
+---
+
+# 7. THE PROBLEM AND THE REASON GROVYN EXISTS
+
+This section should create genuine recognition, particularly among content agency owners, marketing managers, founders and brand teams.
+
+Headline:
+**Finding the right creator shouldn't take ten different conversations.**
+
+Use a strong before-and-after narrative.
+
+### Today
+
+- Searching Instagram manually.
+- Asking friends and contacts for recommendations.
+- Scrolling through hundreds of profiles.
+- Struggling to compare creators across categories.
+- Having no central place to explore regional talent.
+- Losing track of interesting creators.
+
+### With Grovyn
+
+- Browse creators in one place.
+- Explore by category and location.
+- Understand their creative style.
+- View selected work and portfolio highlights.
+- Discover talent beyond existing networks.
+- Start a conversation with the right creator.
+
+This must be presented as a clear, thoughtful comparison.
+
+Do not exaggerate what the current platform already automates.
+
+The purpose is to make the problem recognisable, not to make competitors look bad.
+
+---
+
+# 8. HOW IT WORKS
+
+Create a simple, highly visual four-step explanation.
+
+Headline:
+**A simpler way to find each other.**
+
+For creators:
+
+01. Join the network.
+Create your account and choose your categories.
+
+02. Build your profile.
+Add your introduction, social links and best work.
+
+03. Get discovered.
+Make your creative identity easier for brands and businesses to find.
+
+04. Explore opportunities.
+Connect and discover potential collaborations as the network develops.
+
+For brands:
+
+01. Enter the network.
+02. Choose what kind of creator you need.
+03. Explore profiles and portfolios.
+04. Reach out to creators who fit your brief.
+
+Make both journeys easy to understand without forcing visitors to read lengthy descriptions.
+
+---
+
+# 9. A SECTION ABOUT THE COMMUNITY
+
+Headline:
+**Built around the people who make things happen.**
+
+Copy:
+
+A food creator documenting a local favourite. A photographer capturing a city differently. A filmmaker telling stories that deserve a bigger audience. A musician finding their own sound.
+
+Creative talent does not come from one category, one city or one follower count.
+
+Grovyn is being built to bring these voices into one connected network.
+
+Starting with Chhattisgarh. Open to every creative journey.
+
+This should be a strong emotional section, but avoid overdramatic motivational writing.
+
+Use a carefully curated image-led composition.
+
+Do not invent community statistics or claim a large existing network.
+
+---
+
+# 10. FOR BRANDS AND AGENCIES
+
+This section must speak to the actual buyer.
+
+Think like a content agency owner, marketing director, brand manager, founder or business owner.
+
+They are not looking for vague words like innovation, empowerment and transformation.
+
+They want to find relevant people who can create the content they need.
+
+Headline:
+**The next creator you work with might be closer than you think.**
+
+Copy:
+
+Whether you're planning a campaign, looking for regional voices, sourcing video content or building long-term creator relationships, Grovyn gives you a place to discover creative talent beyond your existing contacts.
+
+Use cases:
+- Find regional creators for brand campaigns.
+- Discover food and lifestyle creators for hospitality businesses.
+- Find photographers and videographers for productions.
+- Explore local voices for tourism and destination campaigns.
+- Discover creators for product launches and content partnerships.
+- Identify creative talent for events and brand activations.
+
+CTA:
+Discover Creators
+
+Secondary CTA:
+Talk to Grovyn
+
+Do not promise campaign performance, guaranteed leads, conversions or a specific number of available creators.
+
+---
+
+# 11. THE FINAL CONVERSION SECTION
+
+This should be visually memorable.
+
+Use a strong background treatment and large editorial typography.
+
+Headline:
+**Your next opportunity starts with being discoverable.**
+
+Supporting copy:
+
+Whether you create, build brands or bring creative projects to life, there is a place for you in the Grovyn network.
+
+Primary CTA:
+Join the Network
+
+Secondary CTA:
+I'm a Brand / Agency
+
+Supporting line:
+Start with a profile. Bring your work into view.
+
+This section should feel like a confident invitation, not an aggressive sales pitch.
+
+---
+
+# 12. FAQ SECTION
+
+Build a clean, accessible accordion with genuine questions.
+
+Questions and answers:
+
+1. What is Grovyn Creator Network?
+
+Grovyn is a creator discovery network where creators can showcase their work and brands, businesses and agencies can discover creative talent.
+
+2. Who can join?
+
+Content creators, YouTubers, photographers, videographers, filmmakers, artists, musicians, educators and other creative professionals can register.
+
+3. Do I need a minimum number of followers?
+
+No. Grovyn is intended to welcome creators across different audience sizes. Your creative work and portfolio matter too.
+
+4. Is it free to join?
+
+Creator registration is free at launch.
+
+5. Do I need to connect my Instagram account?
+
+No. You can add your Instagram profile link and selected content manually. Connecting an eligible account is optional where supported.
+
+6. Can brands browse creators?
+
+The platform is being built to let brands and businesses discover creators through categories, locations, social platforms and public portfolios.
+
+7. Does registering guarantee a brand collaboration?
+
+No. Registration makes your profile available for discovery once approved and published. It does not guarantee enquiries or paid collaborations.
+
+8. Can photographers and filmmakers join?
+
+Absolutely. Grovyn is for a broad creative community, not only social media influencers.
+
+9. Is Grovyn only for Chhattisgarh?
+
+Chhattisgarh is the starting point. The network is designed to expand to creators across India and beyond.
+
+10. How do I contact Grovyn?
+
+Provide a working contact route using the actual configured business contact details. Never invent an email address or phone number.
+
+---
+
+# 13. FOOTER
+
+Create a polished, minimal footer.
+
+Include:
+
+GROVYN CREATOR NETWORK
+
+A place for creators to be discovered and for brands to find creative talent.
+
+Navigation:
+- Discover Creators
+- Join as a Creator
+- For Brands
+- About Grovyn
+- Contact
+- Privacy Policy
+- Terms of Use
+
+Include configured social links only if they exist.
+
+Add:
+Starting in Chhattisgarh, India.
+
+Copyright year should be generated correctly.
+
+Do not add fake social links or empty navigation destinations.
+
+---
+
+# 14. DESIGN SYSTEM AND INTERACTION QUALITY
+
+The site must have a coherent design system.
+
+Define:
+- Colour tokens.
+- Typography scale.
+- Spacing scale.
+- Border radii.
+- Button variants.
+- Navigation states.
+- Card treatments.
+- Responsive breakpoints.
+- Motion principles.
+- Focus and accessibility states.
+
+Buttons must have proper hover, active, focus and disabled states.
+
+Links must be recognisable.
+
+Interactive category filters must actually work or navigate to valid destinations.
+
+Accordions must open and close correctly.
+
+The mobile menu must function correctly.
+
+Do not create decorative controls that appear functional but do nothing.
+
+---
+
+# 15. ANIMATION AND MOTION DIRECTION
+
+I want beautiful motion, not excessive animation.
+
+Animation should communicate craft and improve the experience.
+
+Use:
+- Elegant hero entrance.
+- Subtle image reveals.
+- Scroll-triggered section entrances.
+- Carefully staggered creator profile elements.
+- Refined hover interactions.
+- Smooth category transitions.
+- Small movement on selected visual elements.
+- Gentle navigation state changes.
+- Sophisticated CTA feedback.
+
+Motion must feel natural and purposeful.
+
+Avoid:
+- Constant floating elements.
+- Excessive parallax.
+- Flashing text.
+- Unnecessary spinning animations.
+- Heavy particle effects.
+- Scroll hijacking.
+- Long intro sequences.
+- Animations that delay access to the content.
+
+Respect prefers-reduced-motion.
+
+Ensure animations do not cause layout shifts, visual glitches or mobile performance problems.
+
+---
+
+# 16. SEO, AEO, GEO AND ENTITY OPTIMISATION
+
+Do not treat search optimisation as something to add at the end.
+
+Build the page with a strong semantic content structure.
+
+## Primary SEO objective
+
+Make Grovyn understandable and relevant for searches related to:
+
+- Creator discovery platform India.
+- Find content creators in Chhattisgarh.
+- Influencers in Chhattisgarh.
+- Chhattisgarh content creators.
+- Food bloggers in Raipur.
+- Travel creators in Chhattisgarh.
+- Photographers in Raipur.
+- Video creators in Chhattisgarh.
+- Brand and creator collaboration platform.
+- Regional creator discovery.
+- Creator portfolio platform India.
+
+Do not stuff keywords into unnatural copy.
+
+Use the natural language people actually search with.
+
+## Suggested title
+
+Grovyn Creator Network | Discover Creators in Chhattisgarh and India
+
+## Suggested meta description
+
+Discover creators, photographers, filmmakers, artists and digital storytellers on Grovyn. Showcase your work, explore creative talent and connect with brands.
+
+## Technical SEO requirements
+
+Implement:
+- One clear H1.
+- Logical H2 and H3 hierarchy.
+- Descriptive page titles.
+- Unique meta descriptions.
+- Canonical URL pointing to https://creator.grovyn.in/.
+- Open Graph metadata.
+- Twitter/X card metadata.
+- Descriptive image alt text.
+- Semantic HTML5.
+- Internal links.
+- XML sitemap where appropriate.
+- Robots.txt.
+- Fast loading.
+- Mobile-first indexing readiness.
+- Correct canonicalisation.
+- No duplicate metadata.
+- No broken links.
+
+## AEO: Answer Engine Optimisation
+
+Make the website easy for answer engines and search assistants to understand.
+
+Use:
+- Clear definitions.
+- Direct answers to genuine questions.
+- Well-structured FAQs.
+- Descriptive headings.
+- Consistent terminology.
+- Clear audience descriptions.
+- Specific explanations of what the platform does.
+
+Do not add artificial keyword-heavy FAQ text.
+
+## GEO: Generative Engine Optimisation
+
+Ensure that Grovyn has a consistent, factual identity across the page.
+
+The page should clearly establish:
+
+Entity name: Grovyn Creator Network.
+
+Website: https://creator.grovyn.in/
+
+Category: Creator discovery and networking platform.
+
+Primary audience: Creators, brands, businesses and agencies.
+
+Initial geography: Chhattisgarh, India.
+
+Expansion ambition: India and international markets.
+
+Primary purpose: Helping creators showcase their work and making creative talent easier for brands and businesses to discover.
+
+Do not claim that Grovyn is a leading, largest, number-one or government-recognised platform.
+
+Use structured data only where factually appropriate.
+
+Potential schema:
+- Organization
+- WebSite
+- WebPage
+- FAQPage, only if the FAQ content and current search-engine eligibility requirements support its use.
+
+Never fabricate aggregate ratings, reviews, awards or statistics.
+
+## Entity consistency
+
+Use the name Grovyn Creator Network consistently.
+
+Avoid switching randomly between Grovyn, Grovyn Influencers, Grovyn Marketplace and other product names.
+
+---
+
+# 17. TECHNICAL DEVELOPMENT REQUIREMENTS
+
+Before writing code, inspect the existing project.
+
+Determine:
+- Existing framework.
+- Existing routing.
+- Existing component library.
+- Existing design system.
+- Existing authentication.
+- Existing registration routes.
+- Existing backend and API structure.
+- Existing environment configuration.
+- Existing image and asset handling.
+
+This task is specifically to build the **public landing page**, not rebuild the entire creator platform.
+
+Do not replace working authentication, registration, dashboard or backend functionality.
+
+Do not create a second application or duplicate account system.
+
+## Important CTA behaviour
+
+The main CTA must navigate to the actual existing creator registration route.
+
+The brand CTA must navigate to the existing brand registration route or a real, configured brand enquiry route.
+
+The Sign In link must open the existing login route.
+
+Discover Creators must open the existing creator directory if it is available.
+
+If a route does not yet exist, do not invent a broken destination. Build a clean, clearly labelled placeholder destination or connect it to an approved existing route.
+
+Use the existing application's actual routes after inspecting the code.
+
+## Performance
+
+The page must:
+- Load quickly on average Indian mobile connections.
+- Use appropriately sized and compressed images.
+- Lazy-load below-the-fold imagery.
+- Avoid unnecessary dependencies.
+- Avoid oversized video backgrounds.
+- Prevent layout shifts.
+- Optimise font loading.
+- Avoid blocking third-party embeds.
+- Gracefully handle missing images.
+- Work across modern browsers.
+
+## Responsive design
+
+Design deliberately for:
+- Small mobile devices.
+- Larger smartphones.
+- Tablets.
+- Laptops.
+- Large desktop screens.
+
+Do not simply shrink desktop sections.
+
+Recompose layouts for mobile.
+
+Ensure all buttons, typography, images, navigation and interactions remain usable on touch devices.
+
+## Accessibility
+
+Implement:
+- Keyboard navigation.
+- Visible focus states.
+- Appropriate contrast.
+- Accessible accordion controls.
+- Semantic landmarks.
+- Meaningful alt text.
+- Proper form labels if any forms are included.
+- Reduced motion support.
+
+---
+
+# 18. QUALITY ASSURANCE: NO FAKE FUNCTIONALITY
+
+Before declaring the work complete, test the entire page.
+
+Test:
+- Every navigation link.
+- Every CTA.
+- Creator registration navigation.
+- Brand registration or enquiry navigation.
+- Sign-in navigation.
+- Category links.
+- Accordion functionality.
+- Mobile navigation.
+- Responsive layouts.
+- Image loading.
+- Animation behaviour.
+- Keyboard accessibility.
+- Console errors.
+- Broken links.
+- SEO metadata.
+- Layout shifts.
+- Browser compatibility.
+
+Do not claim the site is bug-free without testing.
+
+Do not leave placeholder links, dead buttons, console errors or unfinished visual sections.
+
+Do not silently remove existing functionality.
+
+If an integration is not available, explain that clearly rather than simulating success.
+
+---
+
+# 19. FINAL CREATIVE STANDARD
+
+This is the most important instruction.
+
+Do not build a website that looks like every other AI-generated startup website.
+
+Do not use:
+- Generic startup slogans.
+- Generic feature cards.
+- Generic SaaS illustrations.
+- Repetitive three-column layouts throughout.
+- Purple gradients.
+- Fake testimonials.
+- Fake customer logos.
+- Fake creator profiles presented as real.
+- Fake platform statistics.
+- Overused words like revolutionise, empower, unlock, seamless and cutting-edge.
+- Artificial urgency.
+- Excessive rounded boxes.
+- Unnecessary AI references.
+- Em dashes anywhere in website copy.
+
+Every section must have a reason to exist.
+
+Every headline must communicate something specific.
+
+Every visual must support the product story.
+
+Every animation must have a purpose.
+
+The page should feel as if a highly experienced designer spent time understanding the creator economy, the needs of Indian brands, the regional creator ecosystem and the actual product before designing it.
+
+## Final acceptance test
+
+Imagine three people visiting the page:
+
+PERSON 1: A photographer from Raipur who has 1,500 Instagram followers.
+
+They should immediately understand that Grovyn welcomes them, that they can create a profile, showcase their portfolio and become easier to discover.
+
+PERSON 2: A content agency owner looking for 15 regional creators for a food and lifestyle campaign.
+
+They should immediately understand that Grovyn is being built to help them discover relevant creative talent in one place.
+
+PERSON 3: A business owner who has never heard of Grovyn.
+
+Within five seconds, they should understand what it is, who it serves and why they should explore it.
+
+If the page does not achieve these three outcomes, redesign it.
+
+## EXECUTION INSTRUCTIONS
+
+Work in this order:
+
+1. Inspect the existing project and understand its routes and functionality.
+2. Establish the visual direction and design system.
+3. Build the complete landing page.
+4. Integrate the actual registration, discovery and sign-in routes.
+5. Implement animation and responsive behaviour.
+6. Add SEO, AEO, GEO and structured metadata.
+7. Test the page thoroughly.
+8. Refine the visual details until the result feels genuinely premium.
+
+Do not stop after generating a wireframe or a hero section.
+
+Build the complete, production-quality single-page landing experience.
+
+At the end, provide:
+- A summary of the design direction.
+- Files created or modified.
+- Routes connected.
+- SEO implementation.
+- Tests performed.
+- Any missing assets or configuration.
+- Any remaining issues that require developer attention.
+
+**The objective is simple: make Grovyn look and feel like a creator network people want to join, and a discovery platform brands want to use.**

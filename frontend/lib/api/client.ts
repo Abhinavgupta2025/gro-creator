@@ -111,10 +111,18 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     );
   }
 
-  // Branching on `success` rather than `response.ok`, so a proxy that rewrote
-  // the status cannot make an error look like a payload.
-  if (!payload || payload.success !== true) {
-    const error = payload && payload.success === false ? payload.error : null;
+  // Support both legacy { success: true, data: ... } and V1 { data: ... } formats
+  const isSuccess =
+    response.ok &&
+    (payload?.success === true ||
+      (payload && typeof payload === "object" && "data" in payload && !(payload as any).error) ||
+      (payload && typeof payload === "object" && !("error" in payload) && !("success" in payload)));
+
+  if (!isSuccess) {
+    const error =
+      payload && typeof payload === "object"
+        ? (payload as any).error ?? (payload.success === false ? (payload as any).error : null)
+        : null;
     throw new ApiClientError(
       error?.code ?? "INTERNAL_ERROR",
       error?.message ?? "Something went wrong.",
@@ -123,7 +131,9 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     );
   }
 
-  return payload.data;
+  return (payload && typeof payload === "object" && "data" in payload
+    ? (payload as any).data
+    : payload) as T;
 }
 
 /** Verb helpers. Domain modules build on these rather than calling `request` directly. */
