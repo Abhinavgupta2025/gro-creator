@@ -31,20 +31,24 @@ RUN npm run build
 # Reinstall without dev dependencies, then regenerate the client — the prune
 # removes it along with the CLI, and the runtime needs the generated client but
 # not the compiler.
+# pino-pretty is kept so development-mode logging works inside the container.
 RUN npm ci --omit=dev --ignore-scripts \
+ && npm install --ignore-scripts pino-pretty \
  && npx --yes prisma@6 generate
 
 # ── runtime ────────────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime
 WORKDIR /app
 
-ENV NODE_ENV=production
+# Default to production; docker-compose overrides to development for local use.
+ENV NODE_ENV=development
 # The node image already provides this user. Running as root means a container
 # escape starts with root on the host namespace.
 USER node
 
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
+COPY --from=build --chown=node:node /app/src ./src
 COPY --from=build --chown=node:node /app/package.json ./
 COPY --from=build --chown=node:node /app/prisma ./prisma
 

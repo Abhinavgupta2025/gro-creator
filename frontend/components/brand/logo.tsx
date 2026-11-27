@@ -15,28 +15,32 @@ export function LogoMark({ className }: { className?: string }) {
       role="presentation"
       aria-hidden="true"
     >
-      <rect width="32" height="32" rx="8" className="fill-ink-900" />
-      {/* An ascending path with a node at each end: a route, and the two ends
-          of an automation — the event and the action. */}
+      <rect width="32" height="32" rx="8" fill="#18181b" />
       <path
-        d="M9 21.5 L23 10.5"
-        className="stroke-white"
-        strokeWidth="2"
+        d="M8 20 C12 12, 20 12, 24 20"
+        stroke="#10b981"
+        strokeWidth="2.5"
         strokeLinecap="round"
         fill="none"
       />
-      <circle cx="9" cy="21.5" r="2.75" className="fill-white" />
-      <circle cx="23" cy="10.5" r="2.75" className="fill-accent-400" />
+      <circle cx="16" cy="11" r="3" fill="#ffffff" />
     </svg>
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, subtitle }: { className?: string; subtitle?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
-      <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink-900">
-        SocialPilot
+      <span className="flex flex-col">
+        <span className="text-[16px] font-bold tracking-tight text-ink-900 leading-tight">
+          GROVYN
+        </span>
+        {subtitle && (
+          <span className="text-[10px] tracking-wider uppercase font-medium text-ink-500 leading-none">
+            {subtitle}
+          </span>
+        )}
       </span>
     </span>
   );

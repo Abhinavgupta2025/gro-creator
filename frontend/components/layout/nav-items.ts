@@ -1,8 +1,17 @@
 import {
   Activity,
+  Briefcase,
+  Compass,
+  FileText,
+  Globe,
+  Hourglass,
   Instagram,
   LayoutDashboard,
+  MessageSquare,
   Settings,
+  ShieldCheck,
+  UserCheck,
+  Users,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
@@ -11,9 +20,8 @@ import {
  * Navigation, defined once and consumed by both the desktop sidebar and the
  * mobile drawer, so the two cannot drift.
  *
- * Every entry points at a route that exists and does something. There are no
- * placeholder destinations — a nav item that leads to "coming soon" is worse
- * than no nav item, because it advertises a capability the product does not have.
+ * All platform buttons are unified together in the sidebar without disjointed
+ * separation, so every destination is immediately reachable in one click.
  */
 export interface NavItem {
   label: string;
@@ -24,28 +32,28 @@ export interface NavItem {
 }
 
 export interface NavSection {
-  /** Omitted for the first group, which needs no heading above it. */
+  /** Omitted for the group, so all buttons are unified together without separation. */
   label?: string;
   items: NavItem[];
 }
 
 export const NAV_SECTIONS: NavSection[] = [
   {
-    items: [{ label: "Overview", href: "/dashboard", icon: LayoutDashboard }],
-  },
-  {
-    label: "Automation",
-    items: [{ label: "Workflows", href: "/workflows", icon: Workflow, matchNested: true }],
-  },
-  {
-    label: "Instagram",
     items: [
-      { label: "Account", href: "/instagram", icon: Instagram },
-      { label: "Activity", href: "/activity", icon: Activity },
+      { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+      { label: "Creator Directory", href: "/creators", icon: Users },
+      { label: "Campaign Opportunities", href: "/opportunities", icon: Briefcase },
+      { label: "Creator Onboarding", href: "/onboarding", icon: UserCheck },
+      { label: "For Brands", href: "/for-brands", icon: Compass },
+      { label: "Brand Enquiry", href: "/brand/enquire", icon: MessageSquare },
+      { label: "Waiting Room", href: "/waiting-room", icon: Hourglass },
+      { label: "Workflows", href: "/workflows", icon: Workflow, matchNested: true },
+      { label: "Instagram Account", href: "/instagram", icon: Instagram },
+      { label: "Activity Log", href: "/activity", icon: Activity },
+      { label: "Admin Console", href: "/admin", icon: ShieldCheck },
+      { label: "Settings", href: "/settings", icon: Settings, matchNested: true },
+      { label: "Public Website", href: "/", icon: Globe },
     ],
-  },
-  {
-    items: [{ label: "Settings", href: "/settings", icon: Settings, matchNested: true }],
   },
 ];
 

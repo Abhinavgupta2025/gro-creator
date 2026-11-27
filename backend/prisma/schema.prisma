@@ -148,6 +148,12 @@ model User {
   memberships     WorkspaceMember[]
   auditLogs       AuditLog[]
 
+  role                   UserRole              @default(CREATOR)
+  creatorProfile         CreatorProfile?
+  brandProfile           BrandProfile?
+  waitingQueueEntry      WaitingQueueEntry?
+  notifications          Notification[]
+
   @@map("users")
 }
 
@@ -583,3 +589,262 @@ model AuditLog {
   @@index([entityType, entityId])
   @@map("audit_logs")
 }
+
+// ─────────────────────────────────────────────────────────────────────────
+// Grovyn Creator Network Models
+// ─────────────────────────────────────────────────────────────────────────
+
+enum RegistrationState {
+  NOT_STARTED
+  REGISTRATION_STARTED
+  APPLICATION_SUBMITTED
+  WAITING_FOR_CAPACITY
+  UNDER_REVIEW
+  ADDITIONAL_INFORMATION_REQUIRED
+  APPROVED
+  REJECTED
+  ACTIVATED
+}
+
+enum UserRole {
+  CREATOR
+  BRAND
+  ADMIN
+}
+
+enum CampaignStatus {
+  DRAFT
+  PENDING_APPROVAL
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  SHORTLISTED
+  REJECTED
+  OFFER_RECEIVED
+  ACCEPTED
+  WITHDRAWN
+}
+
+enum CollaborationStatus {
+  OFFER_RECEIVED
+  NEGOTIATION
+  AGREED
+  IN_PROGRESS
+  SUBMITTED
+  AWAITING_APPROVAL
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum QueueEntryStatus {
+  WAITING
+  ADMITTED
+  EXPIRED
+  CANCELLED
+}
+
+model CreatorProfile {
+  id                    String            @id @default(cuid())
+  userId                String            @unique
+  user                  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationReference  String            @unique
+  slug                  String            @unique
+  fullName              String
+  displayName           String
+  profilePhoto          String?
+  city                  String            @default("Raipur")
+  district              String            @default("Raipur")
+  state                 String            @default("Chhattisgarh")
+  country               String            @default("India")
+  preferredLanguage     String            @default("Hindi")
+  primaryCategory       String            @default("Photography")
+  secondaryNiches       String[]          @default([])
+  bio                   String?
+  about                 String?
+  topicsOfExpertise     String[]          @default([])
+  contentLanguages      String[]          @default(["Hindi"])
+  contentFormats        String[]          @default(["Reels", "Posts"])
+  experienceLevel       String?           @default("Intermediate")
+  audienceLocation      String?           @default("Chhattisgarh, India")
+  socialLinks           Json?
+  portfolioItems        Json?
+  collaborationPreferences Json?
+  registrationState     RegistrationState @default(REGISTRATION_STARTED)
+  isPublic              Boolean           @default(false)
+  isVerified            Boolean           @default(false)
+  verifiedAt            DateTime?
+  reviewNotes           String?
+  rejectionReason       String?
+  submittedAt           DateTime?
+  approvedAt            DateTime?
+  rejectedAt            DateTime?
+  viewCount             Int               @default(0)
+  shareCount            Int               @default(0)
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+
+  campaignApplications  CampaignApplication[]
+  collaborations        Collaboration[]
+
+  @@index([city, district])
+  @@index([primaryCategory])
+  @@index([registrationState, isPublic])
+  @@map("creator_profiles")
+}
+
+model BrandProfile {
+  id             String          @id @default(cuid())
+  userId         String          @unique
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName   String
+  businessLogo   String?
+  industry       String
+  website        String?
+  location       String          @default("Raipur, Chhattisgarh")
+  businessEmail  String
+  contactPerson  String
+  description    String?
+  isVerified     Boolean         @default(false)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  campaigns      Campaign[]
+  collaborations Collaboration[]
+
+  @@map("brand_profiles")
+}
+
+model Campaign {
+  id               String                @id @default(cuid())
+  brandId          String
+  brand            BrandProfile          @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  title            String
+  category         String
+  location         String                @default("Chhattisgarh")
+  objective        String
+  requiredCategory String
+  requiredPlatform String                @default("Instagram")
+  compensationType String                @default("Paid")
+  budgetRange      String?
+  deliverables     String
+  deadline         DateTime
+  status           CampaignStatus        @default(ACTIVE)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  applications     CampaignApplication[]
+
+  @@index([status, category])
+  @@map("campaigns")
+}
+
+model CampaignApplication {
+  id           String            @id @default(cuid())
+  campaignId   String
+  campaign     Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creatorId    String
+  creator      CreatorProfile    @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  status       ApplicationStatus @default(SUBMITTED)
+  pitchMessage String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@unique([campaignId, creatorId])
+  @@index([creatorId])
+  @@index([status])
+  @@map("campaign_applications")
+}
+
+model Collaboration {
+  id           String              @id @default(cuid())
+  campaignId   String?
+  brandId      String
+  brand        BrandProfile        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  creatorId    String
+  creator      CreatorProfile      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  title        String
+  terms        String?
+  status       CollaborationStatus @default(IN_PROGRESS)
+  compensation String?
+  deadline     DateTime?
+  deliverables Json?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([creatorId])
+  @@index([brandId])
+  @@index([status])
+  @@map("collaborations")
+}
+
+model WaitingQueueEntry {
+  id              String           @id @default(cuid())
+  queueReference  String           @unique
+  queueNumber     Int              @default(autoincrement())
+  userId          String?          @unique
+  user            User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email           String?
+  status          QueueEntryStatus @default(WAITING)
+  admissionToken  String?          @unique
+  admittedAt      DateTime?
+  expiresAt       DateTime?
+  attemptCount    Int              @default(1)
+  idempotencyKey  String?          @unique
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([status, queueNumber])
+  @@map("waiting_queue_entries")
+}
+
+model WaitingRoomConfig {
+  id                         String   @id @default("default")
+  isEnabled                  Boolean  @default(true)
+  isPaused                   Boolean  @default(false)
+  isEmergencyShutdown        Boolean  @default(false)
+  maxConcurrentSessions      Int      @default(50)
+  maxAdmissionsPerMinute     Int      @default(10)
+  maxAdmissionsPerHour       Int      @default(200)
+  maxPendingApplications     Int      @default(500)
+  queueBatchSize             Int      @default(5)
+  admissionIntervalSeconds   Int      @default(30)
+  updatedAt                  DateTime @updatedAt
+
+  @@map("waiting_room_configs")
+}
+
+model BrandEnquiry {
+  id           String   @id @default(cuid())
+  businessName String
+  contactPerson String
+  email        String
+  phone        String?
+  industry     String
+  budgetRange  String?
+  message      String
+  status       String   @default("NEW")
+  createdAt    DateTime @default(now())
+
+  @@map("brand_enquiries")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   @default("INFO")
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}
+

@@ -22,23 +22,34 @@ import { NextResponse, type NextRequest } from "next/server";
 const SESSION_COOKIE = "sp_session";
 
 /** Reachable without a session. */
-const PUBLIC_PATHS = ["/login", "/signup"];
+const PUBLIC_PREFIXES = [
+  "/login",
+  "/signup",
+  "/creators",
+  "/waiting-room",
+  "/about",
+  "/for-brands",
+  "/brand",
+  "/privacy",
+  "/terms",
+];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasSession = request.cookies.has(SESSION_COOKIE);
-  const isPublic = PUBLIC_PATHS.some((path) => pathname.startsWith(path));
+
+  const isExactRoot = pathname === "/";
+  const isPublic = isExactRoot || PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
   if (!hasSession && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
-    // Preserved so the user lands where they were headed after signing in,
-    // rather than always on the dashboard.
     if (pathname !== "/") url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
 
-  if (hasSession && isPublic) {
+  // Only redirect away from login/signup if already authenticated
+  if (hasSession && (pathname === "/login" || pathname === "/signup")) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     url.search = "";

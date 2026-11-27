@@ -1,6 +1,21 @@
 name: socialpilot
 
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: grovynpassword123
+      POSTGRES_DB: grovyn
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d grovyn"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   # ── Database Migration Runner ─────────────────────────────
   db-migrate:
     build:
@@ -14,6 +29,12 @@ services:
         required: false
       - path: .env
         required: false
+    environment:
+      - DATABASE_URL=postgresql://postgres:grovynpassword123@postgres:5432/grovyn
+      - DIRECT_URL=postgresql://postgres:grovynpassword123@postgres:5432/grovyn
+    depends_on:
+      postgres:
+        condition: service_healthy
     healthcheck:
       disable: true
     restart: on-failure
@@ -26,6 +47,17 @@ services:
     command: ["node", "dist/server.js"]
     environment:
       - PORT=5000
+      - DATABASE_URL=postgresql://postgres:grovynpassword123@postgres:5432/grovyn
+      - DIRECT_URL=postgresql://postgres:grovynpassword123@postgres:5432/grovyn
+      - REDIS_URL=redis://redis:6379
+      - FRONTEND_URL=http://localhost:3000
+      - BACKEND_URL=http://localhost:5000
+      - SESSION_SECRET=c0Z1WjZkZ2V0VjE4Sld2WnFkUWxNYlFwZ2dYWTJaZTM=
+      - TOKEN_ENCRYPTION_KEY=OGNmNDM5MzgxOTRhNGJhMmE3OWE2ZWE1OGViNTE1OGU=
+      - USE_MOCK_INSTAGRAM=true
+      - NODE_ENV=development
+    ports:
+      - "5000:5000"
     env_file:
       - path: ./backend/.env.production
         required: false
@@ -37,6 +69,8 @@ services:
       db-migrate:
         condition: service_completed_successfully
       redis:
+        condition: service_healthy
+      postgres:
         condition: service_healthy
     restart: always
     healthcheck:
@@ -52,6 +86,14 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     command: ["node", "dist/worker.js"]
+    environment:
+      - DATABASE_URL=postgresql://postgres:grovynpassword123@postgres:5432/grovyn
+      - DIRECT_URL=postgresql://postgres:grovynpassword123@postgres:5432/grovyn
+      - REDIS_URL=redis://redis:6379
+      - SESSION_SECRET=c0Z1WjZkZ2V0VjE4Sld2WnFkUWxNYlFwZ2dYWTJaZTM=
+      - TOKEN_ENCRYPTION_KEY=OGNmNDM5MzgxOTRhNGJhMmE3OWE2ZWE1OGViNTE1OGU=
+      - USE_MOCK_INSTAGRAM=true
+      - NODE_ENV=development
     env_file:
       - path: ./backend/.env.production
         required: false
@@ -64,6 +106,8 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+      postgres:
+        condition: service_healthy
     healthcheck:
       disable: true
     restart: always
@@ -74,9 +118,12 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+        - NEXT_PUBLIC_API_URL=http://localhost:5000
     environment:
       - PORT=3000
+      - NEXT_PUBLIC_API_URL=http://localhost:5000
+    ports:
+      - "3000:3000"
     env_file:
       - path: ./frontend/.env.production
         required: false
@@ -106,6 +153,8 @@ services:
   # ── Nginx Reverse Proxy (Optional) ───────────────────────
   nginx:
     image: nginx:alpine
+    ports:
+      - "8080:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
@@ -115,3 +164,4 @@ services:
 
 volumes:
   redis-data:
+  postgres-data:

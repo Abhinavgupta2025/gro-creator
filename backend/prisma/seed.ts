@@ -319,6 +319,250 @@ async function seedHistory(
 
   const total = await prisma.workflowExecution.count({ where: { workspaceId } });
   console.log(`  history     ${total} executions over 30 days`);
+
+  // ── Grovyn Creator Network Seeds ──────────────────────────
+  console.log("\nSeeding Grovyn Creator Network data…");
+
+  await prisma.waitingRoomConfig.upsert({
+    where: { id: "default" },
+    update: {},
+    create: {
+      id: "default",
+      isEnabled: true,
+      isPaused: false,
+      isEmergencyShutdown: false,
+      maxConcurrentSessions: 50,
+      maxAdmissionsPerMinute: 15,
+      maxAdmissionsPerHour: 300,
+      maxPendingApplications: 500,
+      queueBatchSize: 10,
+      admissionIntervalSeconds: 20,
+    },
+  });
+
+  const adminPasswordHash = await hash("admin123", {
+    algorithm: 2,
+    memoryCost: 19_456,
+    timeCost: 2,
+    parallelism: 1,
+  });
+
+  const adminUser = await prisma.user.upsert({
+    where: { email: "admin@grovyn.in" },
+    update: { role: "ADMIN" },
+    create: {
+      email: "admin@grovyn.in",
+      name: "Platform Administrator",
+      passwordHash: adminPasswordHash,
+      role: "ADMIN",
+    },
+  });
+  console.log(`  admin       admin@grovyn.in (password: admin123)`);
+
+  const creatorPasswordHash = await hash("creator123", {
+    algorithm: 2,
+    memoryCost: 19_456,
+    timeCost: 2,
+    parallelism: 1,
+  });
+
+  // Creator 1: Rahul Sharma (Raipur)
+  const creator1 = await prisma.user.upsert({
+    where: { email: "rahul@grovyn.in" },
+    update: { role: "CREATOR" },
+    create: {
+      email: "rahul@grovyn.in",
+      name: "Rahul Sharma",
+      passwordHash: creatorPasswordHash,
+      role: "CREATOR",
+    },
+  });
+
+  await prisma.creatorProfile.upsert({
+    where: { userId: creator1.id },
+    update: {},
+    create: {
+      userId: creator1.id,
+      applicationReference: "APP-CG-1001",
+      slug: "rahul-sharma-photography",
+      fullName: "Rahul Sharma",
+      displayName: "Rahul Sharma | Visuals",
+      profilePhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      city: "Raipur",
+      district: "Raipur",
+      state: "Chhattisgarh",
+      country: "India",
+      preferredLanguage: "Hindi",
+      primaryCategory: "Photography",
+      secondaryNiches: ["Travel", "Landscape", "Portraits"],
+      bio: "Visual storyteller exploring the hidden gems and waterfalls of Chhattisgarh.",
+      about: "Over 5 years documenting regional tribal art, waterfalls like Chitrakote, and urban street life in Raipur. Specialised in Sony Alpha full-frame mirrorless cinematography and drone photography.",
+      topicsOfExpertise: ["Landscape Photography", "Color Grading", "Drone Operation"],
+      contentLanguages: ["Hindi", "English", "Chhattisgarhi"],
+      contentFormats: ["Reels", "High-res Stills", "Photo Carousels"],
+      experienceLevel: "Professional",
+      audienceLocation: "Chhattisgarh, Mumbai, Delhi",
+      socialLinks: {
+        instagram: "https://instagram.com/rahulsharma.raw",
+        youtube: "https://youtube.com/@rahulvisuals",
+        primaryPlatform: "Instagram",
+      },
+      portfolioItems: [
+        {
+          id: "p1",
+          title: "Chitrakote Falls at Sunset",
+          url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+          type: "Image",
+          description: "Long-exposure shot during monsoon sunset.",
+        },
+        {
+          id: "p2",
+          title: "Bastar Dokra Artistry",
+          url: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80",
+          type: "Image",
+          description: "Documentary series celebrating traditional bronze casting.",
+        },
+      ],
+      collaborationPreferences: {
+        paidCollaborations: true,
+        barterCollaborations: false,
+        eventAppearances: true,
+        photographyProjects: true,
+        videographyProjects: true,
+        startingRate: "₹15,000",
+        preferredContact: "Email or WhatsApp",
+        availability: "Available for Q1 2027 campaigns",
+      },
+      registrationState: "APPROVED",
+      isPublic: true,
+      isVerified: true,
+      verifiedAt: new Date(),
+      submittedAt: new Date(Date.now() - 7 * 86400000),
+      approvedAt: new Date(),
+    },
+  });
+
+  // Creator 2: Ananya Verma (Bilaspur)
+  const creator2 = await prisma.user.upsert({
+    where: { email: "ananya@grovyn.in" },
+    update: { role: "CREATOR" },
+    create: {
+      email: "ananya@grovyn.in",
+      name: "Ananya Verma",
+      passwordHash: creatorPasswordHash,
+      role: "CREATOR",
+    },
+  });
+
+  await prisma.creatorProfile.upsert({
+    where: { userId: creator2.id },
+    update: {},
+    create: {
+      userId: creator2.id,
+      applicationReference: "APP-CG-1002",
+      slug: "ananya-tastes-cg",
+      fullName: "Ananya Verma",
+      displayName: "Ananya Eats CG",
+      profilePhoto: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+      city: "Bilaspur",
+      district: "Bilaspur",
+      state: "Chhattisgarh",
+      country: "India",
+      preferredLanguage: "Hindi",
+      primaryCategory: "Food",
+      secondaryNiches: ["Culinary Travel", "Street Food", "Regional Recipes"],
+      bio: "Uncovering authentic Chhattisgarhi flavors — from Chousela to Badi.",
+      about: "Food blogger with a passion for preserving traditional culinary heritage. Reviewing the best cafes in Raipur, Bilaspur, and rural weekly markets (haats).",
+      topicsOfExpertise: ["Food Reviews", "Recipe Development", "Restaurant Branding"],
+      contentLanguages: ["Hindi", "Chhattisgarhi"],
+      contentFormats: ["Reels", "Short Food Vlogs", "Stories"],
+      experienceLevel: "Intermediate",
+      audienceLocation: "Raipur, Bilaspur, Durg",
+      socialLinks: {
+        instagram: "https://instagram.com/ananyatastescg",
+        youtube: "https://youtube.com/@ananyaeats",
+        primaryPlatform: "Instagram",
+      },
+      portfolioItems: [
+        {
+          id: "p3",
+          title: "Traditional Chhattisgarhi Thali Special",
+          url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+          type: "Image",
+          description: "Featured in CG Tourism food special.",
+        },
+      ],
+      collaborationPreferences: {
+        paidCollaborations: true,
+        barterCollaborations: true,
+        eventAppearances: true,
+        photographyProjects: false,
+        videographyProjects: true,
+        startingRate: "₹8,000",
+        preferredContact: "Email",
+        availability: "Open to food tasting & restaurant launch campaigns",
+      },
+      registrationState: "APPROVED",
+      isPublic: true,
+      isVerified: true,
+      verifiedAt: new Date(),
+      submittedAt: new Date(Date.now() - 5 * 86400000),
+      approvedAt: new Date(),
+    },
+  });
+
+  // Brand: Bastar Cultural Collective
+  const brandUser = await prisma.user.upsert({
+    where: { email: "brand@bastarheritage.in" },
+    update: { role: "BRAND" },
+    create: {
+      email: "brand@bastarheritage.in",
+      name: "Bastar Heritage Crafts",
+      passwordHash: creatorPasswordHash,
+      role: "BRAND",
+    },
+  });
+
+  const brand = await prisma.brandProfile.upsert({
+    where: { userId: brandUser.id },
+    update: {},
+    create: {
+      userId: brandUser.id,
+      businessName: "Bastar Heritage & Artisans Co.",
+      businessLogo: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=200&q=80",
+      industry: "Handicrafts & Cultural Tourism",
+      website: "https://bastarheritage.in",
+      location: "Jagdalpur & Raipur, Chhattisgarh",
+      businessEmail: "collaborate@bastarheritage.in",
+      contactPerson: "Mahesh Kashyap",
+      description: "Direct-from-artisan marketplace connecting Bastar bell metal craft and bell-terracotta to worldwide connoisseurs.",
+      isVerified: true,
+    },
+  });
+
+  // Campaign
+  await prisma.campaign.upsert({
+    where: { id: "camp_bastar_winter" },
+    update: {},
+    create: {
+      id: "camp_bastar_winter",
+      brandId: brand.id,
+      title: "Bastar Winter Art & Heritage Festival 2027",
+      category: "Culture & Tourism",
+      location: "Bastar & Raipur, Chhattisgarh",
+      objective: "Spotlight regional master craftsmen and generate awareness for ethical artisan tourism.",
+      requiredCategory: "Photography / Videography / Travel",
+      requiredPlatform: "Instagram & YouTube",
+      compensationType: "Paid + Travel Sponsorship",
+      budgetRange: "₹30,000 - ₹50,000 per creator",
+      deliverables: "2 Cinematic Reels, 1 Photo Carousel, 3 Behind-the-Scenes Stories",
+      deadline: new Date(Date.now() + 25 * 86400000),
+      status: "ACTIVE",
+    },
+  });
+
+  console.log("  creators    Rahul Sharma (Photographer), Ananya Verma (Food)");
+  console.log("  brand       Bastar Heritage Crafts & 1 active campaign");
 }
 
 main()

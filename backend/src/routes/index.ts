@@ -7,6 +7,11 @@ import { instagramRouter } from "../modules/instagram/instagram.routes.js";
 import { workflowsRouter } from "../modules/workflows/workflows.routes.js";
 import { webhooksRouter } from "../modules/webhooks/webhooks.routes.js";
 import { eventsRouter } from "../modules/events/events.routes.js";
+import { waitingRoomRouter } from "../modules/waiting-room/waiting-room.routes.js";
+import { creatorsRouter } from "../modules/creators/creators.routes.js";
+import { brandsRouter } from "../modules/brands/brands.routes.js";
+import { campaignsRouter } from "../modules/campaigns/campaigns.routes.js";
+import { adminRouter } from "../modules/admin/admin.routes.js";
 
 /**
  * The API surface, assembled in one place so the routing table is readable
@@ -37,6 +42,11 @@ apiRouter.use("/dashboard", dashboardRouter);
 apiRouter.use("/instagram", instagramRouter);
 apiRouter.use("/workflows", workflowsRouter);
 apiRouter.use("/events", eventsRouter);
+apiRouter.use("/waiting-room", waitingRoomRouter);
+apiRouter.use("/creators", creatorsRouter);
+apiRouter.use("/brands", brandsRouter);
+apiRouter.use("/campaigns", campaignsRouter);
+apiRouter.use("/admin", adminRouter);
 
 // Public — Privacy Policy and Data Deletion HTML pages for Meta App requirement
 apiRouter.get("/privacy", (_req, res) => {
