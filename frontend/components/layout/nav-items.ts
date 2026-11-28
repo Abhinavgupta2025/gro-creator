@@ -51,6 +51,17 @@ export const CREATOR_NAV_SECTIONS: NavSection[] = [
   },
 ];
 
+/** Shown in the brand AppShell sidebar. */
+export const BRAND_NAV_SECTIONS: NavSection[] = [
+  {
+    items: [
+      { label: "Brand Portal", href: "/brand", icon: Compass },
+      { label: "Settings", href: "/settings", icon: Settings, matchNested: true },
+      { label: "Public Website", href: "/", icon: Globe },
+    ],
+  },
+];
+
 /** Shown in the admin AdminShell sidebar. */
 export const ADMIN_NAV_SECTIONS: NavSection[] = [
   {

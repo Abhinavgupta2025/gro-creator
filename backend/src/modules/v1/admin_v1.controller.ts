@@ -1,5 +1,27 @@
 import type { Request, Response } from "express";
+import { randomBytes } from "node:crypto";
+import { hash } from "@node-rs/argon2";
+import { env } from "../../config/env.js";
 import { prisma } from "../../config/prisma.js";
+import { sendAccountApprovedEmail, sendBrandApprovedEmail } from "../../services/email.service.js";
+import * as workspaceRepo from "../workspaces/workspaces.repository.js";
+
+const ARGON2_OPTIONS = {
+  algorithm: 2 as const,
+  memoryCost: 19_456,
+  timeCost: 2,
+  parallelism: 1,
+};
+
+function generateDefaultPassword(): string {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = randomBytes(10);
+  let suffix = "";
+  for (let i = 0; i < 10; i++) {
+    suffix += alphabet[bytes[i]! % alphabet.length];
+  }
+  return `Grv-${suffix}`;
+}
 
 async function verifyAdmin(req: Request, res: Response): Promise<boolean> {
   if (!req.auth) {
@@ -229,7 +251,31 @@ export async function approveApplication(req: Request, res: Response) {
     return;
   }
 
-  const updated = await prisma.$transaction(async (tx) => {
+  let shouldGeneratePassword = app.user?.passwordHash === "pending_claim";
+  if (!shouldGeneratePassword && app.user && app.status === "APPROVED") {
+    // If a prior approval email failed (e.g. before Resend was configured), the user
+    // never received their generated password, so issue a fresh default password.
+    const previousEmailSent = await prisma.outboxEvent.findFirst({
+      where: {
+        eventType: "APPLICATION_APPROVED",
+        status: "DONE",
+        payload: { path: ["applicationId"], equals: app.id },
+      },
+      select: { id: true },
+    });
+    if (!previousEmailSent) {
+      shouldGeneratePassword = true;
+    }
+  }
+
+  let defaultPassword: string | undefined;
+  let newPasswordHash: string | undefined;
+  if (shouldGeneratePassword) {
+    defaultPassword = generateDefaultPassword();
+    newPasswordHash = await hash(defaultPassword, ARGON2_OPTIONS);
+  }
+
+  const { resApp, outboxEventId } = await prisma.$transaction(async (tx) => {
     const resApp = await tx.creatorApplication.update({
       where: { id: app.id },
       data: {
@@ -250,8 +296,25 @@ export async function approveApplication(req: Request, res: Response) {
       },
     });
 
-    // Create or activate CreatorProfile
     if (app.userId) {
+      if (newPasswordHash) {
+        await tx.user.update({
+          where: { id: app.userId },
+          data: { passwordHash: newPasswordHash },
+        });
+      }
+
+      const membership = await tx.workspaceMember.findFirst({
+        where: { userId: app.userId },
+      });
+      if (!membership) {
+        const first = app.fullName.trim().split(/\s+/)[0] ?? app.fullName.trim();
+        await workspaceRepo.createWorkspaceWithOwner(
+          { name: `${first}'s workspace`, ownerId: app.userId },
+          tx
+        );
+      }
+
       await tx.creatorProfile.upsert({
         where: { userId: app.userId },
         create: {
@@ -272,7 +335,7 @@ export async function approveApplication(req: Request, res: Response) {
       });
     }
 
-    await tx.outboxEvent.create({
+    const outbox = await tx.outboxEvent.create({
       data: {
         eventType: "APPLICATION_APPROVED",
         payload: {
@@ -285,10 +348,32 @@ export async function approveApplication(req: Request, res: Response) {
       },
     });
 
-    return resApp;
+    return { resApp, outboxEventId: outbox.id };
   });
 
-  res.status(200).json({ data: updated });
+  const emailResult = await sendAccountApprovedEmail({
+    to: app.emailSnapshot,
+    fullName: app.fullName,
+    reference: app.reference,
+    defaultPassword,
+    loginUrl: `${env.FRONTEND_URL}/login`,
+  });
+
+  await prisma.outboxEvent.update({
+    where: { id: outboxEventId },
+    data: {
+      status: emailResult.sent ? "DONE" : "FAILED",
+      attempts: 1,
+      processedAt: emailResult.sent ? new Date() : null,
+      lastError: emailResult.error ?? null,
+    },
+  });
+
+  res.status(200).json({
+    data: resApp,
+    emailSent: emailResult.sent,
+    ...(emailResult.sent ? {} : { emailError: emailResult.error }),
+  });
 }
 
 export async function rejectApplication(req: Request, res: Response) {
@@ -537,6 +622,132 @@ export async function addBrandEnquiryNote(req: Request, res: Response) {
   });
 
   res.status(201).json({ data: note });
+}
+
+/**
+ * Convert a brand enquiry into a full BRAND user account.
+ * Generates a default password, creates User + BrandProfile + Workspace,
+ * marks the enquiry CONVERTED, and emails the credentials via Resend.
+ */
+export async function approveBrandEnquiry(req: Request, res: Response) {
+  if (!(await verifyAdmin(req, res))) return;
+
+  const { id } = req.params;
+
+  const enquiry = await prisma.brandEnquiry.findUnique({
+    where: { id: String(id) },
+  });
+
+  if (!enquiry) {
+    res.status(404).json({
+      error: { code: "NOT_FOUND", message: "Enquiry not found." },
+    });
+    return;
+  }
+
+  // Check if a user with this email already exists
+  const existingUser = await prisma.user.findUnique({
+    where: { email: enquiry.email.trim().toLowerCase() },
+  });
+
+  if (existingUser) {
+    res.status(409).json({
+      error: {
+        code: "USER_EXISTS",
+        message: `A user account already exists for ${enquiry.email}. Update the enquiry status manually.`,
+      },
+    });
+    return;
+  }
+
+  const defaultPassword = generateDefaultPassword();
+  const passwordHash = await hash(defaultPassword, ARGON2_OPTIONS);
+  const trimmedEmail = enquiry.email.trim().toLowerCase();
+
+  const result = await prisma.$transaction(async (tx) => {
+    // 1. Create user
+    const user = await tx.user.create({
+      data: {
+        email: trimmedEmail,
+        name: enquiry.contactPerson,
+        passwordHash,
+        role: "BRAND",
+      },
+    });
+
+    // 2. Create workspace
+    await workspaceRepo.createWorkspaceWithOwner(
+      { name: `${enquiry.businessName}`, ownerId: user.id },
+      tx
+    );
+
+    // 3. Create brand profile
+    await tx.brandProfile.create({
+      data: {
+        userId: user.id,
+        businessName: enquiry.businessName,
+        contactPerson: enquiry.contactPerson,
+        businessEmail: trimmedEmail,
+        industry: enquiry.industry,
+        website: enquiry.websiteUrl ?? undefined,
+        location: enquiry.locationLabel ?? "Chhattisgarh",
+        description: enquiry.message,
+        isVerified: true,
+      },
+    });
+
+    // 4. Mark enquiry as CONVERTED
+    const updated = await tx.brandEnquiry.update({
+      where: { id: enquiry.id },
+      data: {
+        status: "CONVERTED",
+        assignedTo: req.auth!.userId,
+        lastContactedAt: new Date(),
+      },
+    });
+
+    // 5. Outbox event
+    const outbox = await tx.outboxEvent.create({
+      data: {
+        eventType: "BRAND_ENQUIRY_CONVERTED",
+        payload: {
+          enquiryId: enquiry.id,
+          reference: enquiry.reference,
+          email: trimmedEmail,
+          userId: user.id,
+        },
+        status: "PENDING",
+      },
+    });
+
+    return { enquiry: updated, userId: user.id, outboxEventId: outbox.id };
+  });
+
+  // 6. Send email
+  const emailResult = await sendBrandApprovedEmail({
+    to: trimmedEmail,
+    contactPerson: enquiry.contactPerson,
+    businessName: enquiry.businessName,
+    reference: enquiry.reference ?? `ENQ-${enquiry.id.slice(-8)}`,
+    defaultPassword,
+    loginUrl: `${env.FRONTEND_URL}/login`,
+  });
+
+  await prisma.outboxEvent.update({
+    where: { id: result.outboxEventId },
+    data: {
+      status: emailResult.sent ? "DONE" : "FAILED",
+      attempts: 1,
+      processedAt: emailResult.sent ? new Date() : null,
+      lastError: emailResult.error ?? null,
+    },
+  });
+
+  res.status(200).json({
+    data: result.enquiry,
+    emailSent: emailResult.sent,
+    ...(emailResult.sent ? {} : { emailError: emailResult.error }),
+  });
 }
 
 export async function getQueueStatus(req: Request, res: Response) {

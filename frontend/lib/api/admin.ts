@@ -194,4 +194,8 @@ export const admin = {
   updateEnquiryStatus(id: string, status: string, notes?: string): Promise<any> {
     return http.patch(`/api/v1/admin/brand-enquiries/${id}`, { status, notes });
   },
+
+  approveBrandEnquiry(id: string): Promise<any> {
+    return http.post(`/api/v1/admin/brand-enquiries/${id}/approve`, {});
+  },
 };

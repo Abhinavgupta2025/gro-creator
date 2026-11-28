@@ -8,7 +8,7 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { LogOut, Menu, X } from "lucide-react";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { WorkspaceSwitcher } from "./workspace-switcher";
-import { CREATOR_NAV_SECTIONS, isActive, type NavItem } from "./nav-items";
+import { BRAND_NAV_SECTIONS, CREATOR_NAV_SECTIONS, isActive, type NavItem } from "./nav-items";
 import { useLogout, useSession } from "@/features/auth/use-session";
 import { cn } from "@/lib/utils";
 
@@ -93,12 +93,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const { user } = useSession();
+  const navSections =
+    (user as { role?: string } | null)?.role === "BRAND"
+      ? BRAND_NAV_SECTIONS
+      : CREATOR_NAV_SECTIONS;
 
   return (
     <>
       <div className="px-3 pb-1 pt-4">
         <Link
-          href="/dashboard"
+          href={navSections === BRAND_NAV_SECTIONS ? "/brand" : "/dashboard"}
           className="mb-3 inline-flex px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
           aria-label="SocialPilot"
         >
@@ -109,7 +114,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       {/* `nav` with a label, so a screen reader can jump straight here. */}
       <nav aria-label="Main" className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
-        {CREATOR_NAV_SECTIONS.map((section, index) => (
+        {navSections.map((section, index) => (
           <div key={section.label ?? `section-${index}`}>
             {section.label && (
               <h2 className="mb-1.5 px-2 text-[11px] font-medium uppercase tracking-wider text-ink-400">

@@ -33,6 +33,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { api, type AdminMetrics } from "@/lib/api";
+import { BrandApproveModal, type BrandApproveTarget } from "@/components/admin/brand-approve-modal";
 import { cn } from "@/lib/utils";
 
 export default function AdminPortalPage() {
@@ -61,6 +62,7 @@ export default function AdminPortalPage() {
   }>({ open: false, app: null });
   const [newNote, setNewNote] = useState("");
   const [addingNote, setAddingNote] = useState(false);
+  const [brandApproveTarget, setBrandApproveTarget] = useState<BrandApproveTarget | null>(null);
 
   const loadData = useCallback(() => {
     setLoading(true);
@@ -143,9 +145,21 @@ export default function AdminPortalPage() {
     }
   };
 
-  const handleEnquiryStatus = async (enquiryId: string, status: string) => {
+  const openBrandApproveModal = (enq: any) => {
+    setBrandApproveTarget({
+      id: enq.id,
+      name: enq.businessName || enq.brandName || enq.companyName || "Brand Client",
+      email: enq.email,
+    });
+  };
+
+  const handleEnquiryStatus = async (enq: any, status: string) => {
+    if (status === "CONVERTED") {
+      openBrandApproveModal(enq);
+      return;
+    }
     try {
-      await api.admin.updateEnquiryStatus(enquiryId, status);
+      await api.admin.updateEnquiryStatus(enq.id, status);
       loadData();
     } catch (err: any) {
       alert(err.message || "Failed to update enquiry.");
@@ -453,7 +467,7 @@ export default function AdminPortalPage() {
                 <div className="flex items-center gap-2 shrink-0">
                   <select
                     value={enq.status}
-                    onChange={(e) => handleEnquiryStatus(enq.id, e.target.value)}
+                    onChange={(e) => handleEnquiryStatus(enq, e.target.value)}
                     className="text-xs rounded-xl bg-[#12141c] border border-slate-700 px-3 py-1.5 text-white font-semibold focus:outline-none"
                   >
                     <option value="NEW">New</option>
@@ -462,6 +476,13 @@ export default function AdminPortalPage() {
                     <option value="CONVERTED">Converted</option>
                     <option value="CLOSED">Closed</option>
                   </select>
+                  <button
+                    type="button"
+                    onClick={() => openBrandApproveModal(enq)}
+                    className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/20 transition-colors cursor-pointer"
+                  >
+                    {enq.status === "CONVERTED" ? "Create / Resend Account" : "Approve & Create Account"}
+                  </button>
                 </div>
               </div>
             ))
@@ -619,6 +640,11 @@ export default function AdminPortalPage() {
           </div>
         </div>
       )}
+      <BrandApproveModal
+        target={brandApproveTarget}
+        onClose={() => setBrandApproveTarget(null)}
+        onSuccess={loadData}
+      />
     </div>
   );
 }

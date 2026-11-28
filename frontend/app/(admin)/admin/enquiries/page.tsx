@@ -3,7 +3,8 @@ export const dynamic = "force-dynamic";
 
 import { useEffect, useState, useCallback } from "react";
 import { api } from "@/lib/api";
-import { RefreshCw, MessageSquare, AlertTriangle, Mail, Building2, Calendar } from "lucide-react";
+import { BrandApproveModal, type BrandApproveTarget } from "@/components/admin/brand-approve-modal";
+import { RefreshCw, MessageSquare, AlertTriangle, Mail, Building2, Calendar, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STATUS_OPTIONS = ["NEW", "IN_REVIEW", "CONTACTED", "CONVERTED", "CLOSED"];
@@ -12,6 +13,7 @@ export default function EnquiriesPage() {
   const [enquiries, setEnquiries] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(false);
+  const [approveTarget, setApproveTarget] = useState<BrandApproveTarget | null>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -26,9 +28,21 @@ export default function EnquiriesPage() {
 
   useEffect(() => { load(); }, [load]);
 
-  const handleStatus = async (id: string, status: string) => {
+  const openApproveModal = (enq: any) => {
+    setApproveTarget({
+      id: enq.id,
+      name: enq.businessName || enq.brandName || enq.companyName || "Brand Client",
+      email: enq.email,
+    });
+  };
+
+  const handleStatus = async (enq: any, status: string) => {
+    if (status === "CONVERTED") {
+      openApproveModal(enq);
+      return;
+    }
     try {
-      await api.admin.updateEnquiryStatus(id, status);
+      await api.admin.updateEnquiryStatus(enq.id, status);
       load();
     } catch (err: any) {
       alert(err.message || "Failed to update enquiry.");
@@ -121,9 +135,9 @@ export default function EnquiriesPage() {
 
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-slate-400 hidden md:inline">Change State:</span>
-                  <select
+                    <select
                     value={enq.status || "NEW"}
-                    onChange={(e) => handleStatus(enq.id, e.target.value)}
+                    onChange={(e) => handleStatus(enq, e.target.value)}
                     className="rounded-xl bg-[#1b1f2e] border border-slate-700 text-xs font-semibold text-white px-3 py-1.5 focus:border-indigo-500 focus:outline-none shadow-sm cursor-pointer"
                   >
                     {STATUS_OPTIONS.map((s) => (
@@ -133,6 +147,16 @@ export default function EnquiriesPage() {
                     ))}
                   </select>
                 </div>
+
+                <button
+                  onClick={() => openApproveModal(enq)}
+                  className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/50 px-3 py-1.5 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                >
+                  <UserPlus className="size-3.5" />
+                  {enq.status === "CONVERTED"
+                    ? "Create / Resend Account"
+                    : "Approve & Create Account"}
+                </button>
               </div>
             </div>
           ))
@@ -144,6 +168,11 @@ export default function EnquiriesPage() {
           </div>
         )}
       </div>
+      <BrandApproveModal
+        target={approveTarget}
+        onClose={() => setApproveTarget(null)}
+        onSuccess={load}
+      />
     </div>
   );
 }

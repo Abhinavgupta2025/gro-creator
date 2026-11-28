@@ -28,7 +28,7 @@ async function getRedirectUrlForUser(user: { id: string; role: string }): Promis
     return "/admin";
   }
   if (user.role === "BRAND") {
-    return "/dashboard";
+    return "/brand";
   }
 
   // Creator

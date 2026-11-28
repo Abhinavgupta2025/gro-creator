@@ -35,6 +35,7 @@ import {
   listBrandEnquiries,
   updateBrandEnquiry,
   addBrandEnquiryNote,
+  approveBrandEnquiry,
   getQueueStatus,
   pauseRegistration,
   resumeRegistration,
@@ -80,6 +81,7 @@ v1Router.post("/admin/creator-applications/:id/notes", addApplicationNote);
 v1Router.get("/admin/brand-enquiries", listBrandEnquiries);
 v1Router.patch("/admin/brand-enquiries/:id", updateBrandEnquiry);
 v1Router.post("/admin/brand-enquiries/:id/notes", addBrandEnquiryNote);
+v1Router.post("/admin/brand-enquiries/:id/approve", approveBrandEnquiry);
 
 v1Router.get("/admin/queue/status", getQueueStatus);
 v1Router.post("/admin/queue/pause", pauseRegistration);

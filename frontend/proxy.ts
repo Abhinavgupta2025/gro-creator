@@ -53,7 +53,6 @@ const PUBLIC_PREFIXES = [
   "/waiting-room",
   "/about",
   "/for-brands",
-  "/brand",
   "/privacy",
   "/terms",
 ];
@@ -87,10 +86,20 @@ export async function proxy(request: NextRequest) {
       return res;
     }
 
-    // Role check: If a CREATOR accesses brand dashboard/workflows, redirect to their portal
-    if (session.user.role === "CREATOR" && (pathname === "/dashboard" || pathname.startsWith("/dashboard/") || pathname.startsWith("/workflows"))) {
+    // Role check: If a CREATOR accesses brand dashboard/workflows (except /dashboard/setup), redirect to their portal
+    if (
+      session.user.role === "CREATOR" &&
+      pathname !== "/dashboard/setup" &&
+      (pathname === "/dashboard" ||
+        pathname.startsWith("/dashboard/") ||
+        pathname.startsWith("/workflows") ||
+        pathname === "/brand" ||
+        pathname.startsWith("/brand/"))
+    ) {
       const dest = session.redirectUrl || "/account/application";
-      return NextResponse.redirect(new URL(dest, request.url));
+      if (dest !== pathname) {
+        return NextResponse.redirect(new URL(dest, request.url));
+      }
     }
   }
 
@@ -102,7 +111,7 @@ export async function proxy(request: NextRequest) {
         session.user.role === "ADMIN"
           ? "/admin"
           : session.user.role === "BRAND"
-          ? "/dashboard"
+          ? "/brand"
           : session.redirectUrl || "/account/application";
       return NextResponse.redirect(new URL(dest, request.url));
     }
@@ -130,7 +139,7 @@ export async function proxy(request: NextRequest) {
     if (session.user.role !== "ADMIN") {
       const fallback =
         session.user.role === "BRAND"
-          ? "/dashboard"
+          ? "/brand"
           : session.redirectUrl || "/account/application";
       return NextResponse.redirect(new URL(fallback, request.url));
     }

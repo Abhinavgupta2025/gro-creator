@@ -141,6 +141,13 @@ const rawEnvSchema = z
 
     /** Trusted proxy hop count, for correct client IPs behind a load balancer. */
     TRUST_PROXY: z.coerce.number().int().min(0).max(10).default(0),
+
+    /** Resend transactional email configuration. */
+    RESEND_API_KEY: optional(z.string().min(1)),
+    RESEND_FROM_EMAIL: z
+      .string()
+      .min(1)
+      .default("Grovyn <onboarding@resend.dev>"),
   })
   .superRefine((env, ctx) => {
     const require = (key: string, why: string) =>

@@ -10,16 +10,18 @@ import { Loader2, ArrowRight, CheckCircle2, User, MapPin, Tag, ExternalLink } fr
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
 
 interface Category {
-  id: string;
-  name: string;
+  id: string | number;
+  name?: string;
+  label?: string;
   slug: string;
 }
 
 interface Location {
-  id: string;
+  id: string | number;
   name: string;
-  type: string;
-  parentId: string | null;
+  kind?: string;
+  type?: string;
+  parentId: string | number | null;
   children?: Location[];
 }
 
@@ -162,9 +164,9 @@ function SetupForm() {
     );
   }
 
-  // Get district list (children of Chhattisgarh state)
-  const cgState = locations.find(l => l.name === "Chhattisgarh" || l.type === "STATE");
-  const districts = cgState?.children ?? locations.filter(l => l.type === "DISTRICT");
+  // Get district list (children of Chhattisgarh state, or flat list by kind/type)
+  const cgState = locations.find(l => l.name === "Chhattisgarh" || l.kind === "STATE" || l.type === "STATE");
+  const districts = cgState?.children ?? locations.filter(l => l.kind === "DISTRICT" || l.type === "DISTRICT");
 
   return (
     <div className="min-h-screen bg-[#F2ECE1]">
@@ -241,7 +243,7 @@ function SetupForm() {
                 >
                   <option value="">Select your main niche…</option>
                   {categories.map(c => (
-                    <option key={c.id} value={c.slug}>{c.name}</option>
+                    <option key={c.id} value={c.slug}>{c.label ?? c.name ?? c.slug}</option>
                   ))}
                 </select>
                 {fieldErrors.primaryCategory && <p className="text-red-600 text-xs mt-1">{fieldErrors.primaryCategory}</p>}
@@ -263,7 +265,7 @@ function SetupForm() {
                               : "bg-transparent border-[#141413] text-[#141413] hover:bg-[#141413] hover:text-[#F2ECE1]"
                           }`}
                         >
-                          {c.name}
+                          {c.label ?? c.name ?? c.slug}
                         </button>
                       ))}
                   </div>
