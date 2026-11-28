@@ -33,7 +33,8 @@
     "db:seed": "npm run db:seed --prefix backend",
     "db:studio": "npm run db:studio --prefix backend",
     "db:validate": "npm run db:validate --prefix backend",
-    "ports:free": "node scripts/free-ports.mjs"
+    "ports:free": "node scripts/free-ports.mjs",
+    "admin:bootstrap": "npm run admin:bootstrap --prefix backend --"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

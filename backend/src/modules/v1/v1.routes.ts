@@ -7,6 +7,8 @@ import {
   login,
   getSession,
   logout,
+  forgotPassword,
+  resetPassword,
 } from "./auth_v1.controller.js";
 import {
   getApplication,
@@ -55,6 +57,8 @@ v1Router.post("/auth/claim/resend", claimResend);
 v1Router.post("/auth/login", login);
 v1Router.get("/auth/session", getSession);
 v1Router.post("/auth/logout", logout);
+v1Router.post("/auth/password/forgot", forgotPassword);
+v1Router.post("/auth/password/reset", resetPassword);
 
 // Authenticated Creator Endpoints (/api/v1/me/*)
 v1Router.get("/me/application", getApplication);

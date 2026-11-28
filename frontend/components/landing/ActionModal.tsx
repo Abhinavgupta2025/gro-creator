@@ -32,6 +32,7 @@ interface FieldErrors {
   email?: string;
   category?: string;
   city?: string;
+  instagram?: string;
   otherLink?: string;
   description?: string;
   consent?: string;
@@ -136,6 +137,9 @@ export function ActionModal({
 
   const validateStep2 = (): boolean => {
     const nextErrors: FieldErrors = {};
+    if (!instagram.trim()) {
+      nextErrors.instagram = 'Instagram username is mandatory.';
+    }
     if (otherLink.trim()) {
       try {
         const candidate = /^https?:\/\//i.test(otherLink.trim())
@@ -652,17 +656,23 @@ export function ActionModal({
                                 htmlFor="app-instagram"
                                 className="block text-xs font-bold text-[#141413] mb-1.5"
                               >
-                                Instagram username{' '}
-                                <span className="font-normal text-[#767167]">(optional)</span>
+                                Instagram username <span className="text-[#A8432A]">*</span>
                               </label>
                               <input
                                 id="app-instagram"
                                 type="text"
                                 value={instagram}
-                                onChange={(e) => setInstagram(e.target.value)}
+                                onChange={(e) => {
+                                  setInstagram(e.target.value);
+                                  if (errors.instagram) setErrors((prev) => ({ ...prev, instagram: undefined }));
+                                }}
                                 placeholder="@yourhandle"
                                 className="w-full px-3.5 py-2.5 text-sm text-[#141413] bg-[#FAF6EE] border-2 border-[#141413] rounded-lg"
+                                required
                               />
+                              {errors.instagram && (
+                                <p className="mt-1 text-xs text-[#A8432A] font-semibold">{errors.instagram}</p>
+                              )}
                             </div>
 
                             <div>

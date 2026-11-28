@@ -61,7 +61,13 @@ export function createApp(): Express {
       // An allowlist of exactly one origin. `credentials: true` with a
       // reflected origin would let any site drive the API with the user's
       // cookies, which is the whole reason CORS exists.
-      origin: env.FRONTEND_URL,
+      // Allow both the direct Next.js port and the nginx reverse proxy port
+      // so the browser can reach the API from either entry point.
+      origin: [
+        env.FRONTEND_URL,
+        "http://localhost:8090",
+        "http://localhost:3000",
+      ].filter(Boolean),
       credentials: true,
       methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
       allowedHeaders: ["Content-Type", "X-Workspace-Id", "X-Request-Id"],

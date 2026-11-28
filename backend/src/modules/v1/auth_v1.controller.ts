@@ -357,3 +357,135 @@ export async function logout(req: Request, res: Response) {
     },
   });
 }
+
+export async function forgotPassword(req: Request, res: Response) {
+  const { email } = req.body || {};
+  if (!email || typeof email !== "string") {
+    res.status(400).json({
+      error: {
+        code: "INVALID_EMAIL",
+        message: "Email is required.",
+      },
+    });
+    return;
+  }
+
+  const trimmedEmail = email.trim().toLowerCase();
+  const user = await prisma.user.findUnique({
+    where: { email: trimmedEmail },
+  });
+
+  if (user) {
+    const rawToken = randomBytes(32).toString("base64url");
+    const tokenHash = hashToken(rawToken);
+    const expiresAt = new Date(Date.now() + 30 * 60 * 1000); // 30 minutes
+
+    await prisma.$transaction(async (tx) => {
+      await tx.authToken.updateMany({
+        where: { userId: user.id, purpose: "PASSWORD_RESET", usedAt: null },
+        data: { usedAt: new Date() },
+      });
+
+      await tx.authToken.create({
+        data: {
+          userId: user.id,
+          purpose: "PASSWORD_RESET",
+          tokenHash,
+          expiresAt,
+        },
+      });
+
+      await tx.outboxEvent.create({
+        data: {
+          eventType: "PASSWORD_RESET",
+          payload: {
+            userId: user.id,
+            email: user.email,
+            resetToken: rawToken,
+          },
+          status: "PENDING",
+        },
+      });
+    });
+  }
+
+  // Always 200 for enumeration protection
+  res.status(200).json({
+    data: {
+      success: true,
+      message: "If an account exists for that email, we have sent a reset link.",
+    },
+  });
+}
+
+export async function resetPassword(req: Request, res: Response) {
+  const { token, password } = req.body || {};
+
+  if (!token || typeof token !== "string") {
+    res.status(400).json({
+      error: {
+        code: "INVALID_TOKEN",
+        message: "Reset token is required.",
+      },
+    });
+    return;
+  }
+
+  if (!password || typeof password !== "string" || password.length < 8) {
+    res.status(422).json({
+      error: {
+        code: "VALIDATION_FAILED",
+        message: "Password must be at least 8 characters long.",
+        fields: { password: "Password must be at least 8 characters long." },
+      },
+    });
+    return;
+  }
+
+  const tokenHash = hashToken(token);
+  const authToken = await prisma.authToken.findFirst({
+    where: {
+      tokenHash,
+      purpose: "PASSWORD_RESET",
+      usedAt: null,
+      expiresAt: { gt: new Date() },
+    },
+    include: { user: true },
+  });
+
+  if (!authToken) {
+    res.status(410).json({
+      error: {
+        code: "TOKEN_EXPIRED",
+        message: "This reset link has expired or was already used. Request a new one.",
+      },
+    });
+    return;
+  }
+
+  const newHash = await hash(password, ARGON2_OPTIONS);
+
+  await prisma.$transaction(async (tx) => {
+    await tx.user.update({
+      where: { id: authToken.userId },
+      data: { passwordHash: newHash },
+    });
+
+    await tx.authToken.update({
+      where: { id: authToken.id },
+      data: { usedAt: new Date() },
+    });
+
+    // Revoke all existing sessions for this user
+    await tx.session.deleteMany({
+      where: { userId: authToken.userId },
+    });
+  });
+
+  res.status(200).json({
+    data: {
+      success: true,
+      message: "Password has been successfully updated. Please log in with your new password.",
+    },
+  });
+}

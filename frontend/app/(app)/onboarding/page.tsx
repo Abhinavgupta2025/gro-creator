@@ -196,6 +196,12 @@ function OnboardingContent() {
         setFormData({ ...formData, displayName: formData.fullName });
       }
     }
+    if (currentStep === 2) {
+      if (!formData.instagram.trim()) {
+        setError("Instagram username or handle is mandatory.");
+        return;
+      }
+    }
     setError(null);
     setCurrentStep((s) => Math.min(STEPS.length, s + 1));
   };
@@ -477,15 +483,16 @@ function OnboardingContent() {
             {currentStep === 2 && (
               <div className="space-y-4">
                 <p className="text-xs text-ink-600 mb-2">
-                  Social connections are optional and self-reported during onboarding. Verification will be performed by our review team.
+                  Instagram username is mandatory for creator presence verification. Other social connections are self-reported.
                 </p>
 
                 <div>
-                  <label className="block text-xs font-bold text-ink-800 mb-1">Instagram Profile / Handle</label>
+                  <label className="block text-xs font-bold text-ink-800 mb-1">Instagram Profile / Handle *</label>
                   <div className="relative">
                     <Instagram className="size-4 text-pink-600 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
+                      required
                       value={formData.instagram}
                       onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
                       placeholder="@username or https://instagram.com/..."

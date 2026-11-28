@@ -135,7 +135,7 @@ export const admin = {
   },
 
   startReview(id: string): Promise<any> {
-    return http.post(`/api/v1/admin/creator-applications/${id}/start-review`, {});
+    return http.post(`/api/v1/admin/creator-applications/${id}/review`, {});
   },
 
   reviewApplication(

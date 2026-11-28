@@ -17,11 +17,9 @@ import {
 } from "lucide-react";
 
 /**
- * Navigation, defined once and consumed by both the desktop sidebar and the
- * mobile drawer, so the two cannot drift.
- *
- * All platform buttons are unified together in the sidebar without disjointed
- * separation, so every destination is immediately reachable in one click.
+ * Navigation items, split by role so creators and admins see only what is
+ * relevant to them. Both shells consume their respective export so they can
+ * never drift out of sync.
  */
 export interface NavItem {
   label: string;
@@ -32,34 +30,47 @@ export interface NavItem {
 }
 
 export interface NavSection {
-  /** Omitted for the group, so all buttons are unified together without separation. */
   label?: string;
   items: NavItem[];
 }
 
-export const NAV_SECTIONS: NavSection[] = [
+/** Shown in the creator AppShell sidebar. */
+export const CREATOR_NAV_SECTIONS: NavSection[] = [
   {
     items: [
-      { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-      { label: "Creator Directory", href: "/creators", icon: Users },
-      { label: "Campaign Opportunities", href: "/opportunities", icon: Briefcase },
-      { label: "Creator Onboarding", href: "/onboarding", icon: UserCheck },
-      { label: "For Brands", href: "/for-brands", icon: Compass },
-      { label: "Brand Enquiry", href: "/brand/enquire", icon: MessageSquare },
-      { label: "Waiting Room", href: "/waiting-room", icon: Hourglass },
-      { label: "Workflows", href: "/workflows", icon: Workflow, matchNested: true },
+      { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+      { label: "My Application", href: "/account/application", icon: FileText },
+      { label: "Opportunities", href: "/opportunities", icon: Briefcase },
+      { label: "Onboarding", href: "/onboarding", icon: UserCheck },
       { label: "Instagram Account", href: "/instagram", icon: Instagram },
+      { label: "Workflows", href: "/workflows", icon: Workflow, matchNested: true },
       { label: "Activity Log", href: "/activity", icon: Activity },
-      { label: "Admin Console", href: "/admin", icon: ShieldCheck },
       { label: "Settings", href: "/settings", icon: Settings, matchNested: true },
       { label: "Public Website", href: "/", icon: Globe },
     ],
   },
 ];
 
+/** Shown in the admin AdminShell sidebar. */
+export const ADMIN_NAV_SECTIONS: NavSection[] = [
+  {
+    items: [
+      { label: "Overview", href: "/admin", icon: LayoutDashboard },
+      { label: "Applications", href: "/admin/applications", icon: FileText },
+      { label: "Brand Enquiries", href: "/admin/enquiries", icon: MessageSquare },
+      { label: "Creator Directory", href: "/admin/creators", icon: Users },
+      { label: "Queue Control", href: "/admin/queue", icon: Hourglass },
+      { label: "Settings", href: "/admin/settings", icon: Settings, matchNested: true },
+      { label: "Audit Logs", href: "/admin/audit", icon: Activity },
+    ],
+  },
+];
+
+/** @deprecated Use CREATOR_NAV_SECTIONS or ADMIN_NAV_SECTIONS instead. */
+export const NAV_SECTIONS = CREATOR_NAV_SECTIONS;
+
 export function isActive(pathname: string, item: NavItem): boolean {
   if (item.matchNested) {
-    // Guard the boundary so /workflows-archive does not light up /workflows.
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   }
   return pathname === item.href;

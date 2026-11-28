@@ -26,7 +26,12 @@ export function WorkspaceSwitcher({ collapsed = false }: { collapsed?: boolean }
   const [creating, setCreating] = React.useState(false);
 
   if (!current) {
-    return <div className="h-9 w-full skeleton rounded-md" aria-hidden="true" />;
+    return (
+      <div className="flex w-full items-center gap-2 rounded-md bg-ink-50 px-2.5 py-1.5 text-[12px] font-semibold text-ink-700">
+        <span className="size-2 rounded-full bg-accent-500" />
+        <span className="truncate">Grovyn Creator Network</span>
+      </div>
+    );
   }
 
   return (

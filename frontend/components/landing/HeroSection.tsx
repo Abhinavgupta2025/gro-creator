@@ -104,8 +104,11 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             >
               <button
                 type="button"
-                onClick={() => onOpenModal('creator-apply')}
-                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-[15px] font-semibold text-[#FAF6EE] bg-[#141413] rounded-full shadow-orange hover:-translate-y-0.5 hover:bg-[#2538F5] active:translate-y-0 transition-all whitespace-nowrap"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenModal('creator-apply');
+                }}
+                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-[15px] font-semibold text-[#FAF6EE] bg-[#141413] rounded-full shadow-orange hover:-translate-y-0.5 hover:bg-[#2538F5] active:translate-y-0 transition-all whitespace-nowrap cursor-pointer"
               >
                 <span>Apply for Founding Creator Access</span>
                 <ArrowRight
@@ -114,13 +117,22 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                 />
               </button>
 
-              <button
-                type="button"
-                onClick={() => onOpenModal('brand-enquiry')}
-                className="inline-flex items-center justify-center px-6 py-4 text-sm sm:text-[15px] font-semibold text-[#141413] bg-[#FAF6EE] border-2 border-[#141413] rounded-full shadow-ink-sm hover:-translate-y-0.5 hover:bg-[#D6F836] active:translate-y-0 transition-all whitespace-nowrap"
+              <a
+                href="#brands"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const el = document.getElementById('brands');
+                  if (el) {
+                    e.preventDefault();
+                    el.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    onOpenModal('brand-enquiry');
+                  }
+                }}
+                className="inline-flex items-center justify-center px-6 py-4 text-sm sm:text-[15px] font-semibold text-[#141413] bg-[#FAF6EE] border-2 border-[#141413] rounded-full shadow-ink-sm hover:-translate-y-0.5 hover:bg-[#D6F836] active:translate-y-0 transition-all whitespace-nowrap cursor-pointer"
               >
                 I&apos;m a Brand / Agency
-              </button>
+              </a>
             </motion.div>
 
             {/* Supporting Microcopy */}
@@ -153,13 +165,11 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                 }}
                 className="absolute left-[2%] sm:left-[4%] top-[8%] w-[56%] sm:w-[54%] z-10"
               >
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('creator-apply', 'Food and Culinary')}
+                <div
                   onMouseEnter={() => setHoveredCard('food')}
                   onMouseLeave={() => setHoveredCard(null)}
-                  className="animate-float-a group relative w-full aspect-[4/5] bg-[#FF4B1F] bg-halftone border-2 border-[#141413] rounded-2xl shadow-ink-lg flex flex-col items-center justify-center p-5 text-left transition-transform duration-300 hover:scale-[1.04] hover:z-30 focus-visible:z-30 cursor-pointer"
-                  aria-label="Apply under Food and Culinary creators"
+                  className="animate-float-a group relative w-full aspect-[4/5] bg-[#FF4B1F] bg-halftone border-2 border-[#141413] rounded-2xl shadow-ink-lg flex flex-col items-center justify-center p-5 text-left transition-transform duration-300 hover:scale-[1.04] hover:z-30 select-none pointer-events-auto"
+                  aria-label="Food and Culinary creators"
                 >
                   {/* Translucent lime tape */}
                   <span
@@ -199,7 +209,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                   >
                     Reels &amp; Cafés →
                   </span>
-                </button>
+                </div>
               </div>
 
               {/* Card 2: PHOTOGRAPHY (Acid Lime Halftone, top-right) */}
@@ -212,13 +222,11 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                 }}
                 className="absolute right-[1%] sm:right-[2%] top-[2%] w-[48%] sm:w-[46%] z-20"
               >
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('creator-apply', 'Photography')}
+                <div
                   onMouseEnter={() => setHoveredCard('photo')}
                   onMouseLeave={() => setHoveredCard(null)}
-                  className="animate-float-b group relative w-full aspect-[1/1.05] bg-[#D6F836] bg-halftone border-2 border-[#141413] rounded-2xl shadow-ink-lg flex flex-col items-center justify-center p-5 text-left transition-transform duration-300 hover:scale-[1.05] hover:z-30 focus-visible:z-30 cursor-pointer"
-                  aria-label="Apply under Photography creators"
+                  className="animate-float-b group relative w-full aspect-[1/1.05] bg-[#D6F836] bg-halftone border-2 border-[#141413] rounded-2xl shadow-ink-lg flex flex-col items-center justify-center p-5 text-left transition-transform duration-300 hover:scale-[1.05] hover:z-30 select-none pointer-events-auto"
+                  aria-label="Photography creators"
                 >
                   {/* Translucent cream tape */}
                   <span
@@ -256,7 +264,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                   >
                     Stills &amp; Shoots →
                   </span>
-                </button>
+                </div>
               </div>
 
               {/* Card 3: FILM (Electric Blue Halftone, bottom-center) */}
@@ -269,13 +277,11 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                 }}
                 className="absolute left-[22%] sm:left-[24%] bottom-[2%] w-[52%] sm:w-[50%] z-20"
               >
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('creator-apply', 'Film and Production')}
+                <div
                   onMouseEnter={() => setHoveredCard('film')}
                   onMouseLeave={() => setHoveredCard(null)}
-                  className="animate-float-c group relative w-full aspect-[1.15/1] bg-[#2538F5] bg-halftone-light border-2 border-[#141413] rounded-2xl shadow-ink-lg flex flex-col items-center justify-center p-5 text-left transition-transform duration-300 hover:scale-[1.05] hover:z-30 focus-visible:z-30 cursor-pointer"
-                  aria-label="Apply under Film and Production creators"
+                  className="animate-float-c group relative w-full aspect-[1.15/1] bg-[#2538F5] bg-halftone-light border-2 border-[#141413] rounded-2xl shadow-ink-lg flex flex-col items-center justify-center p-5 text-left transition-transform duration-300 hover:scale-[1.05] hover:z-30 select-none pointer-events-auto"
+                  aria-label="Film and Production creators"
                 >
                   {/* Translucent lime tape */}
                   <span
@@ -313,7 +319,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                   >
                     Shorts &amp; Docs →
                   </span>
-                </button>
+                </div>
               </div>
 
               {/* Circular Stamp Badge: MADE IN CHHATTISGARH * OPEN TO THE WORLD * CG */}

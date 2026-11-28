@@ -48,6 +48,7 @@ const PUBLIC_PREFIXES = [
   "/login",
   "/signup",
   "/creators",
+  "/onboarding",
   "/account/claim",
   "/waiting-room",
   "/about",
@@ -64,6 +65,7 @@ export async function proxy(request: NextRequest) {
 
   const isExactRoot = pathname === "/";
   const isPublic = isExactRoot || PUBLIC_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/"));
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
 
   // 1. Unauthenticated trying to access a protected route
   if (!hasSession && !isPublic) {
@@ -71,6 +73,25 @@ export async function proxy(request: NextRequest) {
     url.pathname = "/login";
     if (pathname !== "/") url.searchParams.set("redirect", pathname);
     return NextResponse.redirect(url);
+  }
+
+  // Protected route with session: verify session against backend
+  if (hasSession && !isPublic && !isAdminRoute) {
+    const session = await fetchSession(sessionToken);
+    if (!session?.authenticated || !session.user) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      if (pathname !== "/") url.searchParams.set("redirect", pathname);
+      const res = NextResponse.redirect(url);
+      res.cookies.delete(SESSION_COOKIE);
+      return res;
+    }
+
+    // Role check: If a CREATOR accesses brand dashboard/workflows, redirect to their portal
+    if (session.user.role === "CREATOR" && (pathname === "/dashboard" || pathname.startsWith("/dashboard/") || pathname.startsWith("/workflows"))) {
+      const dest = session.redirectUrl || "/account/application";
+      return NextResponse.redirect(new URL(dest, request.url));
+    }
   }
 
   // 2. Already Authenticated visiting /login or /signup -> redirect to role portal
@@ -89,7 +110,6 @@ export async function proxy(request: NextRequest) {
   }
 
   // 3. Admin Route Protection (/admin, /admin/*)
-  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
   if (isAdminRoute) {
     if (!hasSession) {
       const url = request.nextUrl.clone();

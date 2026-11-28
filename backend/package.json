@@ -12,6 +12,7 @@
     "dev": "tsx watch --clear-screen=false src/server.ts",
     "dev:worker": "tsx watch --clear-screen=false src/worker.ts",
     "build": "prisma generate && tsc -p tsconfig.json",
+    "admin:bootstrap": "tsx src/admin-bootstrap.ts",
     "start": "node dist/server.js",
     "start:worker": "node dist/worker.js",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",

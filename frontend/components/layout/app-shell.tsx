@@ -8,7 +8,7 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { LogOut, Menu, X } from "lucide-react";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { WorkspaceSwitcher } from "./workspace-switcher";
-import { NAV_SECTIONS, isActive, type NavItem } from "./nav-items";
+import { CREATOR_NAV_SECTIONS, isActive, type NavItem } from "./nav-items";
 import { useLogout, useSession } from "@/features/auth/use-session";
 import { cn } from "@/lib/utils";
 
@@ -109,7 +109,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       {/* `nav` with a label, so a screen reader can jump straight here. */}
       <nav aria-label="Main" className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
-        {NAV_SECTIONS.map((section, index) => (
+        {CREATOR_NAV_SECTIONS.map((section, index) => (
           <div key={section.label ?? `section-${index}`}>
             {section.label && (
               <h2 className="mb-1.5 px-2 text-[11px] font-medium uppercase tracking-wider text-ink-400">
@@ -172,10 +172,21 @@ function NavLink({
 }
 
 function UserMenu() {
-  const { user } = useSession();
+  const { user, isLoading } = useSession();
   const logout = useLogout();
 
-  if (!user) return <div className="h-9 skeleton rounded-md" aria-hidden="true" />;
+  if (isLoading) return <div className="h-9 skeleton rounded-md" aria-hidden="true" />;
+
+  if (!user) {
+    return (
+      <Link
+        href="/login"
+        className="flex w-full items-center justify-center gap-2 rounded-md bg-ink-900 px-3 py-2 text-center text-[13px] font-semibold text-white transition-colors hover:bg-accent-600"
+      >
+        Sign in
+      </Link>
+    );
+  }
 
   return (
     <DropdownMenu.Root>

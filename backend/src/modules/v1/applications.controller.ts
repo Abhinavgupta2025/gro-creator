@@ -64,6 +64,9 @@ export async function submitCreatorApplication(req: Request, res: Response) {
   if (!location || typeof location !== "string") {
     errors.location = "Please select your city or district.";
   }
+  if (!instagram || typeof instagram !== "string" || instagram.trim().length === 0) {
+    errors.instagram = "Instagram username or handle is mandatory.";
+  }
   if (consent !== true) {
     errors.consent = "Consent is required to submit your application.";
   }
