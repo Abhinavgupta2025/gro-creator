@@ -32,10 +32,12 @@ import {
   rejectApplication,
   requestInfo,
   addApplicationNote,
+  deleteCreatorApplication,
   listBrandEnquiries,
   updateBrandEnquiry,
   addBrandEnquiryNote,
   approveBrandEnquiry,
+  deleteBrandEnquiry,
   getQueueStatus,
   pauseRegistration,
   resumeRegistration,
@@ -77,11 +79,13 @@ v1Router.post("/admin/creator-applications/:id/approve", approveApplication);
 v1Router.post("/admin/creator-applications/:id/reject", rejectApplication);
 v1Router.post("/admin/creator-applications/:id/request-info", requestInfo);
 v1Router.post("/admin/creator-applications/:id/notes", addApplicationNote);
+v1Router.delete("/admin/creator-applications/:id", deleteCreatorApplication);
 
 v1Router.get("/admin/brand-enquiries", listBrandEnquiries);
 v1Router.patch("/admin/brand-enquiries/:id", updateBrandEnquiry);
 v1Router.post("/admin/brand-enquiries/:id/notes", addBrandEnquiryNote);
 v1Router.post("/admin/brand-enquiries/:id/approve", approveBrandEnquiry);
+v1Router.delete("/admin/brand-enquiries/:id", deleteBrandEnquiry);
 
 v1Router.get("/admin/queue/status", getQueueStatus);
 v1Router.post("/admin/queue/pause", pauseRegistration);

@@ -3,7 +3,8 @@ export const dynamic = "force-dynamic";
 
 import { useEffect, useState, useCallback } from "react";
 import { api } from "@/lib/api";
-import { Search, Users, RefreshCw, AlertTriangle, MapPin, Instagram, Mail } from "lucide-react";
+import { AdminDeleteModal, type DeleteTarget } from "@/components/admin/admin-delete-modal";
+import { Search, Users, RefreshCw, AlertTriangle, MapPin, Instagram, Mail, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function CreatorDirectoryPage() {
@@ -11,6 +12,7 @@ export default function CreatorDirectoryPage() {
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(false);
   const [search, setSearch] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -98,9 +100,27 @@ export default function CreatorDirectoryPage() {
                   <MapPin className="size-3.5 text-slate-500" />
                   <span>{c.city || "Chhattisgarh"}</span>
                 </div>
-                <span className="rounded-full bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-400">
-                  {c.primaryCategory || "Creator"}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-400">
+                    {c.primaryCategory || "Creator"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDeleteTarget({
+                        kind: "creator",
+                        id: c.id,
+                        name: c.fullName || "Creator",
+                        email: c.user?.email || c.emailSnapshot || "",
+                      })
+                    }
+                    className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-400 hover:bg-rose-500/20 transition-colors cursor-pointer"
+                    title="Delete creator"
+                    aria-label="Delete creator"
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           ))
@@ -112,6 +132,12 @@ export default function CreatorDirectoryPage() {
           </div>
         )}
       </div>
+
+      <AdminDeleteModal
+        target={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onSuccess={load}
+      />
     </div>
   );
 }

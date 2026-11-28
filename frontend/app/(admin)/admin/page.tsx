@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { api, type AdminMetrics } from "@/lib/api";
 import { BrandApproveModal, type BrandApproveTarget } from "@/components/admin/brand-approve-modal";
+import { AdminDeleteModal, type DeleteTarget } from "@/components/admin/admin-delete-modal";
 import { cn } from "@/lib/utils";
 
 export default function AdminPortalPage() {
@@ -63,6 +64,7 @@ export default function AdminPortalPage() {
   const [newNote, setNewNote] = useState("");
   const [addingNote, setAddingNote] = useState(false);
   const [brandApproveTarget, setBrandApproveTarget] = useState<BrandApproveTarget | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
 
   const loadData = useCallback(() => {
     setLoading(true);
@@ -409,13 +411,29 @@ export default function AdminPortalPage() {
                         {app.submittedAt ? new Date(app.submittedAt).toLocaleDateString() : "—"}
                       </td>
                       <td className="px-4 py-3.5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setDetailModal({ open: true, app })}
-                          className="px-3 py-1 rounded-lg bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600 hover:text-white font-semibold text-xs transition-colors"
-                        >
-                          Review →
-                        </button>
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setDetailModal({ open: true, app })}
+                            className="px-3 py-1 rounded-lg bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-600 hover:text-white font-semibold text-xs transition-colors"
+                          >
+                            Review →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setDeleteTarget({
+                                kind: "creator",
+                                id: app.id,
+                                name: app.fullName || "Creator",
+                                email: app.user?.email || app.emailSnapshot || "",
+                              })
+                            }
+                            className="px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 font-semibold text-xs transition-colors cursor-pointer"
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))
@@ -482,6 +500,20 @@ export default function AdminPortalPage() {
                     className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/20 transition-colors cursor-pointer"
                   >
                     {enq.status === "CONVERTED" ? "Create / Resend Account" : "Approve & Create Account"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDeleteTarget({
+                        kind: "brand",
+                        id: enq.id,
+                        name: enq.businessName || enq.brandName || enq.companyName || "Brand",
+                        email: enq.email || "",
+                      })
+                    }
+                    className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-400 hover:bg-rose-500/20 transition-colors cursor-pointer"
+                  >
+                    Delete
                   </button>
                 </div>
               </div>
@@ -643,6 +675,12 @@ export default function AdminPortalPage() {
       <BrandApproveModal
         target={brandApproveTarget}
         onClose={() => setBrandApproveTarget(null)}
+        onSuccess={loadData}
+      />
+
+      <AdminDeleteModal
+        target={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
         onSuccess={loadData}
       />
     </div>

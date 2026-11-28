@@ -8,6 +8,8 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { LogOut, Menu, X } from "lucide-react";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { WorkspaceSwitcher } from "./workspace-switcher";
+import { useQuery } from "@tanstack/react-query";
+import { http } from "@/lib/api";
 import { BRAND_NAV_SECTIONS, CREATOR_NAV_SECTIONS, isActive, type NavItem } from "./nav-items";
 import { useLogout, useSession } from "@/features/auth/use-session";
 import { cn } from "@/lib/utils";
@@ -22,18 +24,47 @@ import { cn } from "@/lib/utils";
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const pathname = usePathname();
+  const { data: v1Session } = useQuery({
+    queryKey: ["v1-session-role"],
+    queryFn: () =>
+      http.get<{ authenticated: boolean; user: { role?: string } | null }>(
+        "/api/v1/auth/session"
+      ),
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+  const isBrand =
+    v1Session?.user?.role === "BRAND" ||
+    pathname === "/brand" ||
+    pathname.startsWith("/brand/");
 
-  /*
-   * The drawer closes when a nav link is tapped, not in an effect keyed on the
-   * pathname.
-   *
-   * The effect version worked, but it set state during render-time reconciliation
-   * and so triggered a second, cascading render on every navigation. Closing in
-   * response to the actual user action is both cheaper and more honest about
-   * what is happening — the drawer closes because it was used, not because the
-   * URL happened to change.
-   */
   const closeDrawer = React.useCallback(() => setMobileOpen(false), []);
+
+  if (isBrand) {
+    return (
+      <div className="min-h-dvh">
+        <header className="sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur-sm">
+          <div className="mx-auto flex h-14 max-w-[74rem] items-center justify-between px-4 sm:px-6 lg:px-8">
+            <Link
+              href="/brand"
+              className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+              aria-label="Grovyn Brand Portal"
+            >
+              <Logo subtitle="Brand Portal" />
+            </Link>
+            <div className="w-auto">
+              <UserMenu align="end" side="bottom" compact />
+            </div>
+          </div>
+        </header>
+
+        <main id="main" className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="mx-auto max-w-[74rem]">{children}</div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-dvh">
@@ -93,23 +124,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
-  const { user } = useSession();
-  const navSections =
-    (user as { role?: string } | null)?.role === "BRAND"
-      ? BRAND_NAV_SECTIONS
-      : CREATOR_NAV_SECTIONS;
+  const { data: v1Session } = useQuery({
+    queryKey: ["v1-session-role"],
+    queryFn: () =>
+      http.get<{ authenticated: boolean; user: { role?: string } | null }>(
+        "/api/v1/auth/session"
+      ),
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+  const isBrand =
+    v1Session?.user?.role === "BRAND" ||
+    pathname === "/brand" ||
+    pathname.startsWith("/brand/");
+  const navSections = isBrand ? BRAND_NAV_SECTIONS : CREATOR_NAV_SECTIONS;
 
   return (
     <>
       <div className="px-3 pb-1 pt-4">
         <Link
-          href={navSections === BRAND_NAV_SECTIONS ? "/brand" : "/dashboard"}
+          href={isBrand ? "/brand" : "/dashboard"}
           className="mb-3 inline-flex px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
-          aria-label="SocialPilot"
+          aria-label="Grovyn"
         >
-          <Logo />
+          <Logo subtitle={isBrand ? "Brand Portal" : undefined} />
         </Link>
-        <WorkspaceSwitcher />
+        {!isBrand && <WorkspaceSwitcher />}
       </div>
 
       {/* `nav` with a label, so a screen reader can jump straight here. */}
@@ -176,11 +216,19 @@ function NavLink({
   );
 }
 
-function UserMenu() {
+function UserMenu({
+  align = "start",
+  side = "top",
+  compact = false,
+}: {
+  align?: "start" | "end";
+  side?: "top" | "bottom";
+  compact?: boolean;
+}) {
   const { user, isLoading } = useSession();
   const logout = useLogout();
 
-  if (isLoading) return <div className="h-9 skeleton rounded-md" aria-hidden="true" />;
+  if (isLoading) return <div className="h-9 w-28 skeleton rounded-md" aria-hidden="true" />;
 
   if (!user) {
     return (
@@ -199,18 +247,19 @@ function UserMenu() {
         <button
           type="button"
           className={cn(
-            "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors",
+            "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors",
+            !compact && "w-full",
             "hover:bg-ink-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500",
             "data-[state=open]:bg-ink-100"
           )}
         >
           <span
             aria-hidden="true"
-            className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-100 text-[10px] font-semibold text-accent-700"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-100 text-[11px] font-semibold text-accent-700"
           >
             {user.name.charAt(0).toUpperCase()}
           </span>
-          <span className="min-w-0 flex-1">
+          <span className={cn("min-w-0", compact ? "hidden sm:block max-w-[11rem]" : "flex-1")}>
             <span className="block truncate text-[13px] font-medium text-ink-900">{user.name}</span>
             <span className="block truncate text-[11px] text-ink-400">{user.email}</span>
           </span>
@@ -219,8 +268,8 @@ function UserMenu() {
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
-          align="start"
-          side="top"
+          align={align}
+          side={side}
           sideOffset={6}
           className="z-50 min-w-[13rem] rounded-lg border border-border bg-surface p-1 shadow-lg"
         >

@@ -101,6 +101,21 @@ export async function proxy(request: NextRequest) {
         return NextResponse.redirect(new URL(dest, request.url));
       }
     }
+
+    // Role check: If a BRAND accesses SocialPilot/creator routes, redirect to /brand
+    if (
+      session.user.role === "BRAND" &&
+      (pathname === "/dashboard" ||
+        pathname.startsWith("/dashboard/") ||
+        pathname.startsWith("/workflows") ||
+        pathname.startsWith("/instagram") ||
+        pathname.startsWith("/activity") ||
+        pathname.startsWith("/onboarding") ||
+        pathname.startsWith("/opportunities") ||
+        pathname.startsWith("/account/"))
+    ) {
+      return NextResponse.redirect(new URL("/brand", request.url));
+    }
   }
 
   // 2. Already Authenticated visiting /login or /signup -> redirect to role portal

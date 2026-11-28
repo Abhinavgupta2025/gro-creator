@@ -4,7 +4,8 @@ export const dynamic = "force-dynamic";
 import { useEffect, useState, useCallback } from "react";
 import { api } from "@/lib/api";
 import { BrandApproveModal, type BrandApproveTarget } from "@/components/admin/brand-approve-modal";
-import { RefreshCw, MessageSquare, AlertTriangle, Mail, Building2, Calendar, UserPlus } from "lucide-react";
+import { AdminDeleteModal, type DeleteTarget } from "@/components/admin/admin-delete-modal";
+import { RefreshCw, MessageSquare, AlertTriangle, Mail, Building2, Calendar, UserPlus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STATUS_OPTIONS = ["NEW", "IN_REVIEW", "CONTACTED", "CONVERTED", "CLOSED"];
@@ -14,6 +15,7 @@ export default function EnquiriesPage() {
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(false);
   const [approveTarget, setApproveTarget] = useState<BrandApproveTarget | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -148,15 +150,31 @@ export default function EnquiriesPage() {
                   </select>
                 </div>
 
-                <button
-                  onClick={() => openApproveModal(enq)}
-                  className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/50 px-3 py-1.5 text-xs font-bold transition-all shadow-sm cursor-pointer"
-                >
-                  <UserPlus className="size-3.5" />
-                  {enq.status === "CONVERTED"
-                    ? "Create / Resend Account"
-                    : "Approve & Create Account"}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => openApproveModal(enq)}
+                    className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/50 px-3 py-1.5 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  >
+                    <UserPlus className="size-3.5" />
+                    {enq.status === "CONVERTED"
+                      ? "Create / Resend Account"
+                      : "Approve & Create Account"}
+                  </button>
+                  <button
+                    onClick={() =>
+                      setDeleteTarget({
+                        kind: "brand",
+                        id: enq.id,
+                        name: enq.businessName || enq.brandName || enq.companyName || "Brand Client",
+                        email: enq.email || "",
+                      })
+                    }
+                    className="flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 px-3 py-1.5 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  >
+                    <Trash2 className="size-3.5" />
+                    Delete
+                  </button>
+                </div>
               </div>
             </div>
           ))
@@ -171,6 +189,12 @@ export default function EnquiriesPage() {
       <BrandApproveModal
         target={approveTarget}
         onClose={() => setApproveTarget(null)}
+        onSuccess={load}
+      />
+
+      <AdminDeleteModal
+        target={deleteTarget}
+        onClose={() => setDeleteTarget(null)}
         onSuccess={load}
       />
     </div>

@@ -38,8 +38,14 @@ export async function listPublicCreators(params: {
   const skip = (page - 1) * limit;
 
   const where: Prisma.CreatorProfileWhereInput = {
-    registrationState: "APPROVED",
-    isPublic: true,
+    AND: [
+      {
+        OR: [
+          { registrationState: "ACTIVATED", isPublic: true },
+          { registrationState: "APPROVED" },
+        ],
+      },
+    ],
   };
 
   if (params.category && params.category !== "All") {

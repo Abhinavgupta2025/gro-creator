@@ -198,4 +198,12 @@ export const admin = {
   approveBrandEnquiry(id: string): Promise<any> {
     return http.post(`/api/v1/admin/brand-enquiries/${id}/approve`, {});
   },
+
+  deleteApplication(id: string): Promise<any> {
+    return http.delete(`/api/v1/admin/creator-applications/${id}`);
+  },
+
+  deleteBrandEnquiry(id: string): Promise<any> {
+    return http.delete(`/api/v1/admin/brand-enquiries/${id}`);
+  },
 };

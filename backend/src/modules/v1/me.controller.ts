@@ -302,6 +302,8 @@ export async function patchProfile(req: Request, res: Response) {
       },
       registrationState: "ACTIVATED",
       isPublic: true,
+      isVerified: true,
+      verifiedAt: new Date(),
     },
     update: {
       displayName: displayName !== undefined ? displayName : undefined,
@@ -323,6 +325,8 @@ export async function patchProfile(req: Request, res: Response) {
       },
       registrationState: "ACTIVATED",
       isPublic: true,
+      isVerified: true,
+      verifiedAt: new Date(),
     },
   });
 

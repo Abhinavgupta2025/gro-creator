@@ -328,9 +328,11 @@ export async function approveApplication(req: Request, res: Response) {
           district: app.locationLabel.split(",")[0]?.trim() || "Raipur",
           socialLinks: app.instagramHandle ? { instagram: app.instagramHandle } : undefined,
           registrationState: "APPROVED",
+          isPublic: true,
         },
         update: {
           registrationState: "APPROVED",
+          isPublic: true,
         },
       });
     }
@@ -748,6 +750,76 @@ export async function approveBrandEnquiry(req: Request, res: Response) {
     emailSent: emailResult.sent,
     ...(emailResult.sent ? {} : { emailError: emailResult.error }),
   });
+}
+
+/**
+ * Permanently delete a creator application and its associated non-admin user account,
+ * workspace, and creator profile.
+ */
+export async function deleteCreatorApplication(req: Request, res: Response) {
+  if (!(await verifyAdmin(req, res))) return;
+
+  const { id } = req.params;
+  const app = await prisma.creatorApplication.findUnique({
+    where: { id: String(id) },
+    include: { user: { select: { id: true, role: true } } },
+  });
+
+  if (!app) {
+    res.status(404).json({
+      error: { code: "NOT_FOUND", message: "Application not found." },
+    });
+    return;
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.creatorApplication.delete({ where: { id: app.id } });
+
+    if (app.user && app.user.role !== "ADMIN") {
+      await tx.workspace.deleteMany({ where: { ownerId: app.user.id } });
+      await tx.user.delete({ where: { id: app.user.id } });
+    }
+  });
+
+  res.status(200).json({ data: { deleted: true, id: app.id } });
+}
+
+/**
+ * Permanently delete a brand enquiry and its associated BRAND user account,
+ * workspace, and brand profile (if converted).
+ */
+export async function deleteBrandEnquiry(req: Request, res: Response) {
+  if (!(await verifyAdmin(req, res))) return;
+
+  const { id } = req.params;
+  const enquiry = await prisma.brandEnquiry.findUnique({
+    where: { id: String(id) },
+  });
+
+  if (!enquiry) {
+    res.status(404).json({
+      error: { code: "NOT_FOUND", message: "Enquiry not found." },
+    });
+    return;
+  }
+
+  const trimmedEmail = enquiry.email.trim().toLowerCase();
+
+  await prisma.$transaction(async (tx) => {
+    await tx.brandEnquiry.delete({ where: { id: enquiry.id } });
+
+    const brandUser = await tx.user.findUnique({
+      where: { email: trimmedEmail },
+      select: { id: true, role: true },
+    });
+
+    if (brandUser && brandUser.role === "BRAND") {
+      await tx.workspace.deleteMany({ where: { ownerId: brandUser.id } });
+      await tx.user.delete({ where: { id: brandUser.id } });
+    }
+  });
+
+  res.status(200).json({ data: { deleted: true, id: enquiry.id } });
 }
 
 export async function getQueueStatus(req: Request, res: Response) {
